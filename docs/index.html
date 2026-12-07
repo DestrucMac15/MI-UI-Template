@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../dist/icons/tabler-icons.min.css">
   <link rel="stylesheet" href="../dist/css/mi-ui.datatables.min.css">
   <link rel="stylesheet" href="../dist/css/mi-ui.forms.min.css">
+  <link rel="stylesheet" href="../dist/css/mi-ui.charts.min.css">
   <script>
     (function () {
       var m = "auto"; try { m = localStorage.getItem("mi-ui:theme") || "auto"; } catch (e) {}
@@ -59,6 +60,7 @@
       <li class="sidebar-heading">Widgets</li>
       <li><a class="sidebar-link" href="#cards"><i class="ti ti-stack-2" aria-hidden="true"></i><span>Cards</span></a></li>
       <li><a class="sidebar-link" href="#kpi"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>KPI</span><span class="badge badge-soft-primary">widget</span></a></li>
+      <li><a class="sidebar-link" href="#graficas"><i class="ti ti-chart-area-line" aria-hidden="true"></i><span>Gráficas</span><span class="badge badge-soft-success">add-on</span></a></li>
       <li><a class="sidebar-link" href="#tablas"><i class="ti ti-table" aria-hidden="true"></i><span>Tablas</span></a></li>
       <li><a class="sidebar-link" href="#datatables"><i class="ti ti-table" aria-hidden="true"></i><span>Tablas de datos</span><span class="badge badge-soft-success">add-on</span></a></li>
       <li><a class="sidebar-link" href="#listas"><i class="ti ti-menu-2" aria-hidden="true"></i><span>Listas y progreso</span></a></li>
@@ -70,7 +72,9 @@
       <li><a class="sidebar-link" href="#overlays"><i class="ti ti-message" aria-hidden="true"></i><span>Modales y overlays</span></a></li>
       <li><a class="sidebar-link" href="#javascript"><i class="ti ti-settings" aria-hidden="true"></i><span>API JavaScript</span></a></li>
     </ul>
-    <div class="sidebar-footer small">mi-ui v0.1.0 · Bootstrap 5.3</div>
+    <div class="sidebar-footer small">
+      <span>mi-ui v0.5.0 · Bootstrap 5.3</span>
+    </div>
   </aside>
 
   <div class="page-wrapper">
@@ -78,6 +82,7 @@
       <button class="btn btn-ghost btn-icon" data-mi-toggle="sidebar" aria-label="Alternar menú"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
       <span class="fw-semibold">Catálogo de componentes</span>
       <div class="topbar-actions">
+        <a class="btn btn-white btn-sm d-none d-sm-inline-flex" href="../templates/dashboard.html"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Ver dashboard</a>
         <button class="btn btn-ghost btn-icon" data-mi-toggle="theme" aria-label="Cambiar tema" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Claro / oscuro"><i class="ti ti-moon" aria-hidden="true"></i></button>
       </div>
     </header>
@@ -752,46 +757,266 @@ MiUI.datepicker("#vence", { minDate: "today" });   // valor enviado: Y-m-d · vi
       <!-- ============ KPI ============ -->
       <section class="docs-section" id="kpi">
         <h2>Widgets KPI <code class="fs-6">.stat</code></h2>
-        <p class="docs-lead">Tarjeta de métrica: icono con fondo suave, etiqueta, valor grande con cifras alineadas y variación ▲/▼.</p>
+        <p class="docs-lead">Tarjetas de métricas con cifras tabulares, variación ▲/▼/—, sparklines opcionales (con el add-on <code>mi-ui.charts</code>), barras de meta, desgloses y tiras agrupadas con separadores finos.</p>
+
         <div class="docs-example">
-          <div class="docs-example-title">Variantes</div>
+          <div class="docs-example-title">KPI ejecutivos con sparkline y footer contextual</div>
           <div class="docs-preview docs-soft">
             <div class="row g-3">
-              <div class="col-sm-6 col-xl-3">
-                <div class="card stat"><div class="card-body">
-                  <div class="stat-icon bg-primary-soft text-primary"><i class="ti ti-chart-bar" aria-hidden="true"></i></div>
-                  <div class="stat-label">Métrica principal</div>
-                  <div class="stat-value">48,250</div>
-                  <div class="d-flex align-items-center gap-2"><span class="stat-delta up">12.5%</span><span class="small text-secondary">vs periodo anterior</span></div>
-                </div></div>
-              </div>
-              <div class="col-sm-6 col-xl-3">
-                <div class="card stat"><div class="card-body">
-                  <div class="stat-icon bg-danger-soft text-danger"><i class="ti ti-users" aria-hidden="true"></i></div>
-                  <div class="stat-label">Bajas</div>
-                  <div class="stat-value">134</div>
-                  <div class="d-flex align-items-center gap-2"><span class="stat-delta down">4.1%</span><span class="small text-secondary">vs periodo anterior</span></div>
-                </div></div>
-              </div>
-              <div class="col-sm-6 col-xl-3">
-                <div class="card stat card-accent-success"><div class="card-body">
-                  <div class="stat-label">Sin icono + franja</div>
-                  <div class="stat-value">98.7%</div>
-                  <div class="progress mt-2" style="height:.375rem" role="progressbar" aria-label="Objetivo" aria-valuenow="98" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-success" style="width:98%"></div></div>
-                </div></div>
-              </div>
-              <div class="col-sm-6 col-xl-3">
-                <div class="card stat"><div class="card-body">
-                  <div class="d-flex justify-content-between align-items-start">
-                    <div class="stat-label">Con estado</div>
-                    <span class="status status-success status-pulse">En vivo</span>
+              <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card stat card-hover h-100">
+                  <div class="card-body">
+                    <div class="stat-top">
+                      <div class="stat-icon bg-primary-soft text-primary"><i class="ti ti-currency-dollar" aria-hidden="true"></i></div>
+                      <span class="stat-delta up">12.4%</span>
+                    </div>
+                    <div class="stat-label">Ingresos recurrentes</div>
+                    <div class="stat-value">$84,250 <span class="stat-unit">USD</span></div>
+                    <div id="kpi-spark-1" class="stat-sparkline" aria-label="Tendencia de ingresos recurrentes"></div>
                   </div>
-                  <div class="stat-value">27</div>
-                  <div class="small text-secondary">usuarios conectados</div>
-                </div></div>
+                  <div class="stat-footer">
+                    <span>Últimos 30 días</span>
+                    <a href="#graficas">Ver detalle <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card stat card-hover h-100">
+                  <div class="card-body">
+                    <div class="stat-top">
+                      <div class="stat-icon bg-indigo-soft text-indigo"><i class="ti ti-users" aria-hidden="true"></i></div>
+                      <span class="stat-delta up">6.8%</span>
+                    </div>
+                    <div class="stat-label">Usuarios activos</div>
+                    <div class="stat-value">4,892</div>
+                    <div id="kpi-spark-2" class="stat-sparkline" aria-label="Tendencia de usuarios activos"></div>
+                  </div>
+                  <div class="stat-footer">
+                    <span>+312 nuevos</span>
+                    <a href="#tablas">Ver usuarios <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card stat card-hover h-100">
+                  <div class="card-body">
+                    <div class="stat-top">
+                      <div class="stat-icon bg-teal-soft text-teal"><i class="ti ti-shopping-bag" aria-hidden="true"></i></div>
+                      <span class="stat-delta flat">0.0%</span>
+                    </div>
+                    <div class="stat-label">Pedidos diarios</div>
+                    <div class="stat-value">1,284</div>
+                    <div id="kpi-spark-3" class="stat-sparkline" aria-label="Tendencia de pedidos diarios"></div>
+                  </div>
+                  <div class="stat-footer">
+                    <span>Estable vs. ayer</span>
+                    <a href="#datatables">Pedidos <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card stat card-hover h-100">
+                  <div class="card-body">
+                    <div class="stat-top">
+                      <div class="stat-icon bg-danger-soft text-danger"><i class="ti ti-trending-down" aria-hidden="true"></i></div>
+                      <span class="stat-delta down">1.3%</span>
+                    </div>
+                    <div class="stat-label">Tasa de cancelación</div>
+                    <div class="stat-value">2.4%</div>
+                    <div id="kpi-spark-4" class="stat-sparkline" aria-label="Tendencia de cancelación"></div>
+                  </div>
+                  <div class="stat-footer">
+                    <span>Meta &lt; 3.0%</span>
+                    <a href="#graficas">Analizar <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Tira de KPIs agrupados <code>.stat-group</code></div>
+          <div class="docs-preview docs-soft">
+            <div class="card stat-group">
+              <div class="stat-group-item">
+                <div class="stat-label">Facturación neta</div>
+                <div class="stat-value">$142,800 <span class="stat-delta up">9.4%</span></div>
+                <div class="stat-meta">vs. $130,500 trimestre anterior</div>
+              </div>
+              <div class="stat-group-item">
+                <div class="stat-label">Ticket promedio</div>
+                <div class="stat-value">$118.40 <span class="stat-delta up">3.1%</span></div>
+                <div class="stat-meta">1,206 transacciones</div>
+              </div>
+              <div class="stat-group-item">
+                <div class="stat-label">Tiempo de respuesta</div>
+                <div class="stat-value">142 ms <span class="stat-delta flat">0.2%</span></div>
+                <div class="stat-meta">SLA garantizado 99.95%</div>
+              </div>
+              <div class="stat-group-item">
+                <div class="stat-label">Incidencias abiertas</div>
+                <div class="stat-value">7 <span class="stat-delta down">22%</span></div>
+                <div class="stat-meta">2 prioridad alta</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Con progreso de meta, desglose y estado en vivo</div>
+          <div class="docs-preview docs-soft">
+            <div class="row g-3">
+              <div class="col-12 col-md-4">
+                <div class="card stat card-accent-success h-100">
+                  <div class="card-body">
+                    <div class="stat-top">
+                      <div class="stat-label">Objetivo trimestral</div>
+                      <span class="badge badge-soft-success">En ruta</span>
+                    </div>
+                    <div class="stat-value">$84,250 <span class="stat-unit">/ $100k</span></div>
+                    <div class="stat-progress">
+                      <div class="stat-progress-head"><span>Progreso</span><strong>84%</strong></div>
+                      <div class="progress" role="progressbar" aria-label="Progreso objetivo trimestral" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-success" style="width:84%"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="card stat h-100">
+                  <div class="card-body">
+                    <div class="stat-label">Suscripciones activas</div>
+                    <div class="stat-value">1,284</div>
+                    <div class="stat-breakdown">
+                      <div>
+                        <div class="stat-breakdown-label">Plan Pro</div>
+                        <div class="stat-breakdown-value">912</div>
+                      </div>
+                      <div>
+                        <div class="stat-breakdown-label">Enterprise</div>
+                        <div class="stat-breakdown-value">372</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="card stat h-100">
+                  <div class="card-body">
+                    <div class="stat-top">
+                      <div class="stat-label">Sesiones en vivo</div>
+                      <span class="status status-success status-pulse">En vivo</span>
+                    </div>
+                    <div class="stat-value">318 <span class="stat-unit">usuarios</span></div>
+                    <div class="stat-meta">Pico del día: 412 a las 11:30</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ GRÁFICAS ============ -->
+      <section class="docs-section" id="graficas">
+        <h2>Gráficas <span class="badge badge-soft-success align-middle">add-on</span></h2>
+        <p class="docs-lead">Add-on opcional basado en <strong>ApexCharts</strong> (<code>mi-ui.charts.min.css</code> + <code>mi-ui.charts.min.js</code>). Incluye presets listos para paneles de administración (<code>area</code>, <code>line</code>, <code>bar</code>, <code>stackedBar</code>, <code>horizontalBar</code>), localización en español y sincronización automática con el modo claro/oscuro.</p>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Área y Línea (tendencias temporales)</div>
+          <div class="docs-preview docs-soft">
+            <div class="row g-4">
+              <div class="col-12 col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header">
+                    <div>
+                      <h3 class="card-title">Ingresos mensuales</h3>
+                      <div class="card-subtitle small">Preset <code>area</code> con degradado suave</div>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div id="chart-docs-area" class="mi-chart" aria-label="Gráfica de área de ingresos mensuales"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-lg-6">
+                <div class="card h-100">
+                  <div class="card-header">
+                    <div>
+                      <h3 class="card-title">Sesiones vs. Conversiones</h3>
+                      <div class="card-subtitle small">Preset <code>line</code> comparativa multi-serie</div>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div id="chart-docs-line" class="mi-chart" aria-label="Gráfica de línea de sesiones y conversiones"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Barras (verticales, apiladas y horizontales)</div>
+          <div class="docs-preview docs-soft">
+            <div class="row g-4">
+              <div class="col-12 col-lg-4">
+                <div class="card h-100">
+                  <div class="card-header">
+                    <div>
+                      <h3 class="card-title">Ventas por mes</h3>
+                      <div class="card-subtitle small">Preset <code>bar</code></div>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div id="chart-docs-bar" class="mi-chart" aria-label="Gráfica de barras verticales de ventas por mes"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-lg-4">
+                <div class="card h-100">
+                  <div class="card-header">
+                    <div>
+                      <h3 class="card-title">Canales por trimestre</h3>
+                      <div class="card-subtitle small">Preset <code>stackedBar</code></div>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div id="chart-docs-stacked" class="mi-chart" aria-label="Gráfica de barras apiladas por canal"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-lg-4">
+                <div class="card h-100">
+                  <div class="card-header">
+                    <div>
+                      <h3 class="card-title">Top categorías</h3>
+                      <div class="card-subtitle small">Preset <code>horizontalBar</code></div>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div id="chart-docs-hbar" class="mi-chart" aria-label="Gráfica de barras horizontales de top categorías"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Uso programático y declarativo</div>
+          <pre class="docs-code docs-code-static" tabindex="0"><code>// Programático (después de cargar mi-ui.charts.min.js)
+MiUI.chart("#mi-grafica", {
+  preset: "area", // area | line | bar | stackedBar | horizontalBar
+  series: [{ name: "Ingresos", data: [31, 40, 28, 51, 42, 68] }],
+  xaxis: { categories: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"] }
+});
+
+// Declarativo en HTML
+&lt;div class="mi-chart"
+     data-mi-chart-preset="bar"
+     data-mi-chart='{"series":[{"name":"Ventas","data":[12,19,15,24]}],"xaxis":{"categories":["Q1","Q2","Q3","Q4"]}}'&gt;
+&lt;/div&gt;</code></pre>
         </div>
       </section>
 
@@ -1342,6 +1567,7 @@ t.hide();</code></pre>
 <script src="../dist/js/mi-ui.min.js"></script>
 <script src="../dist/js/mi-ui.datatables.min.js"></script>
 <script src="../dist/js/mi-ui.forms.min.js"></script>
+<script src="../dist/js/mi-ui.charts.min.js"></script>
 <!-- Script de la documentación: agrega "Ver código" a cada ejemplo leyendo su HTML real -->
 <script>
   (function () {
@@ -1394,6 +1620,60 @@ t.hide();</code></pre>
         { title: "Monto", data: "amount", className: "text-end font-monospace", render: DataTable.render.number(",", ".", 2, "$") }
       ],
       order: [[0, "desc"]]
+    });
+
+    // Charts add-on examples (initialized after "Ver código" captures clean markup)
+    MiUI.chart("#kpi-spark-1", { preset: "sparkline", colors: ["#2563eb"], series: [{ data: [42, 48, 45, 56, 61, 68, 74, 84] }] });
+    MiUI.chart("#kpi-spark-2", { preset: "sparkline", colors: ["#4f46e5"], series: [{ data: [3100, 3400, 3550, 3900, 4120, 4480, 4690, 4892] }] });
+    MiUI.chart("#kpi-spark-3", { preset: "sparklineBar", colors: ["#0f766e"], series: [{ data: [145, 162, 158, 170, 165, 159, 164, 161] }] });
+    MiUI.chart("#kpi-spark-4", { preset: "sparkline", colors: ["#dc2626"], series: [{ data: [3.4, 3.1, 3.2, 2.9, 2.8, 2.6, 2.5, 2.4] }] });
+
+    MiUI.chart("#chart-docs-area", {
+      preset: "area",
+      chart: { height: 260 },
+      series: [
+        { name: "Ingresos", data: [32, 41, 38, 52, 58, 67] },
+        { name: "Gastos", data: [20, 24, 22, 29, 31, 34] }
+      ],
+      xaxis: { categories: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"] },
+      yaxis: { labels: { formatter: function (v) { return "$" + v + "k"; } } }
+    });
+
+    MiUI.chart("#chart-docs-line", {
+      preset: "line",
+      chart: { height: 260 },
+      series: [
+        { name: "Sesiones", data: [1200, 1480, 1390, 1720, 1890, 2140] },
+        { name: "Conversiones", data: [310, 390, 360, 480, 520, 610] }
+      ],
+      xaxis: { categories: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"] }
+    });
+
+    MiUI.chart("#chart-docs-bar", {
+      preset: "bar",
+      chart: { height: 250 },
+      series: [{ name: "Ventas", data: [44, 55, 41, 67, 58, 72] }],
+      xaxis: { categories: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"] },
+      legend: { show: false }
+    });
+
+    MiUI.chart("#chart-docs-stacked", {
+      preset: "stackedBar",
+      chart: { height: 250 },
+      series: [
+        { name: "Orgánico", data: [240, 310, 350, 410] },
+        { name: "Referido", data: [120, 150, 180, 210] },
+        { name: "Directo", data: [90, 110, 125, 150] }
+      ],
+      xaxis: { categories: ["Q1", "Q2", "Q3", "Q4"] }
+    });
+
+    MiUI.chart("#chart-docs-hbar", {
+      preset: "horizontalBar",
+      chart: { height: 250 },
+      series: [{ name: "Ingresos", data: [34, 26, 19, 13] }],
+      xaxis: { categories: ["SaaS", "Enterprise", "Add-ons", "Soporte"] },
+      legend: { show: false }
     });
   })();
 </script>

@@ -42,6 +42,23 @@
     margin-bottom: .25rem;
   }
 
+  .breadcrumb {
+    margin-bottom: .375rem;
+    font-size: $font-size-sm;
+    --#{$prefix}breadcrumb-divider-color: var(--#{$prefix}secondary-color);
+
+    a {
+      color: var(--#{$prefix}secondary-color);
+      font-weight: 500;
+      &:hover { color: var(--#{$prefix}emphasis-color); text-decoration: none; }
+    }
+
+    .breadcrumb-item.active {
+      color: var(--#{$prefix}emphasis-color);
+      font-weight: 500;
+    }
+  }
+
   .page-title {
     margin: 0;
     font-size: 1.5rem;
@@ -54,6 +71,8 @@
 
   .page-actions {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: .75rem;
   }
 }

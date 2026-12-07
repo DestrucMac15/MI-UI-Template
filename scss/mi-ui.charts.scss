@@ -1,0 +1,16 @@
+/*!
+ * mi-ui charts add-on — ApexCharts styled for mi-ui (light & dark mode).
+ * Load after mi-ui.css.
+ */
+
+// Tokens only (no Bootstrap CSS output here)
+@import "bootstrap/scss/functions";
+@import "variables";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "maps";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+
+// mi-ui skin for ApexCharts
+@import "components/charts";

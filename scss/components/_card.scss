@@ -41,3 +41,24 @@
 @each $color, $value in $theme-colors {
   .card-accent-#{$color} { border-top: 3px solid $value; }
 }
+
+// Subtle interactive lift for clickable or KPI cards
+.card-hover {
+  transition: box-shadow .18s ease, transform .18s ease;
+
+  &:hover {
+    box-shadow: $tw-shadow-md, $tw-ring;
+    transform: translateY(-1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover { transform: none; }
+  }
+}
+
+@include color-mode(dark) {
+  .card-hover:hover {
+    box-shadow: 0 0 0 1px rgba($white, .16);
+  }
+}

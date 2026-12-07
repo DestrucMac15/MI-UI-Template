@@ -1,0 +1,176 @@
+// ApexCharts skin matching mi-ui's Tailwind UI aesthetic (light & dark mode)
+
+.mi-chart {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+
+  &.stat-sparkline,
+  &.mi-chart-sparkline {
+    min-height: 3rem;
+  }
+
+  .apexcharts-canvas {
+    margin: 0 auto;
+    font-family: $font-family-sans-serif;
+  }
+
+  .apexcharts-text,
+  .apexcharts-datalabel,
+  .apexcharts-legend-text {
+    font-family: $font-family-sans-serif !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .apexcharts-xaxis-label,
+  .apexcharts-yaxis-label {
+    font-weight: 500;
+  }
+
+  // Legend spacing and pill-like rhythm
+  .apexcharts-legend {
+    padding: .25rem 0 0 !important;
+    gap: .5rem 1rem;
+  }
+
+  .apexcharts-legend-series {
+    display: inline-flex !important;
+    align-items: center;
+    gap: .375rem;
+    margin: 0 !important;
+  }
+
+  .apexcharts-legend-marker {
+    border-radius: 50rem !important;
+    margin-inline-end: 0 !important;
+  }
+
+  // Tooltip: white surface + hairline ring + shadow-lg
+  .apexcharts-tooltip {
+    background: var(--#{$prefix}surface) !important;
+    color: var(--#{$prefix}body-color) !important;
+    border: 1px solid var(--#{$prefix}border-color) !important;
+    border-radius: $border-radius-lg !important;
+    box-shadow: $tw-shadow-lg !important;
+    font-family: $font-family-sans-serif !important;
+    font-size: $font-size-sm !important;
+    overflow: hidden;
+  }
+
+  .apexcharts-tooltip-title {
+    background: var(--#{$prefix}tertiary-bg) !important;
+    border-bottom: 1px solid var(--#{$prefix}border-color) !important;
+    color: var(--#{$prefix}emphasis-color) !important;
+    font-weight: 600 !important;
+    font-size: $font-size-sm !important;
+    padding: .5rem .75rem !important;
+    margin-bottom: 0 !important;
+  }
+
+  .apexcharts-tooltip-series-group {
+    padding: .375rem .75rem !important;
+    background: transparent !important;
+
+    &:first-of-type { padding-top: .5rem !important; }
+    &:last-of-type { padding-bottom: .5rem !important; }
+  }
+
+  .apexcharts-tooltip-marker {
+    width: .5rem !important;
+    height: .5rem !important;
+    margin-inline-end: .5rem !important;
+  }
+
+  .apexcharts-tooltip-text-y-label {
+    color: var(--#{$prefix}secondary-color);
+  }
+
+  .apexcharts-tooltip-text-y-value {
+    color: var(--#{$prefix}emphasis-color);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Crosshair x-axis tooltip badge
+  .apexcharts-xaxistooltip {
+    background: var(--#{$prefix}emphasis-color) !important;
+    color: var(--#{$prefix}surface) !important;
+    border: 0 !important;
+    border-radius: $border-radius !important;
+    font-size: $font-size-sm !important;
+    font-weight: 500;
+    box-shadow: $tw-shadow-md;
+
+    &::before,
+    &::after {
+      border-bottom-color: var(--#{$prefix}emphasis-color) !important;
+    }
+  }
+
+  // Export menu (when toolbar is enabled)
+  .apexcharts-menu {
+    background: var(--#{$prefix}surface) !important;
+    border: 1px solid var(--#{$prefix}border-color) !important;
+    border-radius: $border-radius !important;
+    box-shadow: $tw-shadow-lg !important;
+    padding: .25rem !important;
+  }
+
+  .apexcharts-menu-item {
+    color: var(--#{$prefix}body-color) !important;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-sm;
+    padding: .375rem .625rem !important;
+
+    &:hover {
+      background: var(--#{$prefix}tertiary-bg) !important;
+      color: var(--#{$prefix}emphasis-color) !important;
+    }
+  }
+}
+
+// Compact period switcher inside chart card headers
+.chart-period {
+  display: inline-flex;
+  padding: .1875rem;
+  border-radius: $border-radius;
+  background: var(--#{$prefix}secondary-bg);
+  gap: .125rem;
+
+  .btn {
+    border: 0;
+    box-shadow: none;
+    padding: .25rem .625rem;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: var(--#{$prefix}body-color);
+    background: transparent;
+    border-radius: $border-radius-sm;
+
+    &:hover {
+      color: var(--#{$prefix}emphasis-color);
+    }
+
+    &.active {
+      background: var(--#{$prefix}surface);
+      color: var(--#{$prefix}emphasis-color);
+      box-shadow: $tw-shadow-sm;
+    }
+  }
+}
+
+@include color-mode(dark) {
+  .mi-chart {
+    .apexcharts-tooltip {
+      box-shadow: 0 0 0 1px rgba($white, .1), 0 10px 25px -5px rgba($black, .45) !important;
+    }
+
+    .apexcharts-menu {
+      box-shadow: 0 0 0 1px rgba($white, .1), 0 10px 25px -5px rgba($black, .45) !important;
+    }
+  }
+
+  .chart-period .btn.active {
+    box-shadow: 0 0 0 1px rgba($white, .1);
+  }
+}

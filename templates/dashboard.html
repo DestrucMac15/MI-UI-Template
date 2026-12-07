@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · mi-ui</title>
+
+  <link rel="preconnect" href="https://rsms.me/">
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+
+  <link rel="stylesheet" href="../dist/css/mi-ui.min.css">
+  <link rel="stylesheet" href="../dist/icons/tabler-icons.min.css">
+  <link rel="stylesheet" href="../dist/css/mi-ui.charts.min.css">
+
+  <script>
+    (function () {
+      var m = "auto"; try { m = localStorage.getItem("mi-ui:theme") || "auto"; } catch (e) {}
+      if (m === "auto") m = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-bs-theme", m);
+    })();
+  </script>
+</head>
+<body>
+<div class="page">
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar">
+    <a href="dashboard.html" class="sidebar-brand"><span class="brand-logo">M</span><span class="brand-text">mi-ui</span></a>
+
+    <ul class="sidebar-nav">
+      <li class="sidebar-heading">Principal</li>
+      <li><a class="sidebar-link active" href="dashboard.html"><i class="ti ti-layout-dashboard" aria-hidden="true"></i><span>Dashboard</span></a></li>
+      <li><a class="sidebar-link" href="../docs/index.html#graficas"><i class="ti ti-chart-area-line" aria-hidden="true"></i><span>Gráficas</span><span class="badge badge-soft-primary">nuevo</span></a></li>
+      <li><a class="sidebar-link" href="../docs/index.html"><i class="ti ti-components" aria-hidden="true"></i><span>Catálogo UI</span></a></li>
+
+      <li class="sidebar-heading">Operaciones</li>
+      <li><a class="sidebar-link" href="#pedidos"><i class="ti ti-shopping-cart" aria-hidden="true"></i><span>Pedidos</span><span class="badge badge-soft-success">12</span></a></li>
+      <li><a class="sidebar-link" href="#clientes"><i class="ti ti-users" aria-hidden="true"></i><span>Clientes</span></a></li>
+      <li>
+        <a class="sidebar-link" href="#menu-config" data-bs-toggle="collapse" aria-expanded="false" aria-controls="menu-config"><i class="ti ti-settings" aria-hidden="true"></i><span>Configuración</span></a>
+        <ul class="sidebar-submenu collapse" id="menu-config">
+          <li><a class="sidebar-link" href="#general">General</a></li>
+          <li><a class="sidebar-link" href="#permisos">Permisos</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer small">
+      <span>mi-ui v0.5.0</span>
+      <span class="status status-success">En línea</span>
+    </div>
+  </aside>
+
+  <div class="page-wrapper">
+    <!-- ===== Topbar ===== -->
+    <header class="topbar">
+      <button class="btn btn-ghost btn-icon" data-mi-toggle="sidebar" aria-label="Alternar menú"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+
+      <div class="topbar-search-wrap d-none d-md-block">
+        <i class="ti ti-search topbar-search-icon" aria-hidden="true"></i>
+        <input id="global-search" class="form-control" type="search" placeholder="Buscar métricas, pedidos o clientes…" aria-label="Buscar">
+        <kbd class="topbar-kbd">Ctrl K</kbd>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-ghost btn-icon" data-mi-toggle="theme" aria-label="Cambiar tema"><i class="ti ti-moon" aria-hidden="true"></i></button>
+
+        <div class="dropdown">
+          <button class="btn btn-ghost btn-icon position-relative" data-bs-toggle="dropdown" aria-label="Notificaciones">
+            <i class="ti ti-bell" aria-hidden="true"></i>
+            <span class="topbar-dot" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end dropdown-notifications">
+            <div class="dropdown-notifications-header">
+              <span>Notificaciones</span>
+              <span class="badge badge-soft-primary">2 nuevas</span>
+            </div>
+            <a href="#actividad" class="dropdown-notifications-item">
+              <span class="avatar avatar-sm bg-success-soft text-success"><i class="ti ti-receipt" aria-hidden="true"></i></span>
+              <div class="small">
+                <div class="fw-medium text-body-emphasis">Factura #4821 pagada ($3,420)</div>
+                <div class="text-secondary">Hace 8 minutos</div>
+              </div>
+            </a>
+            <a href="#actividad" class="dropdown-notifications-item">
+              <span class="avatar avatar-sm bg-primary-soft text-primary"><i class="ti ti-user-plus" aria-hidden="true"></i></span>
+              <div class="small">
+                <div class="fw-medium text-body-emphasis">14 nuevos registros hoy</div>
+                <div class="text-secondary">Hace 1 hora</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <a href="#" class="d-flex" data-bs-toggle="dropdown" aria-label="Menú de usuario"><span class="avatar avatar-sm bg-primary-soft text-primary">ML</span></a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li class="dropdown-user-header">
+              <div class="dropdown-user-name">Marco López</div>
+              <div class="dropdown-user-meta">admin@mi-ui.dev</div>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="../docs/index.html"><i class="ti ti-book" aria-hidden="true"></i>Documentación</a></li>
+            <li><a class="dropdown-item" href="#config"><i class="ti ti-settings" aria-hidden="true"></i>Preferencias</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="#logout"><i class="ti ti-logout" aria-hidden="true"></i>Cerrar sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== Main Content ===== -->
+    <main class="page-body">
+      <div class="page-header">
+        <div>
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="../docs/index.html">mi-ui</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+            </ol>
+          </nav>
+          <h1 class="page-title">Resumen ejecutivo</h1>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-white" id="btn-export"><i class="ti ti-download" aria-hidden="true"></i>Exportar CSV</button>
+          <button class="btn btn-primary" id="btn-new-report"><i class="ti ti-plus" aria-hidden="true"></i>Nuevo reporte</button>
+        </div>
+      </div>
+
+      <!-- ===== KPI Row ===== -->
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card stat card-hover h-100">
+            <div class="card-body">
+              <div class="stat-top">
+                <div class="stat-icon bg-primary-soft text-primary"><i class="ti ti-currency-dollar" aria-hidden="true"></i></div>
+                <span class="stat-delta up">12.4%</span>
+              </div>
+              <div class="stat-label">Ingresos mensuales</div>
+              <div class="stat-value">$84,250 <span class="stat-unit">USD</span></div>
+              <div id="dash-spark-1" class="stat-sparkline" aria-label="Tendencia de ingresos mensuales"></div>
+            </div>
+            <div class="stat-footer">
+              <span>vs. $74,950 mes ant.</span>
+              <a href="#chart-revenue">Detalle <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card stat card-hover h-100">
+            <div class="card-body">
+              <div class="stat-top">
+                <div class="stat-icon bg-indigo-soft text-indigo"><i class="ti ti-users" aria-hidden="true"></i></div>
+                <span class="stat-delta up">6.8%</span>
+              </div>
+              <div class="stat-label">Usuarios activos</div>
+              <div class="stat-value">4,892</div>
+              <div id="dash-spark-2" class="stat-sparkline" aria-label="Tendencia de usuarios activos"></div>
+            </div>
+            <div class="stat-footer">
+              <span>+312 nuevos</span>
+              <a href="#actividad">Ver clientes <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card stat card-hover h-100">
+            <div class="card-body">
+              <div class="stat-top">
+                <div class="stat-icon bg-teal-soft text-teal"><i class="ti ti-shopping-bag" aria-hidden="true"></i></div>
+                <span class="stat-delta up">4.1%</span>
+              </div>
+              <div class="stat-label">Pedidos completados</div>
+              <div class="stat-value">1,284</div>
+              <div id="dash-spark-3" class="stat-sparkline" aria-label="Tendencia de pedidos completados"></div>
+            </div>
+            <div class="stat-footer">
+              <span>Entrega 98.6%</span>
+              <a href="#actividad">Ver pedidos <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card stat card-hover h-100">
+            <div class="card-body">
+              <div class="stat-top">
+                <div class="stat-icon bg-danger-soft text-danger"><i class="ti ti-activity" aria-hidden="true"></i></div>
+                <span class="stat-delta down">1.3%</span>
+              </div>
+              <div class="stat-label">Tasa de abandono</div>
+              <div class="stat-value">2.4%</div>
+              <div id="dash-spark-4" class="stat-sparkline" aria-label="Tendencia de tasa de abandono"></div>
+            </div>
+            <div class="stat-footer">
+              <span>Meta &lt; 3.0%</span>
+              <a href="#chart-channels">Canales <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Primary Charts Row ===== -->
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-lg-8">
+          <div class="card h-100">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Ingresos vs. Gastos</h2>
+                <div class="card-subtitle small">Evolución financiera comparativa del periodo</div>
+              </div>
+              <div class="card-actions">
+                <div class="chart-period" role="group" aria-label="Periodo de la gráfica">
+                  <button type="button" class="btn" data-period="7d">7D</button>
+                  <button type="button" class="btn" data-period="30d">30D</button>
+                  <button type="button" class="btn active" data-period="12m">12M</button>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="chart-revenue" class="mi-chart" aria-label="Gráfica de área de ingresos y gastos"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="card h-100">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Ingresos por categoría</h2>
+                <div class="card-subtitle small">Top 5 líneas de negocio (miles USD)</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="chart-categories" class="mi-chart" aria-label="Gráfica de barras horizontales de ingresos por categoría"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Secondary Chart + Activity Table ===== -->
+      <div class="row g-4">
+        <div class="col-12 col-lg-5">
+          <div class="card h-100">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Adquisición por canal</h2>
+                <div class="card-subtitle small">Usuarios nuevos apilados por trimestre</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="chart-channels" class="mi-chart" aria-label="Gráfica de barras apiladas de adquisición por canal"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7" id="actividad">
+          <div class="card h-100">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Actividad reciente</h2>
+                <div class="card-subtitle small">Últimas transacciones registradas</div>
+              </div>
+              <div class="card-actions">
+                <a href="../docs/index.html#datatables" class="btn btn-sm btn-white">Ver todas</a>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table card-table align-middle">
+                <thead>
+                  <tr>
+                    <th>Cliente</th>
+                    <th>Plan</th>
+                    <th>Estado</th>
+                    <th class="text-end">Monto</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        <span class="avatar avatar-sm bg-primary-soft text-primary">AG</span>
+                        <div>
+                          <div class="fw-medium text-body-emphasis">Ana García</div>
+                          <div class="small text-secondary">ana@acmecorp.io</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge badge-soft-indigo">Enterprise</span></td>
+                    <td><span class="status status-success">Pagado</span></td>
+                    <td class="text-end fw-semibold text-body-emphasis">$2,400</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        <span class="avatar avatar-sm bg-teal-soft text-teal">CR</span>
+                        <div>
+                          <div class="fw-medium text-body-emphasis">Carlos Ruiz</div>
+                          <div class="small text-secondary">carlos@norte.mx</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge badge-soft-primary">Pro</span></td>
+                    <td><span class="status status-success">Pagado</span></td>
+                    <td class="text-end fw-semibold text-body-emphasis">$890</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        <span class="avatar avatar-sm bg-warning-soft text-warning-emphasis">SM</span>
+                        <div>
+                          <div class="fw-medium text-body-emphasis">Sofía Méndez</div>
+                          <div class="small text-secondary">sofia@estudio.co</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge badge-soft-primary">Pro</span></td>
+                    <td><span class="status status-warning">Pendiente</span></td>
+                    <td class="text-end fw-semibold text-body-emphasis">$640</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        <span class="avatar avatar-sm bg-purple-soft text-purple">DT</span>
+                        <div>
+                          <div class="fw-medium text-body-emphasis">Diego Torres</div>
+                          <div class="small text-secondary">diego@logis.es</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge badge-soft-secondary">Starter</span></td>
+                    <td><span class="status status-danger">Fallido</span></td>
+                    <td class="text-end fw-semibold text-body-emphasis">$190</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="page-footer d-flex flex-wrap justify-content-between gap-2">
+      <span>© 2026 mi-ui · Plantilla de Dashboard</span>
+      <a href="../docs/index.html" class="text-secondary">Volver al catálogo de componentes</a>
+    </footer>
+  </div>
+</div>
+
+<script src="../dist/js/mi-ui.min.js"></script>
+<script src="../dist/js/mi-ui.charts.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Ctrl+K / Cmd+K shortcut focuses topbar search
+    document.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        var input = document.getElementById("global-search");
+        if (input && input.offsetParent !== null) {
+          e.preventDefault();
+          input.focus();
+        }
+      }
+    });
+
+    // 0. KPI Sparklines
+    MiUI.chart("#dash-spark-1", { preset: "sparkline", colors: ["#2563eb"], series: [{ data: [42, 48, 45, 56, 61, 68, 74, 84] }] });
+    MiUI.chart("#dash-spark-2", { preset: "sparkline", colors: ["#4f46e5"], series: [{ data: [3100, 3400, 3550, 3900, 4120, 4480, 4690, 4892] }] });
+    MiUI.chart("#dash-spark-3", { preset: "sparklineBar", colors: ["#0f766e"], series: [{ data: [120, 142, 138, 160, 155, 168, 174, 182] }] });
+    MiUI.chart("#dash-spark-4", { preset: "sparkline", colors: ["#dc2626"], series: [{ data: [3.4, 3.1, 3.2, 2.9, 2.8, 2.6, 2.5, 2.4] }] });
+
+    // 1. Revenue vs Expenses (Area chart with interactive period switcher)
+    var periods = {
+      "7d": {
+        categories: ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
+        series: [
+          { name: "Ingresos", data: [4200, 5100, 4850, 6200, 7100, 5400, 4900] },
+          { name: "Gastos", data: [2100, 2400, 2300, 2800, 3100, 2200, 1950] }
+        ]
+      },
+      "30d": {
+        categories: ["Sem 1", "Sem 2", "Sem 3", "Sem 4"],
+        series: [
+          { name: "Ingresos", data: [18400, 21200, 19800, 24850] },
+          { name: "Gastos", data: [9200, 10400, 9900, 11300] }
+        ]
+      },
+      "12m": {
+        categories: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
+        series: [
+          { name: "Ingresos", data: [42, 48, 45, 56, 61, 58, 66, 72, 69, 77, 81, 84] },
+          { name: "Gastos", data: [26, 28, 27, 31, 33, 32, 35, 38, 36, 39, 41, 42] }
+        ]
+      }
+    };
+
+    var revenueChart = MiUI.chart("#chart-revenue", {
+      preset: "area",
+      chart: { height: 310 },
+      series: periods["12m"].series,
+      xaxis: { categories: periods["12m"].categories },
+      yaxis: {
+        labels: {
+          formatter: function (v) { return "$" + v + "k"; }
+        }
+      }
+    });
+
+    document.querySelectorAll(".chart-period [data-period]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.getAttribute("data-period");
+        var data = periods[key];
+        if (!data) return;
+        document.querySelectorAll(".chart-period .btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        revenueChart.updateOptions({
+          xaxis: { categories: data.categories },
+          yaxis: {
+            labels: {
+              formatter: function (v) { return key === "12m" ? "$" + v + "k" : "$" + v.toLocaleString("es"); }
+            }
+          }
+        });
+        revenueChart.updateSeries(data.series);
+      });
+    });
+
+    // 2. Categories (Horizontal Bar)
+    MiUI.chart("#chart-categories", {
+      preset: "horizontalBar",
+      chart: { height: 310 },
+      series: [{ name: "Ingresos", data: [32, 24, 18, 14, 9] }],
+      xaxis: {
+        categories: ["SaaS Core", "Enterprise", "Add-ons", "Consultoría", "Soporte"],
+        labels: { formatter: function (v) { return "$" + v + "k"; } }
+      },
+      legend: { show: false }
+    });
+
+    // 3. Acquisition by channel (Stacked Bar)
+    MiUI.chart("#chart-channels", {
+      preset: "stackedBar",
+      chart: { height: 290 },
+      series: [
+        { name: "Orgánico", data: [340, 410, 460, 520] },
+        { name: "Referido", data: [180, 210, 245, 290] },
+        { name: "Directo", data: [120, 140, 155, 195] }
+      ],
+      xaxis: { categories: ["Q1", "Q2", "Q3", "Q4"] }
+    });
+
+    // Feedback toasts for demo buttons
+    document.getElementById("btn-export").addEventListener("click", function () {
+      MiUI.toast.info("Generando archivo CSV del periodo seleccionado…", { title: "Exportación" });
+    });
+    document.getElementById("btn-new-report").addEventListener("click", function () {
+      MiUI.toast.success("Reporte programado correctamente.", { title: "Listo" });
+    });
+  });
+</script>
+</body>
+</html>

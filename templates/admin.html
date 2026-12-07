@@ -13,8 +13,10 @@
   <link rel="stylesheet" href="assets/mi-ui/css/mi-ui.min.css">
   <!-- Tabler Icons webfont: <i class="ti ti-home"></i> → https://tabler.io/icons -->
   <link rel="stylesheet" href="assets/mi-ui/icons/tabler-icons.min.css">
-  <!-- Optional DataTables add-on -->
+  <!-- Optional add-ons (uncomment the ones you use) -->
   <!-- <link rel="stylesheet" href="assets/mi-ui/css/mi-ui.datatables.min.css"> -->
+  <!-- <link rel="stylesheet" href="assets/mi-ui/css/mi-ui.forms.min.css"> -->
+  <!-- <link rel="stylesheet" href="assets/mi-ui/css/mi-ui.charts.min.css"> -->
 
   <!-- Apply the saved theme before first paint (prevents a light/dark flash) -->
   <script>
@@ -33,10 +35,11 @@
 
     <ul class="sidebar-nav">
       <!-- The link matching the current URL gets .active automatically -->
-      <li><a class="sidebar-link" href="/"><i class="ti ti-home" aria-hidden="true"></i><span>Inicio</span></a></li>
+      <li><a class="sidebar-link" href="/"><i class="ti ti-layout-dashboard" aria-hidden="true"></i><span>Inicio</span></a></li>
 
       <li class="sidebar-heading">Administración</li>
       <li><a class="sidebar-link" href="/usuarios"><i class="ti ti-users" aria-hidden="true"></i><span>Usuarios</span></a></li>
+      <li><a class="sidebar-link" href="/reportes"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>Reportes</span></a></li>
       <li>
         <a class="sidebar-link" href="#menu-config" data-bs-toggle="collapse" aria-expanded="false" aria-controls="menu-config"><i class="ti ti-settings" aria-hidden="true"></i><span>Configuración</span></a>
         <ul class="sidebar-submenu collapse" id="menu-config">
@@ -46,23 +49,65 @@
       </li>
     </ul>
 
-    <div class="sidebar-footer small">v1.0.0</div>
+    <div class="sidebar-footer small">
+      <span>v1.0.0</span>
+      <span class="status status-success">En línea</span>
+    </div>
   </aside>
 
   <div class="page-wrapper">
     <!-- ===== Topbar ===== -->
     <header class="topbar">
       <button class="btn btn-ghost btn-icon" data-mi-toggle="sidebar" aria-label="Alternar menú"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
-      <input class="form-control topbar-search d-none d-md-block" type="search" placeholder="Buscar…" aria-label="Buscar">
+
+      <div class="topbar-search-wrap d-none d-md-block">
+        <i class="ti ti-search topbar-search-icon" aria-hidden="true"></i>
+        <input class="form-control" type="search" placeholder="Buscar…" aria-label="Buscar">
+        <kbd class="topbar-kbd">Ctrl K</kbd>
+      </div>
+
       <div class="topbar-actions">
         <button class="btn btn-ghost btn-icon" data-mi-toggle="theme" aria-label="Cambiar tema"><i class="ti ti-moon" aria-hidden="true"></i></button>
-        <button class="btn btn-ghost btn-icon" aria-label="Notificaciones"><i class="ti ti-bell" aria-hidden="true"></i></button>
+
+        <div class="dropdown">
+          <button class="btn btn-ghost btn-icon position-relative" data-bs-toggle="dropdown" aria-label="Notificaciones">
+            <i class="ti ti-bell" aria-hidden="true"></i>
+            <span class="topbar-dot" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end dropdown-notifications">
+            <div class="dropdown-notifications-header">
+              <span>Notificaciones</span>
+              <span class="badge badge-soft-primary">2 nuevas</span>
+            </div>
+            <a href="#" class="dropdown-notifications-item">
+              <span class="avatar avatar-sm bg-primary-soft text-primary"><i class="ti ti-user-plus" aria-hidden="true"></i></span>
+              <div class="small">
+                <div class="fw-medium text-body-emphasis">Nuevo usuario registrado</div>
+                <div class="text-secondary">Hace 5 minutos</div>
+              </div>
+            </a>
+            <a href="#" class="dropdown-notifications-item">
+              <span class="avatar avatar-sm bg-success-soft text-success"><i class="ti ti-check" aria-hidden="true"></i></span>
+              <div class="small">
+                <div class="fw-medium text-body-emphasis">Respaldo completado</div>
+                <div class="text-secondary">Hace 1 hora</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
         <div class="dropdown">
           <a href="#" class="d-flex" data-bs-toggle="dropdown" aria-label="Menú de usuario"><span class="avatar avatar-sm bg-primary-soft text-primary">JP</span></a>
           <ul class="dropdown-menu dropdown-menu-end">
-            <li><a class="dropdown-item" href="/perfil">Perfil</a></li>
+            <li class="dropdown-user-header">
+              <div class="dropdown-user-name">Juan Pérez</div>
+              <div class="dropdown-user-meta">juan@miapp.com</div>
+            </li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item text-danger" href="/logout">Cerrar sesión</a></li>
+            <li><a class="dropdown-item" href="/perfil"><i class="ti ti-user" aria-hidden="true"></i>Perfil</a></li>
+            <li><a class="dropdown-item" href="/configuracion/general"><i class="ti ti-settings" aria-hidden="true"></i>Configuración</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="/logout"><i class="ti ti-logout" aria-hidden="true"></i>Cerrar sesión</a></li>
           </ul>
         </div>
       </div>
@@ -72,10 +117,16 @@
     <main class="page-body">
       <div class="page-header">
         <div>
-          <div class="page-pretitle">Sección</div>
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Sección</li>
+            </ol>
+          </nav>
           <h1 class="page-title">Título de la página</h1>
         </div>
         <div class="page-actions">
+          <button class="btn btn-white"><i class="ti ti-download" aria-hidden="true"></i>Exportar</button>
           <button class="btn btn-primary"><i class="ti ti-plus" aria-hidden="true"></i>Nuevo</button>
         </div>
       </div>
@@ -90,7 +141,9 @@
 </div>
 
 <script src="assets/mi-ui/js/mi-ui.min.js"></script>
-<!-- Optional DataTables add-on (after mi-ui.min.js) -->
+<!-- Optional add-ons (load after mi-ui.min.js) -->
 <!-- <script src="assets/mi-ui/js/mi-ui.datatables.min.js"></script> -->
+<!-- <script src="assets/mi-ui/js/mi-ui.forms.min.js"></script> -->
+<!-- <script src="assets/mi-ui/js/mi-ui.charts.min.js"></script> -->
 </body>
 </html>

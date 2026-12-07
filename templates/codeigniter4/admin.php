@@ -27,6 +27,8 @@ $toJs = static fn ($v) => json_encode($v, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX
   <!-- Tabler Icons webfont: <i class="ti ti-home"></i> → https://tabler.io/icons -->
   <link rel="stylesheet" href="<?= base_url('assets/mi-ui/icons/tabler-icons.min.css') ?>">
   <!-- <link rel="stylesheet" href="<?= base_url('assets/mi-ui/css/mi-ui.datatables.min.css') ?>"> -->
+  <!-- <link rel="stylesheet" href="<?= base_url('assets/mi-ui/css/mi-ui.forms.min.css') ?>"> -->
+  <!-- <link rel="stylesheet" href="<?= base_url('assets/mi-ui/css/mi-ui.charts.min.css') ?>"> -->
 
   <script>
     (function () {
@@ -58,23 +60,46 @@ $toJs = static fn ($v) => json_encode($v, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX
       </li>
     </ul>
 
-    <div class="sidebar-footer small">v1.0.0</div>
+    <div class="sidebar-footer small">
+      <span>v1.0.0</span>
+      <span class="status status-success">En línea</span>
+    </div>
   </aside>
 
   <div class="page-wrapper">
     <!-- ===== Topbar ===== -->
     <header class="topbar">
       <button class="btn btn-ghost btn-icon" data-mi-toggle="sidebar" aria-label="Alternar menú"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
-      <input class="form-control topbar-search d-none d-md-block" type="search" placeholder="Buscar…" aria-label="Buscar">
+      <div class="topbar-search-wrap d-none d-md-block">
+        <i class="ti ti-search topbar-search-icon" aria-hidden="true"></i>
+        <input class="form-control" type="search" placeholder="Buscar…" aria-label="Buscar">
+        <kbd class="topbar-kbd">Ctrl K</kbd>
+      </div>
       <div class="topbar-actions">
         <button class="btn btn-ghost btn-icon" data-mi-toggle="theme" aria-label="Cambiar tema"><i class="ti ti-moon" aria-hidden="true"></i></button>
-        <button class="btn btn-ghost btn-icon" aria-label="Notificaciones"><i class="ti ti-bell" aria-hidden="true"></i></button>
+        <div class="dropdown">
+          <button class="btn btn-ghost btn-icon position-relative" data-bs-toggle="dropdown" aria-label="Notificaciones">
+            <i class="ti ti-bell" aria-hidden="true"></i>
+            <span class="topbar-dot" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end dropdown-notifications">
+            <div class="dropdown-notifications-header">
+              <span>Notificaciones</span>
+            </div>
+            <div class="p-3 small text-secondary text-center">Sin notificaciones nuevas</div>
+          </div>
+        </div>
         <div class="dropdown">
           <a href="#" class="d-flex" data-bs-toggle="dropdown" aria-label="Menú de usuario"><span class="avatar avatar-sm bg-primary-soft text-primary">JP</span></a>
           <ul class="dropdown-menu dropdown-menu-end">
-            <li><a class="dropdown-item" href="<?= site_url('perfil') ?>">Perfil</a></li>
+            <li class="dropdown-user-header">
+              <div class="dropdown-user-name">Juan Pérez</div>
+              <div class="dropdown-user-meta">juan@miapp.com</div>
+            </li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item text-danger" href="<?= site_url('logout') ?>">Cerrar sesión</a></li>
+            <li><a class="dropdown-item" href="<?= site_url('perfil') ?>"><i class="ti ti-user" aria-hidden="true"></i>Perfil</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="<?= site_url('logout') ?>"><i class="ti ti-logout" aria-hidden="true"></i>Cerrar sesión</a></li>
           </ul>
         </div>
       </div>
@@ -83,6 +108,7 @@ $toJs = static fn ($v) => json_encode($v, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX
     <main class="page-body">
       <div class="page-header">
         <div>
+          <?= $this->renderSection('breadcrumb') ?>
           <h1 class="page-title"><?= $this->renderSection('title') ?></h1>
         </div>
         <div class="page-actions"><?= $this->renderSection('actions') ?></div>
@@ -97,6 +123,8 @@ $toJs = static fn ($v) => json_encode($v, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX
 
 <script src="<?= base_url('assets/mi-ui/js/mi-ui.min.js') ?>"></script>
 <!-- <script src="<?= base_url('assets/mi-ui/js/mi-ui.datatables.min.js') ?>"></script> -->
+<!-- <script src="<?= base_url('assets/mi-ui/js/mi-ui.forms.min.js') ?>"></script> -->
+<!-- <script src="<?= base_url('assets/mi-ui/js/mi-ui.charts.min.js') ?>"></script> -->
 
 <?php $flashSuccess = session()->getFlashdata('success'); $flashError = session()->getFlashdata('error'); ?>
 <?php if ($flashSuccess || $flashError): ?>

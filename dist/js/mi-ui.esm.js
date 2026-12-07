@@ -361,9 +361,20 @@ function stored() {
     return "auto";
   }
 }
+function syncToggleButtons(resolved) {
+  document.querySelectorAll('[data-mi-toggle="theme"]').forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(resolved === "dark"));
+    const icon = btn.querySelector("i.ti-moon, i.ti-sun");
+    if (icon) {
+      icon.classList.toggle("ti-sun", resolved === "dark");
+      icon.classList.toggle("ti-moon", resolved !== "dark");
+    }
+  });
+}
 function apply(mode) {
   const resolved = mode === "auto" ? media.matches ? "dark" : "light" : mode;
   document.documentElement.setAttribute("data-bs-theme", resolved);
+  syncToggleButtons(resolved);
 }
 function setTheme(mode) {
   try {

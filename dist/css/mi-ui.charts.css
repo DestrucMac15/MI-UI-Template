@@ -1,0 +1,148 @@
+@charset "UTF-8";
+/*!
+ * mi-ui charts add-on — ApexCharts styled for mi-ui (light & dark mode).
+ * Load after mi-ui.css.
+ */
+.mi-chart {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+}
+.mi-chart.stat-sparkline, .mi-chart.mi-chart-sparkline {
+  min-height: 3rem;
+}
+.mi-chart .apexcharts-canvas {
+  margin: 0 auto;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.mi-chart .apexcharts-text,
+.mi-chart .apexcharts-datalabel,
+.mi-chart .apexcharts-legend-text {
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+.mi-chart .apexcharts-xaxis-label,
+.mi-chart .apexcharts-yaxis-label {
+  font-weight: 500;
+}
+.mi-chart .apexcharts-legend {
+  padding: 0.25rem 0 0 !important;
+  gap: 0.5rem 1rem;
+}
+.mi-chart .apexcharts-legend-series {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0 !important;
+}
+.mi-chart .apexcharts-legend-marker {
+  border-radius: 50rem !important;
+  margin-inline-end: 0 !important;
+}
+.mi-chart .apexcharts-tooltip {
+  background: var(--mi-surface) !important;
+  color: var(--mi-body-color) !important;
+  border: 1px solid var(--mi-border-color) !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1) !important;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 0.75rem !important;
+  overflow: hidden;
+}
+.mi-chart .apexcharts-tooltip-title {
+  background: var(--mi-tertiary-bg) !important;
+  border-bottom: 1px solid var(--mi-border-color) !important;
+  color: var(--mi-emphasis-color) !important;
+  font-weight: 600 !important;
+  font-size: 0.75rem !important;
+  padding: 0.5rem 0.75rem !important;
+  margin-bottom: 0 !important;
+}
+.mi-chart .apexcharts-tooltip-series-group {
+  padding: 0.375rem 0.75rem !important;
+  background: transparent !important;
+}
+.mi-chart .apexcharts-tooltip-series-group:first-of-type {
+  padding-top: 0.5rem !important;
+}
+.mi-chart .apexcharts-tooltip-series-group:last-of-type {
+  padding-bottom: 0.5rem !important;
+}
+.mi-chart .apexcharts-tooltip-marker {
+  width: 0.5rem !important;
+  height: 0.5rem !important;
+  margin-inline-end: 0.5rem !important;
+}
+.mi-chart .apexcharts-tooltip-text-y-label {
+  color: var(--mi-secondary-color);
+}
+.mi-chart .apexcharts-tooltip-text-y-value {
+  color: var(--mi-emphasis-color);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.mi-chart .apexcharts-xaxistooltip {
+  background: var(--mi-emphasis-color) !important;
+  color: var(--mi-surface) !important;
+  border: 0 !important;
+  border-radius: 0.375rem !important;
+  font-size: 0.75rem !important;
+  font-weight: 500;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+.mi-chart .apexcharts-xaxistooltip::before, .mi-chart .apexcharts-xaxistooltip::after {
+  border-bottom-color: var(--mi-emphasis-color) !important;
+}
+.mi-chart .apexcharts-menu {
+  background: var(--mi-surface) !important;
+  border: 1px solid var(--mi-border-color) !important;
+  border-radius: 0.375rem !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1) !important;
+  padding: 0.25rem !important;
+}
+.mi-chart .apexcharts-menu-item {
+  color: var(--mi-body-color) !important;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  padding: 0.375rem 0.625rem !important;
+}
+.mi-chart .apexcharts-menu-item:hover {
+  background: var(--mi-tertiary-bg) !important;
+  color: var(--mi-emphasis-color) !important;
+}
+
+.chart-period {
+  display: inline-flex;
+  padding: 0.1875rem;
+  border-radius: 0.375rem;
+  background: var(--mi-secondary-bg);
+  gap: 0.125rem;
+}
+.chart-period .btn {
+  border: 0;
+  box-shadow: none;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--mi-body-color);
+  background: transparent;
+  border-radius: 0.25rem;
+}
+.chart-period .btn:hover {
+  color: var(--mi-emphasis-color);
+}
+.chart-period .btn.active {
+  background: var(--mi-surface);
+  color: var(--mi-emphasis-color);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+[data-bs-theme=dark] .mi-chart .apexcharts-tooltip {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 10px 25px -5px rgba(0, 0, 0, 0.45) !important;
+}
+[data-bs-theme=dark] .mi-chart .apexcharts-menu {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 10px 25px -5px rgba(0, 0, 0, 0.45) !important;
+}
+[data-bs-theme=dark] .chart-period .btn.active {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
