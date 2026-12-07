@@ -6,10 +6,10 @@
 .mi-chart {
   position: relative;
   width: 100%;
-  min-height: 220px;
+  min-height: 200px;
 }
 .mi-chart.stat-sparkline, .mi-chart.mi-chart-sparkline {
-  min-height: 3rem;
+  min-height: 2.5rem;
 }
 .mi-chart .apexcharts-canvas {
   margin: 0 auto;

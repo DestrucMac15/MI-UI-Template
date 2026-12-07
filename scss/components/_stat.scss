@@ -19,17 +19,17 @@
   .card-body { display: grid; gap: .25rem; align-content: start; }
 
   .stat-icon {
-    width: 2.75rem; height: 2.75rem;
+    width: 2.25rem; height: 2.25rem;
     display: grid; place-items: center;
-    border-radius: $border-radius-lg;
-    margin-bottom: .75rem;
+    border-radius: $border-radius;
+    margin-bottom: .5rem;
     box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 16%, transparent);
-    .icon, .ti { @include icon-size(1.375rem); }
+    .icon, .ti { @include icon-size(1.125rem); }
 
     &.stat-icon-sm {
-      width: 2.25rem; height: 2.25rem;
+      width: 1.875rem; height: 1.875rem;
       border-radius: $border-radius;
-      .icon, .ti { @include icon-size(1.125rem); }
+      .icon, .ti { @include icon-size(1rem); }
     }
   }
 
@@ -38,16 +38,16 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: .75rem;
-    margin-bottom: .75rem;
+    gap: .5rem;
+    margin-bottom: .5rem;
 
     .stat-icon { margin-bottom: 0; }
     .stat-delta { margin-top: 0; }
   }
 
-  // dt: text-sm font-medium text-slate-500 truncate
+  // dt: compact muted label
   .stat-label {
-    font-size: $font-size-base;
+    font-size: $font-size-sm;
     color: var(--#{$prefix}secondary-color);
     font-weight: 500;
     white-space: nowrap;
@@ -55,14 +55,14 @@
     text-overflow: ellipsis;
   }
 
-  // dd: text-3xl font-semibold tracking-tight text-slate-900
+  // dd: compact executive tabular value
   .stat-value {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
     gap: .375rem;
-    font-size: 1.875rem;
-    line-height: 2.25rem;
+    font-size: 1.375rem;
+    line-height: 1.75rem;
     font-weight: 700;
     letter-spacing: $tracking-tight;
     color: var(--#{$prefix}emphasis-color);
@@ -104,8 +104,8 @@
 
   // Inline sparkline chart container inside a KPI card
   .stat-sparkline {
-    min-height: 3rem;
-    margin-top: .5rem;
+    min-height: 2.5rem;
+    margin-top: .375rem;
   }
 
   // Goal / target progress block
@@ -158,7 +158,7 @@
     align-items: center;
     justify-content: space-between;
     gap: .5rem;
-    padding: .625rem $card-spacer-x;
+    padding: .5rem $card-spacer-x;
     background: var(--#{$prefix}tertiary-bg);
     border-top: 1px solid var(--#{$prefix}border-color);
     font-size: $font-size-sm;
@@ -197,9 +197,9 @@
 
   .stat-group-item {
     display: grid;
-    gap: .25rem;
+    gap: .1875rem;
     align-content: start;
-    padding: 1.25rem 1.5rem;
+    padding: 1rem 1.125rem;
     border-top: 1px solid var(--#{$prefix}border-color);
 
     &:first-child { border-top: 0; }
@@ -216,7 +216,7 @@
     }
 
     .stat-label {
-      font-size: $font-size-base;
+      font-size: $font-size-sm;
       color: var(--#{$prefix}secondary-color);
       font-weight: 500;
     }
@@ -226,8 +226,8 @@
       align-items: baseline;
       flex-wrap: wrap;
       gap: .5rem;
-      font-size: 1.75rem;
-      line-height: 2.125rem;
+      font-size: 1.375rem;
+      line-height: 1.75rem;
       font-weight: 700;
       letter-spacing: $tracking-tight;
       color: var(--#{$prefix}emphasis-color);

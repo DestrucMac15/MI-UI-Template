@@ -986,7 +986,7 @@ html[data-theme=dark] {
   --dt-row_background-hover: 15, 23, 42;
   --dt-row_background-selected: 37, 99, 235;
   --dt-processing-circle_background: 37, 99, 235;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 .dt-container > .row {
   margin-top: 0 !important;
@@ -1034,7 +1034,7 @@ html[data-theme=dark] {
 }
 .dt-container .dt-paging .pagination {
   margin: 0;
-  --mi-pagination-font-size: 0.875rem;
+  --mi-pagination-font-size: 0.8125rem;
 }
 .dt-container .dt-paging .page-item.disabled .page-link {
   color: var(--mi-secondary-color);
@@ -1099,7 +1099,7 @@ table.dataTable > tbody > tr.child span.dtr-title {
 .dt-card .dt-container > .row {
   --mi-gutter-x: 0;
   margin: 0 !important;
-  padding: 1rem 1.5rem;
+  padding: 1rem 1.125rem;
 }
 .dt-card .dt-container > .row.dt-layout-table {
   padding: 0;

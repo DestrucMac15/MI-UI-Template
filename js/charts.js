@@ -58,10 +58,10 @@ function themeOptions(dark) {
     xaxis: {
       axisBorder: { color: axisBorder },
       axisTicks: { color: axisBorder },
-      labels: { style: { colors: textColor, fontSize: "12px" } },
+      labels: { style: { colors: textColor, fontSize: "11px" } },
     },
     yaxis: {
-      labels: { style: { colors: textColor, fontSize: "12px" } },
+      labels: { style: { colors: textColor, fontSize: "11px" } },
     },
     legend: {
       labels: { colors: textColor },
@@ -76,7 +76,7 @@ function baseDefaults(dark) {
   return {
     colors: dark ? chartPalettes.dark : chartPalettes.light,
     chart: {
-      height: 300,
+      height: 260,
       fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
       locales: [localeEs],
       defaultLocale: "es",
@@ -177,7 +177,7 @@ export const chartPresets = {
   sparkline: {
     chart: {
       type: "area",
-      height: 48,
+      height: 40,
       sparkline: { enabled: true },
     },
     stroke: { curve: "smooth", width: 2 },
@@ -200,7 +200,7 @@ export const chartPresets = {
   sparklineBar: {
     chart: {
       type: "bar",
-      height: 48,
+      height: 40,
       sparkline: { enabled: true },
     },
     plotOptions: {

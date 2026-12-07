@@ -35,16 +35,25 @@
     .docs-classes { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .5rem; }
     .docs-classes code { font-size: .75rem; padding: .125rem .375rem; border-radius: .25rem; background: var(--mi-tertiary-bg); }
     .docs-swatch { height: 4rem; border-radius: .5rem; }
-    .docs-frame { position: relative; height: 24rem; border: 1px solid var(--mi-border-color); border-radius: .5rem; overflow: hidden; display: flex; }
-    .docs-frame .sidebar { position: relative; height: 100%; inset: auto; transform: none; }
-    .docs-frame .topbar { position: relative; }
+    .docs-frame { position: relative; isolation: isolate; z-index: 0; height: 24rem; border: 1px solid var(--mi-border-color); border-radius: .5rem; overflow: hidden; display: flex; }
+    .docs-frame .sidebar { position: relative; z-index: 1; height: 100%; inset: auto; transform: none; }
+    .docs-frame .topbar { position: relative; z-index: 1; }
   </style>
 </head>
 <body>
 <div class="page">
   <!-- ===== Sidebar: índice de la documentación ===== -->
   <aside class="sidebar">
-    <a href="#" class="sidebar-brand"><span class="brand-logo">M</span><span class="brand-text">mi-ui</span></a>
+    <a href="#" class="sidebar-brand">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>
+      </span>
+      <span class="brand-meta">
+        <span class="brand-text">mi-ui</span>
+        <span class="brand-sub">Design System · v0.5</span>
+      </span>
+    </a>
+    <div class="sidebar-brand-divider" aria-hidden="true"></div>
     <ul class="sidebar-nav">
       <li class="sidebar-heading">Fundamentos</li>
       <li><a class="sidebar-link" href="#colores"><i class="ti ti-palette" aria-hidden="true"></i><span>Colores</span></a></li>

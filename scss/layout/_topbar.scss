@@ -5,9 +5,9 @@
   z-index: $zindex-sticky;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: .75rem;
   height: $topbar-height;
-  padding: 0 2rem;
+  padding: 0 1.5rem;
   background: rgba(var(--#{$prefix}surface-rgb), .9);
   backdrop-filter: saturate(180%) blur(8px);
   border-bottom: 1px solid var(--#{$prefix}border-color);
@@ -20,22 +20,22 @@
 
   .topbar-search-wrap {
     position: relative;
-    max-width: 24rem;
+    max-width: 21rem;
     flex: 1;
 
     .topbar-search-icon {
       position: absolute;
-      inset-inline-start: .75rem;
+      inset-inline-start: .625rem;
       top: 50%;
       transform: translateY(-50%);
       color: var(--#{$prefix}secondary-color);
       pointer-events: none;
-      @include icon-size(1.125rem);
+      @include icon-size(1rem);
     }
 
     .form-control {
-      padding-inline-start: 2.375rem;
-      padding-inline-end: 3.75rem;
+      padding-inline-start: 2rem;
+      padding-inline-end: 3.5rem;
     }
 
     .topbar-kbd {
@@ -74,7 +74,7 @@
     box-shadow: 0 0 0 2px var(--#{$prefix}surface);
   }
 
-  @include media-breakpoint-down(lg) { padding: 0 1.5rem; }
+  @include media-breakpoint-down(lg) { padding: 0 1.25rem; }
   @include media-breakpoint-down(sm) { padding: 0 1rem; }
 }
 

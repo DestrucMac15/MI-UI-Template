@@ -3,11 +3,11 @@
 .mi-chart {
   position: relative;
   width: 100%;
-  min-height: 220px;
+  min-height: 200px;
 
   &.stat-sparkline,
   &.mi-chart-sparkline {
-    min-height: 3rem;
+    min-height: 2.5rem;
   }
 
   .apexcharts-canvas {

@@ -3,29 +3,29 @@
 .card-header {
   display: flex;
   align-items: center;
-  gap: .75rem;
-  min-height: 4rem;
+  gap: .625rem;
+  min-height: 3rem;
   border-bottom: 1px solid var(--#{$prefix}border-color);
 }
 
 .card-title {
   margin: 0;
-  font-size: 1rem;
-  line-height: 1.5rem;
+  font-size: .875rem;
+  line-height: 1.25rem;
   font-weight: 600;
   letter-spacing: normal;
   color: var(--#{$prefix}emphasis-color);
 }
 
-.card-subtitle { color: var(--#{$prefix}secondary-color); margin-top: .25rem; }
+.card-subtitle { color: var(--#{$prefix}secondary-color); margin-top: .125rem; }
 
 .card-actions { margin-inline-start: auto; display: flex; align-items: center; gap: .5rem; }
 
-// Footer: bg-slate-50 px-6 py-4
+// Footer: bg-slate-50
 .card-footer {
   background: var(--#{$prefix}tertiary-bg);
   border-top: 1px solid var(--#{$prefix}border-color);
-  padding-block: 1rem;
+  padding-block: .75rem;
 }
 
 // Edge-to-edge table: <div class="card"><div class="table-responsive"><table class="table card-table">

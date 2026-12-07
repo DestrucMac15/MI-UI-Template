@@ -14,8 +14,8 @@
   font-weight: 600;
 }
 
-.btn :is(.icon, .ti) { @include icon-size(1.25rem); margin-inline-start: -.125rem; }
-.btn-sm :is(.icon, .ti) { @include icon-size(1rem); }
+.btn :is(.icon, .ti) { @include icon-size(1.0625rem); margin-inline-start: -.0625rem; }
+.btn-sm :is(.icon, .ti) { @include icon-size(.9375rem); }
 
 // Square icon-only button: <button class="btn btn-ghost btn-icon">
 .btn-icon {

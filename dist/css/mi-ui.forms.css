@@ -1550,7 +1550,7 @@ span.flatpickr-weekday {
 .ts-control input,
 .ts-dropdown {
   color: var(--mi-body-color);
-  line-height: 1.4286;
+  line-height: 1.4615;
 }
 
 .ts-wrapper.form-select.focus,
@@ -1676,7 +1676,7 @@ span.flatpickr-weekday {
   border-radius: 0.5rem;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(15, 23, 42, 0.05);
   font-family: inherit;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: var(--mi-body-color);
 }
 .flatpickr-calendar.open {

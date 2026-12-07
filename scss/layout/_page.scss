@@ -19,22 +19,22 @@
   flex-direction: column;
 }
 
-// Tailwind UI main: py-10 px-4 sm:px-6 lg:px-8
+// Compact admin main canvas
 .page-body {
   flex: 1;
-  padding: 2.5rem 2rem;
-  @include media-breakpoint-down(lg) { padding: 2rem 1.5rem; }
-  @include media-breakpoint-down(sm) { padding: 1.5rem 1rem; }
+  padding: 1.25rem 1.5rem;
+  @include media-breakpoint-down(lg) { padding: 1.25rem 1.25rem; }
+  @include media-breakpoint-down(sm) { padding: 1rem; }
 }
 
-// Heading: text-2xl/7 font-bold tracking-tight sm:text-3xl
+// Heading: compact proportional admin title
 .page-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  gap: .75rem;
+  margin-bottom: 1.25rem;
 
   .page-pretitle {
     @include label-caps;
@@ -61,24 +61,24 @@
 
   .page-title {
     margin: 0;
-    font-size: 1.5rem;
-    line-height: 2rem;
+    font-size: 1.25rem;
+    line-height: 1.625rem;
     font-weight: 700;
     letter-spacing: $tracking-tight;
     color: var(--#{$prefix}emphasis-color);
-    @include media-breakpoint-up(sm) { font-size: 1.875rem; line-height: 2.25rem; }
+    @include media-breakpoint-up(sm) { font-size: 1.375rem; line-height: 1.75rem; }
   }
 
   .page-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: .75rem;
+    gap: .5rem;
   }
 }
 
 .page-footer {
-  padding: 1.5rem 2rem;
+  padding: 1rem 1.5rem;
   font-size: $font-size-sm;
   color: var(--#{$prefix}secondary-color);
   border-top: 1px solid var(--#{$prefix}border-color);
