@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://rsms.me/">
   <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
 
-  {{-- Option A (Vite): resources/js/app.js imports '@marco/mi-ui', '@marco/mi-ui/css' and '@marco/mi-ui/css/icons' --}}
+  {{-- Option A (Vite): resources/js/app.js imports 'mi-ui-kit', 'mi-ui-kit/css' and 'mi-ui-kit/css/icons' --}}
   @vite(['resources/js/app.js'])
 
   {{-- Option B (no bundler): copy dist/ to public/vendor/mi-ui and use these instead of @vite

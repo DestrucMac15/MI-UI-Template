@@ -1,7 +1,26 @@
 {
-  "name": "@marco/mi-ui",
-  "version": "0.6.0",
+  "name": "mi-ui-kit",
+  "version": "0.7.0",
   "description": "UI kit para paneles de administración: Bootstrap 5 con el lenguaje visual de Tailwind",
+  "keywords": [
+    "bootstrap",
+    "bootstrap5",
+    "admin",
+    "dashboard",
+    "admin-template",
+    "ui-kit",
+    "sass",
+    "dark-mode",
+    "laravel",
+    "codeigniter"
+  ],
+  "homepage": "https://destrucmac15.github.io/MI-UI-Template/",
+  "bugs": "https://github.com/DestrucMac15/MI-UI-Template/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DestrucMac15/MI-UI-Template.git"
+  },
+  "author": "Marco Ortega",
   "main": "dist/js/mi-ui.min.js",
   "module": "dist/js/mi-ui.esm.js",
   "style": "dist/css/mi-ui.min.css",
@@ -45,7 +64,8 @@
     "scss",
     "js",
     "templates",
-    "docs/integration.md"
+    "docs/integration.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "css:compile": "sass scss/mi-ui.scss:dist/css/mi-ui.css scss/mi-ui.datatables.scss:dist/css/mi-ui.datatables.css scss/mi-ui.forms.scss:dist/css/mi-ui.forms.css scss/mi-ui.charts.scss:dist/css/mi-ui.charts.css --load-path=node_modules --no-source-map --quiet-deps --silence-deprecation=import,global-builtin,color-functions",

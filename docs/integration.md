@@ -60,10 +60,10 @@ Ofrece diez colores, modo claro, oscuro o automático, y barra lateral clara, os
 - **Agregar el color de tu marca** (requiere Sass). El texto de encima se ajusta solo: blanco, u oscuro si el color es claro:
   ```scss
   $theme-presets: ("brand": #0b7285);
-  @import "@marco/mi-ui/scss/mi-ui";
+  @import "mi-ui-kit/scss/mi-ui";
   ```
   ```js
-  import { themeColors } from "@marco/mi-ui";
+  import { themeColors } from "mi-ui-kit";
   themeColors.brand = "Mi marca"; // antes de que cargue la página
   ```
 
@@ -117,27 +117,27 @@ Ofrece diez colores, modo claro, oscuro o automático, y barra lateral clara, os
 
 ### Opción B: con Vite
 
-1. Instalá el paquete desde GitHub, indicando la versión (no está publicado en npm):
+1. Instalá el paquete:
    ```bash
-   npm install github:DestrucMac15/MI-UI-Template#v0.6.0
+   npm install mi-ui-kit
    ```
 2. `resources/js/app.js`:
    ```js
-   import "@marco/mi-ui/css";      // estilos compilados
-   import "@marco/mi-ui/css/icons"; // Tabler Icons (webfont)
-   import "@marco/mi-ui";          // Bootstrap + mi-ui → window.MiUI y window.bootstrap
+   import "mi-ui-kit/css";      // estilos compilados
+   import "mi-ui-kit/css/icons"; // Tabler Icons (webfont)
+   import "mi-ui-kit";          // Bootstrap + mi-ui → window.MiUI y window.bootstrap
 
    // Opcional: tablas de datos
-   // import "@marco/mi-ui/css/datatables";
-   // import "@marco/mi-ui/datatables";
+   // import "mi-ui-kit/css/datatables";
+   // import "mi-ui-kit/datatables";
 
    // Opcional: selects con búsqueda (Tom Select) y fechas (Flatpickr)
-   // import "@marco/mi-ui/css/forms";
-   // import "@marco/mi-ui/forms";
+   // import "mi-ui-kit/css/forms";
+   // import "mi-ui-kit/forms";
 
    // Opcional: gráficas (ApexCharts)
-   // import "@marco/mi-ui/css/charts";
-   // import "@marco/mi-ui/charts";
+   // import "mi-ui-kit/css/charts";
+   // import "mi-ui-kit/charts";
    ```
 3. Copiá `templates/laravel/admin.blade.php` a `resources/views/layouts/admin.blade.php` (ya trae `@vite(['resources/js/app.js'])`).
 4. En tus vistas:
@@ -160,12 +160,12 @@ Ofrece diez colores, modo claro, oscuro o automático, y barra lateral clara, os
    return redirect()->route('usuarios.index')->with('success', 'Usuario creado');
    ```
 
-> **No importes `bootstrap` por tu cuenta** en `app.js`: `@marco/mi-ui` ya lo trae y comparten la misma copia instalada. Si necesitás la API (`new bootstrap.Modal(...)`), usá `window.bootstrap` o `import { bootstrap } from "@marco/mi-ui"`.
+> **No importes `bootstrap` por tu cuenta** en `app.js`: `mi-ui-kit` ya lo trae y comparten la misma copia instalada. Si necesitás la API (`new bootstrap.Modal(...)`), usá `window.bootstrap` o `import { bootstrap } from "mi-ui-kit"`.
 
 ### Usar desde módulos de tu app
 
 ```js
-import { toast, setTheme } from "@marco/mi-ui";
+import { toast, setTheme } from "mi-ui-kit";
 
 toast.success("Guardado", { title: "Listo" });
 setTheme("dark");
@@ -210,10 +210,22 @@ Las actualizaciones no llegan solas: cada proyecto decide cuándo pasar a otra v
 
 | Cómo la instalaste | Cómo actualizar |
 |---|---|
-| npm | Repetí `npm install github:DestrucMac15/MI-UI-Template#vX.Y.Z` con la versión nueva y después `npm run build` |
+| npm | `npm update mi-ui-kit` trae las correcciones (0.7.1, 0.7.2…). Para pasar a una versión con cambios mayores (0.8), `npm install mi-ui-kit@latest`. Después, `npm run build` |
+| CDN | Cambiá el número de versión en las URLs |
 | Copiando `dist/` | Reemplazá la carpeta completa por el `dist/` de la versión nueva |
 
 El layout que copiaste de `templates/` es parte de tu proyecto y no se actualiza. Si querés las novedades de la plantilla, comparalo con la versión nueva y pasá los cambios a mano.
+
+### De 0.6 a 0.7
+
+El paquete cambió de nombre: de `@marco/mi-ui` a `mi-ui-kit`, ahora en npm. Los estilos, las clases y `window.MiUI` siguen igual.
+
+```bash
+npm uninstall @marco/mi-ui
+npm install mi-ui-kit
+```
+
+Después, reemplazá `@marco/mi-ui` por `mi-ui-kit` en tus `import` y `@import`. Si usás `dist/` copiado, no hay nada que cambiar.
 
 ### De 0.5 a 0.6
 
@@ -236,10 +248,10 @@ Requiere un empaquetador con Sass (Vite + `npm i -D sass`).
 $primary: #4f46e5;      // tus overrides primero
 $sidebar-bg: #111827;       // solo para .sidebar-dark
 
-@import "@marco/mi-ui/scss/mi-ui";
+@import "mi-ui-kit/scss/mi-ui";
 ```
 
-Importá ese archivo en lugar de `@marco/mi-ui/css`. Todas las variables están en `scss/_variables.scss`.
+Importá ese archivo en lugar de `mi-ui-kit/css`. Todas las variables están en `scss/_variables.scss`.
 
 El Sass interno de Bootstrap 5.3 genera advertencias de deprecación al compilar. Para silenciarlas, agregá esto a tu `vite.config.js` (en Laravel, junto al plugin `laravel(...)`):
 
