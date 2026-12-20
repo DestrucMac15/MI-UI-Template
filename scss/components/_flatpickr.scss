@@ -79,7 +79,9 @@ span.flatpickr-weekday {
   &:hover,
   &:focus,
   &.prevMonthDay:hover,
-  &.nextMonthDay:hover {
+  &.nextMonthDay:hover,
+  &.prevMonthDay:focus,
+  &.nextMonthDay:focus {
     background: var(--#{$prefix}tertiary-bg);
     border-color: transparent;
     color: var(--#{$prefix}emphasis-color);

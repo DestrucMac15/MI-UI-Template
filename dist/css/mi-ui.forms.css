@@ -1770,7 +1770,7 @@ span.flatpickr-weekday {
   color: var(--mi-body-color);
   font-weight: 500;
 }
-.flatpickr-day:hover, .flatpickr-day:focus, .flatpickr-day.prevMonthDay:hover, .flatpickr-day.nextMonthDay:hover {
+.flatpickr-day:hover, .flatpickr-day:focus, .flatpickr-day.prevMonthDay:hover, .flatpickr-day.nextMonthDay:hover, .flatpickr-day.prevMonthDay:focus, .flatpickr-day.nextMonthDay:focus {
   background: var(--mi-tertiary-bg);
   border-color: transparent;
   color: var(--mi-emphasis-color);

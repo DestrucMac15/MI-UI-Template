@@ -4,6 +4,7 @@
 
 ### Fixed
 - KPI cards: sparklines no longer stretch the card content, which clipped the chart and hid the change pill on cards narrower than ~336px.
+- Datepicker: a focused day of the previous or next month now meets WCAG AA contrast.
 
 ## 0.5.0
 
