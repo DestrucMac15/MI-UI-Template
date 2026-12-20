@@ -27,15 +27,15 @@
     <div class="dropdown">
       <a href="#" class="sidebar-brand" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Cambiar espacio de trabajo">
         <span class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>
+          <i class="ti ti-cloud"></i><span class="brand-status"></span>
         </span>
         <span class="brand-meta">
           <span class="brand-text">Mitra Cloud</span>
-          <span class="brand-sub">Workspace Pro · Prod</span>
+          <span class="brand-sub">Analytics Suite</span>
         </span>
-        <i class="ti ti-selector brand-caret" aria-hidden="true"></i>
+        <i class="ti ti-dots-vertical brand-caret" aria-hidden="true"></i>
       </a>
-      <ul class="dropdown-menu mx-2" style="min-width: calc(var(--mi-sidebar-width) - 1rem)">
+      <ul class="dropdown-menu" style="margin-inline: .75rem; min-width: calc(var(--mi-sidebar-width) - 1.5rem)">
         <li><h6 class="dropdown-header">Espacios de trabajo</h6></li>
         <li><a class="dropdown-item active" href="dashboard.html"><i class="ti ti-building" aria-hidden="true"></i>Mitra Cloud (Prod)</a></li>
         <li><a class="dropdown-item" href="#"><i class="ti ti-flask" aria-hidden="true"></i>Mitra Staging</a></li>
@@ -43,7 +43,6 @@
         <li><a class="dropdown-item" href="#"><i class="ti ti-plus" aria-hidden="true"></i>Crear workspace</a></li>
       </ul>
     </div>
-    <div class="sidebar-brand-divider" aria-hidden="true"></div>
 
     <ul class="sidebar-nav">
       <li class="sidebar-heading">Principal</li>
@@ -131,13 +130,13 @@
     <main class="page-body">
       <div class="page-header">
         <div>
+          <h1 class="page-title">Resumen ejecutivo</h1>
           <nav aria-label="Breadcrumb">
             <ol class="breadcrumb">
               <li class="breadcrumb-item"><a href="../docs/index.html">mi-ui</a></li>
               <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
             </ol>
           </nav>
-          <h1 class="page-title">Resumen ejecutivo</h1>
         </div>
         <div class="page-actions">
           <button class="btn btn-white" id="btn-export"><i class="ti ti-download" aria-hidden="true"></i>Exportar CSV</button>

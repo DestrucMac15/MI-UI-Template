@@ -3,7 +3,7 @@
 
 ## 1. Visual Theme & Atmosphere
 
-A **clean, confident Tailwind UI–style admin workspace** built on Bootstrap 5. The interface reads like a well-organized control room: a deep slate-navy sidebar anchors the left edge, while the content floats on a cool, near-white canvas. Density is deliberately high (a compact 14px/20px base) so dashboards, tables and KPIs fit on screen, but generous page and card padding keeps everything breathing.
+A **clean, confident Tailwind UI–style admin workspace** built on Bootstrap 5. The interface reads like a well-organized control room: a white sidebar with a hairline edge anchors the left side, while the content floats on a cool, near-white canvas. Density is deliberately high (a compact 14px/20px base) so dashboards, tables and KPIs fit on screen, but generous page and card padding keeps everything breathing.
 
 The aesthetic is **modern SaaS minimalism in the Tailwind UI dialect**: the Tailwind slate neutral scale, a single cobalt accent, a 4px spacing rhythm, softly rounded corners, a layered Tailwind shadow scale paired with **ring-1 hairlines** instead of borders, and **solid 2px focus rings with an offset gap**. Hierarchy comes from weight, muted color and spacing — never ornament. Every text/background pairing passes **WCAG AA (4.5:1)**, enforced by automated axe checks in light and dark mode. A full **dark mode** turns the canvas into slate-900 with translucent white hairlines and no drop shadows.
 
@@ -24,8 +24,8 @@ The aesthetic is **modern SaaS minimalism in the Tailwind UI dialect**: the Tail
 Color is added without noise through **soft variants** (`.badge-soft-*`, `.btn-soft-*`, `.bg-*-soft`): a very pale tint of the hue (~10% strength) as background, a deeper shade of the same hue as text, and a faint inset ring at 20% opacity. In dark mode the background becomes the hue at 12–15% opacity with a lightened text tint. When a raw `.text-*` color is paired with its own soft background, the text is automatically deepened (light) or tinted (dark) to keep AA contrast.
 
 ### Neutrals (Tailwind slate)
-- **Midnight Ink (#0f172a)** — Headings, emphasis text, sidebar background, tooltips.
-- **Deep Slate (#1e293b)** — Sidebar active fill.
+- **Midnight Ink (#0f172a)** — Headings, emphasis text, tooltips.
+- **Deep Slate (#1e293b)** — Borders and fills on dark surfaces. (Sidebar active fill: cobalt at 16%.)
 - **Steel Slate (#475569)** — Body text.
 - **Muted Slate (#64748b)** — Secondary text, labels, form help.
 - **Fog Gray (#94a3b8)** — Placeholders, sidebar link text, empty-state icons.
@@ -33,13 +33,13 @@ Color is added without noise through **soft variants** (`.badge-soft-*`, `.btn-s
 - **Hairline Mist (#e2e8f0)** — Dividers and borders.
 - **Pale Frost (#f1f5f9)** — Secondary surfaces, progress tracks, active dropdown items.
 - **Snow Slate (#f8fafc)** — Page canvas, table header strips, card and modal footers, hover fills.
-- **Pure White (#ffffff)** — Cards, dropdowns, inputs, modals, toasts, light sidebar.
+- **Pure White (#ffffff)** — Cards, dropdowns, inputs, modals, toasts, default sidebar.
 
 ### Dark Mode (`data-bs-theme="dark"`)
 - **Slate Night Canvas (#0f172a)** — Page background.
 - **Night Panel (#162032)** — Cards, dropdowns, inputs, top bar and other surfaces.
 - **Deep Slate (#1e293b)** / **Dusk Slate (#172033)** — Secondary and tertiary surfaces.
-- **Abyss Navy (#0b1120)** — Default sidebar, a step deeper than the canvas.
+- **Abyss Navy (#0b1120)** — Dark sidebar variant, a step deeper than the canvas.
 - **Translucent hairlines** — Borders and rings at white/10; input outlines at white/12.
 - Body text shifts to **Soft Silver (#cbd5e1)**, headings to **Pure White**. Colored text (`.text-*`, outline buttons, active tabs) uses each hue **lightened 45%**, since the raw hues sit at only 2.2–3.7:1 on slate-900. Drop shadows disappear; elevation is carried by white/10 rings and tonal layering.
 
@@ -83,7 +83,7 @@ Color is added without noise through **soft variants** (`.badge-soft-*`, `.btn-s
 ## 5. Layout Principles
 
 - **App shell:** Full-height flex layout — a **256px sidebar** plus a content column. On desktop the sidebar collapses to an **80px icon-only rail**; below the large breakpoint (992px) it becomes a **slide-in drawer** over a slate-900/80 backdrop, with a close button floating just outside the drawer.
-- **Sidebar:** Midnight Ink by default, with **light** (white surface, cobalt active text) and **brand** (cobalt deepened 20%, translucent white text kept above 4.5:1) variants. The brand row matches the top bar height with a 32px rounded logo tile. Section headings are 12px semi-bold muted text. Links are 6px-rounded rows with **24px icons**, semi-bold Fog Gray text that turns white on a Deep Slate fill when hovered or active. Submenus hang from a **thin vertical guide line** aligned under the parent icon, with the active child marked by a 2px bar on that line. In the **icon rail**, labels stay available to screen readers and appear as a **small dark tooltip** beside the icon on hover/focus; submenu parents open a **floating flyout** next to the rail (white panel, 8px corners, `shadow-lg` + ring, muted header, cobalt active item), and a parent whose child page is active keeps the active fill.
+- **Sidebar:** **Light** by default (page surface, cobalt active text; turns dark with the page theme), with **dark** (Abyss Navy in both themes) and **brand** (cobalt deepened 20%, translucent white text kept above 4.5:1) variants. The brand is a **horizontal card** (12px corners, hairline border, faint fill) with a 40px **round logo** in a cobalt-to-indigo gradient, an optional teal status dot, the name, a 12px secondary line and an optional vertical-dots affordance. Section headings are 11px semi-bold uppercase muted text followed by a hairline. Links are 8px-rounded, 40px-tall rows with semi-bold muted text and an 18px icon inside a **28px rounded tile**. Hover is a faint fill; the active page gets a cobalt-tinted fill with a cobalt border, a solid cobalt icon tile, a 3px accent bar on the leading edge and a small trailing dot. Badges are pills: soft tints by default; on the dark variant, solid cobalt for primary and bright tints for the rest. Submenus hang from a **thin vertical guide line** aligned under the parent icon, with the active child marked by a 2px bar on that line. In the **icon rail**, labels stay available to screen readers and appear as a **small dark tooltip** beside the icon on hover/focus; submenu parents open a **floating flyout** next to the rail (white panel, 8px corners, `shadow-lg` + ring, muted header, cobalt active item), and a parent whose child page is active keeps the active fill.
 - **Top bar:** **64px tall**, sticky, **frosted glass** (surface at 90% opacity, 8px blur, saturation boost), hairline bottom border and `shadow-sm`. Search on the left (max 384px, optionally wrapped in `.topbar-search-wrap` with a leading magnifier icon and a muted `<kbd class="topbar-kbd">Ctrl K</kbd>` shortcut hint), actions pushed right with 8px gaps (including dynamic moon/sun theme toggle, notification dropdown with `.topbar-dot`, and enriched user dropdown with `.dropdown-user-header`).
 - **Whitespace strategy:** Strict 4px rhythm. Page padding is 40px × 32px on desktop, 32px × 24px on tablets and 24px × 16px on phones; the top bar follows the same 32 / 24 / 16px horizontal inset. Cards pad 20px × 24px, the page header leaves 32px below it, controls sit 8–16px apart.
 - **Page header:** Uppercase eyebrow pretitle, a **bold, tight page title (24px, growing to 30px from the small breakpoint)**, and right-aligned actions 12px apart; wraps gracefully on narrow screens.

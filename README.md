@@ -116,7 +116,7 @@ docs/                 # catálogo + guía de integración
 
 ```scss
 $primary: #4f46e5;          // tus overrides primero
-$sidebar-bg: #111827;
+$sidebar-bg: #111827;       // solo para .sidebar-dark
 @import "@marco/mi-ui/scss/mi-ui";
 ```
 

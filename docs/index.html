@@ -47,13 +47,13 @@
     <a href="#" class="sidebar-brand">
       <span class="brand-logo" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>
+        <span class="brand-status"></span>
       </span>
       <span class="brand-meta">
         <span class="brand-text">mi-ui</span>
         <span class="brand-sub">Design System · v0.5</span>
       </span>
     </a>
-    <div class="sidebar-brand-divider" aria-hidden="true"></div>
     <ul class="sidebar-nav">
       <li class="sidebar-heading">Fundamentos</li>
       <li><a class="sidebar-link" href="#colores"><i class="ti ti-palette" aria-hidden="true"></i><span>Colores</span></a></li>
@@ -99,8 +99,13 @@
     <main class="page-body">
       <div class="page-header">
         <div>
-          <div class="page-pretitle">Documentación</div>
           <h1 class="page-title">Todo lo que trae mi-ui</h1>
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="../templates/dashboard.html">Dashboard</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Catálogo</li>
+            </ol>
+          </nav>
         </div>
         <div class="page-actions">
           <button class="btn btn-white" id="docs-toggle-all">Mostrar todo el código</button>
@@ -229,11 +234,11 @@
         <div class="row g-3">
           <div class="col-lg-6">
             <div class="docs-example">
-              <div class="docs-example-title">Sidebar oscura (default) con submenú abierto</div>
+              <div class="docs-example-title">Sidebar clara (default) con submenú abierto</div>
               <div class="docs-preview p-0">
                 <div class="docs-frame">
                   <aside class="sidebar">
-                    <a href="#" class="sidebar-brand"><span class="brand-logo">A</span><span class="brand-text">Mi app</span></a>
+                    <a href="#" class="sidebar-brand"><span class="brand-logo" aria-hidden="true">A<span class="brand-status"></span></span><span class="brand-meta"><span class="brand-text">Mi app</span><span class="brand-sub">Panel</span></span></a>
                     <ul class="sidebar-nav">
                       <li><a class="sidebar-link" href="#"><i class="ti ti-home" aria-hidden="true"></i><span>Inicio</span></a></li>
                       <li class="sidebar-heading">Sección</li>
@@ -255,11 +260,11 @@
           </div>
           <div class="col-lg-6">
             <div class="docs-example">
-              <div class="docs-example-title">Sidebar clara <code>.sidebar-light</code></div>
+              <div class="docs-example-title">Sidebar oscura <code>.sidebar-dark</code></div>
               <div class="docs-preview p-0">
                 <div class="docs-frame">
-                  <aside class="sidebar sidebar-light">
-                    <a href="#" class="sidebar-brand"><span class="brand-logo">A</span><span class="brand-text">Mi app</span></a>
+                  <aside class="sidebar sidebar-dark">
+                    <a href="#" class="sidebar-brand"><span class="brand-logo" aria-hidden="true">A<span class="brand-status"></span></span><span class="brand-meta"><span class="brand-text">Mi app</span><span class="brand-sub">Panel</span></span></a>
                     <ul class="sidebar-nav">
                       <li><a class="sidebar-link" href="#"><i class="ti ti-home" aria-hidden="true"></i><span>Inicio</span></a></li>
                       <li class="sidebar-heading">Sección</li>
@@ -286,7 +291,7 @@
           <div class="docs-preview p-0">
             <div class="docs-frame">
               <aside class="sidebar sidebar-primary">
-                <a href="#" class="sidebar-brand"><span class="brand-logo">A</span><span class="brand-text">Mi app</span></a>
+                <a href="#" class="sidebar-brand"><span class="brand-logo" aria-hidden="true">A<span class="brand-status"></span></span><span class="brand-meta"><span class="brand-text">Mi app</span><span class="brand-sub">Panel</span></span></a>
                 <ul class="sidebar-nav">
                   <li><a class="sidebar-link active" href="#"><i class="ti ti-home" aria-hidden="true"></i><span>Inicio</span></a></li>
                   <li class="sidebar-heading">Sección</li>
@@ -335,8 +340,13 @@
           <div class="docs-preview">
             <div class="page-header mb-0">
               <div>
-                <div class="page-pretitle">Pretítulo</div>
                 <h1 class="page-title">Título de la página</h1>
+                <nav aria-label="Breadcrumb">
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Inicio</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Sección</li>
+                  </ol>
+                </nav>
               </div>
               <div class="page-actions">
                 <button class="btn btn-white"><i class="ti ti-download" aria-hidden="true"></i>Exportar</button>
@@ -347,7 +357,7 @@
         </div>
 
         <div class="docs-classes">
-          <code>body.sidebar-collapsed</code><code>body.sidebar-open</code><code>.sidebar-submenu</code><code>[data-bs-toggle="collapse"]</code><code>.sidebar-footer</code><code>.page-footer</code><code>[data-mi-toggle="sidebar"]</code><code>.sidebar-tooltip</code><code>.sidebar-flyout</code><code>data-mi-flyout="false"</code>
+          <code>body.sidebar-collapsed</code><code>body.sidebar-open</code><code>.sidebar-submenu</code><code>[data-bs-toggle="collapse"]</code><code>.sidebar-brand</code><code>.brand-logo</code><code>.brand-text</code><code>.brand-sub</code><code>.brand-caret</code><code>.brand-status</code><code>.sidebar-footer</code><code>.page-footer</code><code>[data-mi-toggle="sidebar"]</code><code>.sidebar-tooltip</code><code>.sidebar-flyout</code><code>data-mi-flyout="false"</code>
         </div>
       </section>
 
@@ -1611,6 +1621,27 @@ t.hide();</code></pre>
       });
       title.appendChild(btn);
     });
+
+    // Sidebar index: mark the section being read
+    var nav = document.querySelector(".page > .sidebar .sidebar-nav");
+    var links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+    var current = null;
+    function markSection() {
+      var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      var link = atEnd ? links[links.length - 1] : links.filter(function (a) {
+        return document.getElementById(a.hash.slice(1)).getBoundingClientRect().top <= 120;
+      }).pop() || links[0];
+      if (link === current) return;
+      if (current) { current.classList.remove("active"); current.removeAttribute("aria-current"); }
+      current = link;
+      link.classList.add("active");
+      link.setAttribute("aria-current", "true");
+      var box = nav.getBoundingClientRect(), row = link.getBoundingClientRect();
+      if (row.top < box.top) nav.scrollTop -= box.top - row.top + 12;
+      else if (row.bottom > box.bottom) nav.scrollTop += row.bottom - box.bottom + 12;
+    }
+    window.addEventListener("scroll", markSection, { passive: true });
+    markSection();
 
     var showAll = false;
     document.getElementById("docs-toggle-all").addEventListener("click", function () {

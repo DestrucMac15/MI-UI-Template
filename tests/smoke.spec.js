@@ -19,3 +19,15 @@ test("catalog loads without console errors and icon fonts resolve", async ({ pag
   expect(failed, "no local 4xx/5xx responses").toEqual([]);
   expect(errors.filter((e) => !/rsms\.me|net::ERR/.test(e))).toEqual([]);
 });
+
+test("catalog index marks the section being read", async ({ page }) => {
+  await page.goto("/docs/index.html");
+  const active = page.locator(".page > .sidebar .sidebar-link.active");
+  await expect(active).toHaveText("Colores");
+  await page.locator('.page > .sidebar .sidebar-link[href="#kpi"]').click();
+  await expect(active).toHaveCount(1);
+  await expect(active).toHaveAttribute("href", "#kpi");
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(active).toHaveAttribute("href", "#javascript");
+  await expect(active).toBeInViewport();
+});

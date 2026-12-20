@@ -176,7 +176,7 @@ Requiere un empaquetador con Sass (Vite + `npm i -D sass`).
 ```scss
 // resources/sass/app.scss
 $primary: #4f46e5;      // tus overrides primero
-$sidebar-bg: #111827;
+$sidebar-bg: #111827;       // solo para .sidebar-dark
 
 @import "@marco/mi-ui/scss/mi-ui";
 ```

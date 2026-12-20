@@ -13,7 +13,7 @@
   .toast { --#{$prefix}toast-box-shadow: #{$tw-shadow-lg}, 0 0 0 1px #{rgba($white, .1)}; }
   .topbar { box-shadow: none; }
 
-  .sidebar:not(.sidebar-light):not(.sidebar-primary) {
+  .sidebar.sidebar-dark {
     --#{$prefix}sidebar-bg: #{$sidebar-bg-dark-mode};
   }
 
@@ -38,7 +38,7 @@
   // Primary used as text: active tabs/underline nav, light sidebar active link and brand
   .nav-tabs { --#{$prefix}nav-tabs-link-active-color: #{tint-color($primary, 45%)}; }
   .nav-underline { --#{$prefix}nav-underline-link-active-color: #{tint-color($primary, 45%)}; }
-  .sidebar.sidebar-light { --#{$prefix}sidebar-active-color: #{tint-color($primary, 45%)}; }
+  .sidebar:not(.sidebar-dark):not(.sidebar-primary) { --#{$prefix}sidebar-active-color: #{tint-color($primary, 45%)}; }
   .sidebar-flyout-link.active { color: tint-color($primary, 45%); }
   .empty .empty-icon { color: $gray-600; }
 }

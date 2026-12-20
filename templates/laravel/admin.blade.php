@@ -43,13 +43,13 @@
     <a href="{{ url('/') }}" class="sidebar-brand">
       <span class="brand-logo" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>
+        <span class="brand-status"></span>
       </span>
       <span class="brand-meta">
         <span class="brand-text">{{ config('app.name') }}</span>
         <span class="brand-sub">Panel administrativo</span>
       </span>
     </a>
-    <div class="sidebar-brand-divider" aria-hidden="true"></div>
 
     <ul class="sidebar-nav">
       <!-- The link matching the current URL gets .active automatically -->
@@ -116,9 +116,9 @@
     <main class="page-body">
       <div class="page-header">
         <div>
-          @hasSection('breadcrumb')@yield('breadcrumb')@endif
           @hasSection('pretitle')<div class="page-pretitle">@yield('pretitle')</div>@endif
           <h1 class="page-title">@yield('title', 'Panel')</h1>
+          @hasSection('breadcrumb')@yield('breadcrumb')@endif
         </div>
         <div class="page-actions">@yield('actions')</div>
       </div>

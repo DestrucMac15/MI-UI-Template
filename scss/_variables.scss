@@ -283,12 +283,14 @@ $list-group-item-padding-y: .5625rem !default;
 $list-group-item-padding-x: .875rem !default;
 
 // --- Own layout (compact proportional admin shell)
-$sidebar-width: 14.5rem !default;            // 232px
+$sidebar-width: 16rem !default;              // 256px
 $sidebar-width-collapsed: 4.25rem !default;  // 68px
-$sidebar-bg: $gray-900 !default;
+// Colors of the dark variant (.sidebar-dark); the default light sidebar follows the page surface
+$sidebar-bg: #0b1120 !default;
 $sidebar-color: $gray-500 !default;          // slate-400
 $sidebar-active-color: $white !default;
-$sidebar-active-bg: $gray-800 !default;      // slate-800
-$sidebar-border-color: rgba($white, .05) !default;
+$sidebar-active-bg: rgba($primary, .16) !default;
+$sidebar-hover-bg: rgba($white, .05) !default;
+$sidebar-border-color: rgba($white, .08) !default;
 $topbar-height: 3.25rem !default;            // 52px
 $sidebar-breakpoint: lg !default;            // below this the sidebar becomes off-canvas
