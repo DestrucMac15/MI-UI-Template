@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+- `MiUI.confirm()`: promise-based confirmation dialog on a native `<dialog>` (works over an open Bootstrap modal). `danger` gives the initial focus to the cancel button.
+- `data-mi-confirm` on forms, buttons and links: the action runs only if the user confirms. Forms are validated first and keep their submit button.
+
 ### Fixed
 - KPI cards: sparklines no longer stretch the card content, which clipped the chart and hid the change pill on cards narrower than ~336px.
 - Datepicker: a focused day of the previous or next month now meets WCAG AA contrast.

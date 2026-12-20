@@ -1438,16 +1438,37 @@ MiUI.chart("#mi-grafica", {
       <!-- ============ OVERLAYS ============ -->
       <section class="docs-section" id="overlays">
         <h2>Modales y overlays</h2>
-        <p class="docs-lead">Modal, panel lateral (offcanvas), notificaciones toast, tooltips y popovers. Los tooltips y popovers se inicializan solos.</p>
+        <p class="docs-lead">Modal, confirmación, panel lateral (offcanvas), notificaciones toast, tooltips y popovers. Los tooltips y popovers se inicializan solos.</p>
         <div class="docs-example">
           <div class="docs-example-title">Disparadores</div>
           <div class="docs-preview docs-flex">
             <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#demoModal">Abrir modal</button>
-            <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmModal">Confirmar eliminación</button>
             <button class="btn btn-white" data-bs-toggle="offcanvas" data-bs-target="#demoOffcanvas">Abrir panel lateral</button>
             <button class="btn btn-white" data-bs-toggle="tooltip" title="Soy un tooltip">Tooltip</button>
             <button class="btn btn-white" data-bs-toggle="popover" data-bs-title="Popover" data-bs-content="Contenido más largo que un tooltip.">Popover</button>
           </div>
+        </div>
+        <div class="docs-example">
+          <div class="docs-example-title">Confirmación <code>data-mi-confirm</code></div>
+          <div class="docs-preview docs-flex">
+            <button class="btn btn-danger" data-mi-confirm='{"title":"¿Eliminar registro?","message":"Esta acción no se puede deshacer.","variant":"danger","confirmText":"Eliminar"}' data-mi-toast='{"title":"Registro eliminado","variant":"success"}'>Eliminar</button>
+            <button class="btn btn-white" data-mi-confirm="¿Publicar los cambios?" data-mi-toast='{"title":"Cambios publicados","variant":"success"}'>Publicar</button>
+          </div>
+          <pre class="docs-code docs-code-static" tabindex="0"><code>&lt;!-- Formulario, botón o enlace: la acción solo se ejecuta si se confirma --&gt;
+&lt;form method="post" action="/facturas/12/eliminar" data-mi-confirm="¿Eliminar la factura?"&gt;…&lt;/form&gt;
+
+// Por código: devuelve una promesa (true / false)
+const ok = await MiUI.confirm({
+  title: "¿Eliminar registro?",
+  message: "Esta acción no se puede deshacer.",
+  variant: "danger",        // con danger, el foco inicial queda en Cancelar
+  confirmText: "Eliminar",
+  cancelText: "Cancelar",
+});
+if (ok) eliminar();
+
+// Cambiar valores por defecto para toda la app
+MiUI.confirm.defaults.confirmText = "Aceptar";</code></pre>
         </div>
         <div class="docs-example">
           <div class="docs-example-title">Notificaciones toast <code>data-mi-toast</code></div>
@@ -1521,6 +1542,7 @@ t.hide();</code></pre>
                 <tr><td><code>MiUI.setTheme("dark")</code></td><td>Cambia el tema por código y lo guarda.</td></tr>
                 <tr><td><code>MiUI.toggleTheme()</code></td><td>Alterna el tema por código.</td></tr>
                 <tr><td><code>MiUI.toast({...})</code> / <code>data-mi-toast</code></td><td>Notificación arriba a la derecha con animación, barra de carga y cierre automático opcional.</td></tr>
+                <tr><td><code>MiUI.confirm({...})</code> / <code>data-mi-confirm</code></td><td>Diálogo de confirmación. Por código devuelve una promesa; en formularios, botones y enlaces frena la acción hasta que se confirme.</td></tr>
                 <tr><td><code>data-bs-toggle="tooltip|popover"</code></td><td>Se inicializan automáticamente al cargar.</td></tr>
                 <tr><td><code>new bootstrap.Modal(el)</code></td><td>Cualquier API de Bootstrap 5.3 está disponible.</td></tr>
               </tbody>
@@ -1544,22 +1566,6 @@ t.hide();</code></pre>
         <input class="form-control" id="m-name" placeholder="Escribí un nombre">
       </div>
       <div class="modal-footer"><button class="btn btn-white" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-primary">Guardar</button></div>
-    </div>
-  </div>
-</div>
-
-<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-sm modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-body text-center pt-4">
-        <div class="empty-icon mx-auto mb-3 d-grid rounded-circle bg-danger-soft text-danger" style="width:3rem;height:3rem;place-items:center"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div>
-        <h5 id="confirmModalLabel">¿Eliminar registro?</h5>
-        <p class="text-secondary mb-0">Esta acción no se puede deshacer.</p>
-      </div>
-      <div class="modal-footer border-0 pt-0">
-        <button class="btn btn-white flex-fill" data-bs-dismiss="modal">Cancelar</button>
-        <button class="btn btn-danger flex-fill" data-bs-dismiss="modal">Eliminar</button>
-      </div>
     </div>
   </div>
 </div>

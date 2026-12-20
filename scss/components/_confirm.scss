@@ -1,0 +1,68 @@
+// ===== Confirmation dialog (native <dialog>) =====
+// Created with MiUI.confirm({...}) or data-mi-confirm:
+// <dialog class="confirm" role="alertdialog">
+//   <div class="confirm-body">
+//     <span class="confirm-icon bg-danger-soft text-danger">svg</span>
+//     <h2 class="confirm-title">Delete?</h2> <div class="confirm-message">...</div>
+//   </div>
+//   <div class="confirm-actions"> <button class="btn btn-white">…</button> <button class="btn btn-danger">…</button> </div>
+// </dialog>
+
+.confirm {
+  width: 22rem;
+  max-width: calc(100% - 2rem);
+  margin: auto;
+  padding: 0; // keep at 0: a click on the dialog box itself means "backdrop"
+  border: 0;
+  border-radius: $border-radius-lg;
+  background-color: var(--#{$prefix}surface);
+  color: var(--#{$prefix}body-color);
+  box-shadow: $tw-shadow-xl;
+  overscroll-behavior: contain;
+
+  &[open] { animation: #{$prefix}confirm-in .2s ease-out; }
+  &::backdrop {
+    background-color: rgba($modal-backdrop-bg, $modal-backdrop-opacity);
+    backdrop-filter: blur(2px);
+  }
+}
+
+.confirm-body {
+  padding: 1.5rem 1.25rem 1.25rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.confirm-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto .75rem;
+  border-radius: 50%;
+  > svg { width: 1.5rem; height: 1.5rem; }
+}
+
+.confirm-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--#{$prefix}emphasis-color);
+}
+
+.confirm-message { margin-top: .375rem; color: var(--#{$prefix}secondary-color); }
+
+.confirm-actions {
+  display: flex;
+  gap: .75rem;
+  padding: 0 1.25rem 1.25rem;
+  > .btn { flex: 1 1 0; }
+}
+
+@keyframes #{$prefix}confirm-in {
+  from { opacity: 0; transform: translateY(.5rem) scale(.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirm[open] { animation: none; }
+}

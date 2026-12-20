@@ -84,7 +84,7 @@ scss/
   _base.scss          # variables de runtime, .icon, .subheader, colores suaves
   _utilities.scss     # .fw-medium, .shadow-md/xl, .ring-1, .ls-*
   layout/             # page, sidebar, topbar
-  components/         # buttons, card, avatar, stat, status, steps, empty, loading, toast, datatables, tom-select, flatpickr
+  components/         # buttons, card, avatar, stat, status, steps, empty, loading, toast, confirm, datatables, tom-select, flatpickr
   themes/_dark.scss   # [data-bs-theme="dark"]
   mi-ui.scss          # entrada principal
   mi-ui.datatables.scss
@@ -93,7 +93,7 @@ js/
   index.js            # entrada: Bootstrap + plugins → window.MiUI
   datatables.js       # complemento DataTables
   forms.js            # complemento Tom Select + Flatpickr
-  plugins/            # sidebar, theme, toast
+  plugins/            # sidebar, theme, toast, confirm
 scripts/copy-icons.mjs  # copia Tabler Icons a dist/icons
 templates/            # layouts para copiar
 docs/                 # catálogo + guía de integración
@@ -107,6 +107,7 @@ docs/                 # catálogo + guía de integración
 | `data-mi-flyout="false"` (en `.sidebar`) | Desactiva el panel flotante de submenús en modo colapsado |
 | `data-mi-toggle="theme"` | Alterna claro/oscuro. `MiUI.setTheme("dark" \| "light" \| "auto")` |
 | `MiUI.toast({ title, message, variant })` / `data-mi-toast='{...}'` | Notificación con barra de carga y cierre automático |
+| `MiUI.confirm({ title, message, variant })` / `data-mi-confirm="¿Eliminar?"` | Diálogo de confirmación: devuelve una promesa `true`/`false`. En un formulario, botón o enlace, la acción solo se ejecuta si se confirma |
 | `data-mi-datatable` / `MiUI.dataTable(el, opts)` | Tabla de datos (requiere el complemento) |
 | `data-mi-select` / `MiUI.select(el, opts)` | Select con búsqueda, múltiple o con creación (complemento forms) |
 | `data-mi-datepicker` / `MiUI.datepicker(el, opts)` | Fecha, rango u hora; envía `Y-m-d`, muestra `d/m/Y` (complemento forms) |

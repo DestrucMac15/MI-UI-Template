@@ -50,7 +50,7 @@ function initSidebarRail({ sidebar, isRail, mobileQuery: mobileQuery2 }) {
     return ref.startsWith("#") ? document.getElementById(ref.slice(1)) : null;
   };
   const panelLinks = () => panel ? [...panel.querySelectorAll(".sidebar-flyout-link")] : [];
-  function build2(parent, submenu) {
+  function build3(parent, submenu) {
     const id = `mi-flyout-${++uid}`;
     const nav = document.createElement("nav");
     nav.className = "sidebar-flyout";
@@ -86,7 +86,7 @@ function initSidebarRail({ sidebar, isRail, mobileQuery: mobileQuery2 }) {
     const submenu = submenuOf(parent);
     if (!submenu) return;
     hideTip();
-    panel = build2(parent, submenu);
+    panel = build3(parent, submenu);
     document.body.appendChild(panel);
     flyoutParent = parent;
     openedBy = how;
@@ -548,6 +548,134 @@ function initToasts() {
   });
 }
 
+// js/plugins/confirm.js
+import { Dropdown } from "bootstrap";
+var DEFAULTS2 = {
+  title: "\xBFConfirmar esta acci\xF3n?",
+  message: "",
+  html: null,
+  variant: "primary",
+  confirmText: "Confirmar",
+  cancelText: "Cancelar",
+  icon: true
+};
+var uid2 = 0;
+function iconFor({ icon, variant }) {
+  if (typeof icon === "string") return icon;
+  if (variant === "danger") return ICONS.warning;
+  return ICONS[variant] || ICONS.info;
+}
+function button(text, className, onClick) {
+  const el = document.createElement("button");
+  el.type = "button";
+  el.className = `btn ${className}`;
+  el.textContent = text;
+  el.addEventListener("click", onClick);
+  return el;
+}
+function build2(opts) {
+  const id = `mi-confirm-${++uid2}`;
+  const dialog = document.createElement("dialog");
+  dialog.className = "confirm";
+  dialog.setAttribute("role", "alertdialog");
+  dialog.setAttribute("aria-labelledby", `${id}-title`);
+  const body = document.createElement("div");
+  body.className = "confirm-body";
+  if (opts.icon) {
+    const icon = document.createElement("span");
+    icon.className = `confirm-icon bg-${opts.variant}-soft text-${opts.variant}`;
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = iconFor(opts);
+    body.appendChild(icon);
+  }
+  const title = document.createElement("h2");
+  title.className = "confirm-title";
+  title.id = `${id}-title`;
+  title.textContent = opts.title;
+  body.appendChild(title);
+  if (opts.html != null || opts.message) {
+    const message = document.createElement("div");
+    message.className = "confirm-message";
+    message.id = `${id}-message`;
+    if (opts.html != null) message.innerHTML = opts.html;
+    else message.textContent = opts.message;
+    dialog.setAttribute("aria-describedby", message.id);
+    body.appendChild(message);
+  }
+  const actions = document.createElement("div");
+  actions.className = "confirm-actions";
+  const cancel = button(opts.cancelText, "btn-white", () => dialog.close());
+  const accept = button(opts.confirmText, `btn-${opts.variant}`, () => dialog.close("confirm"));
+  (opts.variant === "danger" ? cancel : accept).autofocus = true;
+  actions.append(cancel, accept);
+  dialog.append(body, actions);
+  return dialog;
+}
+function returnTarget(opener) {
+  const menu = opener?.closest?.(".dropdown-menu");
+  const toggle = menu?.parentElement.querySelector('[data-bs-toggle="dropdown"]');
+  if (!toggle) return opener;
+  Dropdown.getInstance(toggle)?.hide();
+  return toggle;
+}
+function confirm(options = {}, opener = document.activeElement) {
+  const opts = { ...DEFAULTS2, ...typeof options === "string" ? { title: options } : options };
+  const dialog = build2(opts);
+  const focusAfter = returnTarget(opener);
+  document.body.appendChild(dialog);
+  return new Promise((resolve) => {
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      dialog.remove();
+      focusAfter?.focus?.();
+      resolve(dialog.returnValue === "confirm");
+    }, { once: true });
+    dialog.showModal();
+  });
+}
+confirm.defaults = DEFAULTS2;
+function parseOptions(el) {
+  const raw = el.getAttribute("data-mi-confirm").trim();
+  if (!raw) return {};
+  if (!raw.startsWith("{")) return raw;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    console.warn("[mi-ui] data-mi-confirm must be plain text or valid JSON:", el);
+    return {};
+  }
+}
+var confirmed = /* @__PURE__ */ new WeakSet();
+async function guard(event, el, opener, replay) {
+  if (confirmed.has(el)) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if (!await confirm(parseOptions(el), opener)) return;
+  confirmed.add(el);
+  try {
+    replay();
+  } finally {
+    confirmed.delete(el);
+  }
+}
+var bound4 = false;
+function initConfirm() {
+  if (bound4) return;
+  bound4 = true;
+  window.addEventListener("click", (e) => {
+    const el = e.target.closest?.("[data-mi-confirm]");
+    if (el && el.tagName !== "FORM") guard(e, el, el, () => el.click());
+  }, true);
+  window.addEventListener("submit", (e) => {
+    const form = e.target;
+    if (!form.hasAttribute?.("data-mi-confirm")) return;
+    const { submitter } = e;
+    guard(e, form, submitter || document.activeElement, () => form.requestSubmit(submitter));
+  }, true);
+}
+
 // js/index.js
 function initBootstrapData(root = document) {
   root.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => bootstrap.Tooltip.getOrCreateInstance(el));
@@ -558,8 +686,9 @@ function init() {
   initSidebar();
   initBootstrapData();
   initToasts();
+  initConfirm();
 }
-var MiUI = { bootstrap, setTheme, toggleTheme, toast, init, initBootstrapData };
+var MiUI = { bootstrap, setTheme, toggleTheme, toast, confirm, init, initBootstrapData };
 window.bootstrap = bootstrap;
 window.MiUI = Object.assign(window.MiUI || {}, MiUI);
 initTheme();
@@ -568,6 +697,7 @@ else init();
 var index_default = MiUI;
 export {
   bootstrap,
+  confirm,
   index_default as default,
   init,
   initBootstrapData,
