@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.6.0
+
+### Added
+- Theme picker: `data-mi-theme-picker` renders a panel with ten preset colors, light, dark or automatic mode, and light, dark or colored sidebar. Every template opens it from the sidebar (Configuración → Apariencia); the choice is saved in the browser.
+- `MiUI.setColor()`, `MiUI.setSidebarStyle()`, `MiUI.getTheme()`, `MiUI.themeColors` and the `mi-ui:theme` event. `<html data-mi-color="teal">` sets the app's initial color.
+- Sidebar links can open an offcanvas or modal, also from the collapsed rail and the mobile drawer.
+- `$theme-presets` (Sass) adds your own colors. Light ones, like the yellow preset, get dark text on top. Presets work with the forms, DataTables and charts add-ons.
+- `MiUI.confirm()`: promise-based confirmation dialog on a native `<dialog>` (works over an open Bootstrap modal). `danger` gives the initial focus to the cancel button.
+- `data-mi-confirm` on forms, buttons and links: the action runs only if the user confirms. Forms are validated first and keep their submit button.
+
+### Changed
+- **The sidebar is light by default.** For the previous dark look use `class="sidebar sidebar-dark"`. `.sidebar-light` keeps working (same as the default). `$sidebar-bg`, `$sidebar-color`, `$sidebar-active-*`, `$sidebar-hover-bg` and `$sidebar-border-color` now style the dark variant only.
+- Sidebar redesign: horizontal brand card with a round logo, section headings with a hairline, icons in tiles, and an active item with border, accent bar and dot. The existing markup keeps working; `.sidebar-brand-divider` is no longer needed. Optional `.brand-status` dot inside `.brand-logo`.
+- `.brand-logo` can be an image: `<img class="brand-logo" src="logo.svg" alt="">`.
+- New token `$sidebar-hover-bg`; new defaults for `$sidebar-width` (256px), `$sidebar-bg`, `$sidebar-active-bg` and `$sidebar-border-color`.
+- Page header: the breadcrumb can also go below the title (used in the templates).
+- The primary color and its shades are CSS variables (`--mi-primary-tint-*`, `--mi-primary-shade-*`), so they can change at runtime. The default theme looks the same.
+
+### Fixed
+- KPI cards: sparklines no longer stretch the card content, which clipped the chart and hid the change pill on cards narrower than ~336px.
+- `.sidebar-primary`: badges meet WCAG AA contrast in dark mode, and its hairlines are visible again.
+- Datepicker: a focused day of the previous or next month now meets WCAG AA contrast.
+
 ## 0.5.0
 
 ### Added

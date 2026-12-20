@@ -976,7 +976,7 @@ html[data-theme=dark] {
 
 .dt-container {
   --dt-order-arrow_color: var(--mi-secondary-color);
-  --dt-order-arrow_color-current: var(--mi-primary);
+  --dt-order-arrow_color-current: var(--mi-primary-text);
   --dt-order-arrow_opacity: .35;
   --dt-order-arrow_opacity-current: 1;
   --dt-order-arrow-height: 5px;
@@ -984,8 +984,10 @@ html[data-theme=dark] {
   --dt-order-arrow-gap: 2px;
   --dt-order-header_outline-hover: none;
   --dt-row_background-hover: 15, 23, 42;
-  --dt-row_background-selected: 37, 99, 235;
-  --dt-processing-circle_background: 37, 99, 235;
+  --dt-row_background-selected: var(--mi-primary-rgb);
+  --dt-row-text_color-selected: var(--mi-on-primary-rgb);
+  --dt-row-link_color-selected: var(--mi-on-primary-rgb);
+  --dt-processing-circle_background: var(--mi-primary-rgb);
   font-size: 0.8125rem;
 }
 .dt-container > .row {
@@ -1060,10 +1062,10 @@ table.dataTable > thead > tr > th {
 }
 table.dataTable > thead > tr > th.dt-orderable-asc:hover,
 table.dataTable > thead > tr > th.dt-orderable-desc:hover {
-  color: var(--mi-primary);
+  color: var(--mi-primary-text);
 }
 table.dataTable > thead > tr > th:focus-visible {
-  outline: 2px solid var(--mi-primary);
+  outline: 2px solid var(--mi-primary-text);
   outline-offset: -2px;
 }
 table.dataTable.table-hover > tbody > tr:hover > * {
@@ -1075,10 +1077,10 @@ table.dataTable td.dt-empty {
   vertical-align: middle;
 }
 table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control::before, table.dataTable.dtr-inline.collapsed > tbody > tr > th.dtr-control::before {
-  border-color: transparent transparent transparent var(--mi-primary);
+  border-color: transparent transparent transparent var(--mi-primary-text);
 }
 table.dataTable.dtr-inline.collapsed > tbody > tr.dtr-expanded > td.dtr-control::before, table.dataTable.dtr-inline.collapsed > tbody > tr.dtr-expanded > th.dtr-control::before {
-  border-color: var(--mi-primary) transparent transparent transparent;
+  border-color: var(--mi-primary-text) transparent transparent transparent;
 }
 table.dataTable > tbody > tr.child > td {
   background: var(--mi-tertiary-bg);

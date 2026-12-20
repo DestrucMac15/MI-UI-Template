@@ -33,8 +33,8 @@
     fill: var(--#{$prefix}secondary-color);
     border-radius: $border-radius;
 
-    &:hover { color: var(--#{$prefix}primary); background: var(--#{$prefix}tertiary-bg); }
-    &:hover svg { fill: var(--#{$prefix}primary); }
+    &:hover { color: var(--#{$prefix}primary-text); background: var(--#{$prefix}tertiary-bg); }
+    &:hover svg { fill: var(--#{$prefix}primary-text); }
   }
 }
 
@@ -79,15 +79,17 @@ span.flatpickr-weekday {
   &:hover,
   &:focus,
   &.prevMonthDay:hover,
-  &.nextMonthDay:hover {
+  &.nextMonthDay:hover,
+  &.prevMonthDay:focus,
+  &.nextMonthDay:focus {
     background: var(--#{$prefix}tertiary-bg);
     border-color: transparent;
     color: var(--#{$prefix}emphasis-color);
   }
-  &:focus-visible { outline: 2px solid var(--#{$prefix}primary); outline-offset: -2px; }
+  &:focus-visible { outline: 2px solid var(--#{$prefix}primary-text); outline-offset: -2px; }
 
-  &.today { border-color: transparent; color: var(--#{$prefix}primary); font-weight: 700; }
-  &.today:hover, &.today:focus { background: var(--#{$prefix}tertiary-bg); color: var(--#{$prefix}primary); border-color: transparent; }
+  &.today { border-color: transparent; color: var(--#{$prefix}primary-text); font-weight: 700; }
+  &.today:hover, &.today:focus { background: var(--#{$prefix}tertiary-bg); color: var(--#{$prefix}primary-text); border-color: transparent; }
 
   &.prevMonthDay,
   &.nextMonthDay { color: var(--#{$prefix}secondary-color); font-weight: 400; }
@@ -99,7 +101,7 @@ span.flatpickr-weekday {
   &.inRange,
   &.prevMonthDay.inRange,
   &.nextMonthDay.inRange {
-    --#{$prefix}range-bg: #{tint-color($primary, 90%)};
+    --#{$prefix}range-bg: #{accent-tint(90)};
     background: var(--#{$prefix}range-bg);
     border-color: transparent;
     border-radius: 0;
@@ -114,16 +116,16 @@ span.flatpickr-weekday {
   &.selected:hover, &.startRange:hover, &.endRange:hover,
   &.selected:focus, &.startRange:focus, &.endRange:focus,
   &.selected.prevMonthDay, &.selected.nextMonthDay {
-    background: $primary;
-    border-color: $primary;
-    color: $white;
+    background: accent();
+    border-color: accent();
+    color: on-accent();
     font-weight: 600;
   }
   &.selected.startRange + .endRange:not(:nth-child(7n + 1)),
   &.startRange.startRange + .endRange:not(:nth-child(7n + 1)),
-  &.endRange.startRange + .endRange:not(:nth-child(7n + 1)) { box-shadow: -10px 0 0 $primary; }
+  &.endRange.startRange + .endRange:not(:nth-child(7n + 1)) { box-shadow: -10px 0 0 accent(); }
 
-  &.week.selected { box-shadow: -5px 0 0 $primary, 5px 0 0 $primary; }
+  &.week.selected { box-shadow: -5px 0 0 accent(), 5px 0 0 accent(); }
 }
 
 .dayContainer + .dayContainer { box-shadow: -1px 0 0 var(--#{$prefix}border-color); }
@@ -148,6 +150,6 @@ span.flatpickr-weekday {
   .flatpickr-calendar { box-shadow: $tw-shadow-lg, 0 0 0 1px rgba($white, .1); }
   .flatpickr-calendar.inline { box-shadow: 0 0 0 1px rgba($white, .1); }
   .flatpickr-day.today,
-  .flatpickr-day.today:hover { color: tint-color($primary, 45%); }
-  .flatpickr-day.inRange { --#{$prefix}range-bg: #{mix($primary, $surface-dark, 22%)}; }
+  .flatpickr-day.today:hover { color: accent-tint(45); }
+  .flatpickr-day.inRange { --#{$prefix}range-bg: color-mix(in srgb, #{accent()} 22%, #{$surface-dark}); }
 }

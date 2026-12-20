@@ -9,6 +9,15 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
 
 let uid = 0;
 
+// A sidebar link that opens an offcanvas or modal is hidden by the time that panel closes,
+// so Bootstrap cannot give the focus back to it: send it to a visible element instead.
+export function returnFocusTo(link, el) {
+  const type = link.dataset.bsToggle;
+  if (type !== "offcanvas" && type !== "modal") return;
+  const panel = document.querySelector(link.dataset.bsTarget || link.getAttribute("href"));
+  panel?.addEventListener(`hidden.bs.${type}`, () => el.focus({ preventScroll: true }), { once: true });
+}
+
 export function initSidebarRail({ sidebar, isRail, mobileQuery }) {
   const flyoutEnabled = sidebar.dataset.miFlyout !== "false";
   const canHover = window.matchMedia("(hover: hover)");
@@ -84,6 +93,16 @@ export function initSidebarRail({ sidebar, isRail, mobileQuery }) {
       a.textContent = labelOf(src);
       if (src.classList.contains("active")) a.classList.add("active");
       if (src.hasAttribute("aria-current")) a.setAttribute("aria-current", src.getAttribute("aria-current"));
+      // Links that open a panel: trigger the original, which holds Bootstrap's attributes
+      if (src.dataset.bsToggle) {
+        a.setAttribute("role", "button");
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          closeFlyout({ restoreFocus: true });
+          returnFocusTo(src, parent);
+          src.click();
+        });
+      }
       li.appendChild(a);
       list.appendChild(li);
     });

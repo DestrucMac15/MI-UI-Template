@@ -1,0 +1,143 @@
+// ===== Accent color (runtime themes) =====
+// Components read the primary color and its shades from CSS variables, so <html data-mi-color="teal">
+// recolors the whole page without another stylesheet. Shades are computed here, at build time.
+
+// Preset themes, besides the default one ($primary).
+// Add your own: $theme-presets: ("brand": #0b7285); then MiUI.themeColors.brand = "Mi marca";
+// Light colors get dark text on top. Where the color itself is text (links, active tabs) they are
+// darkened until readable, or use the second color of the pair: ("sun": #facc15 #a16207).
+$theme-presets: () !default;
+$theme-presets: map-merge(
+  (
+    "indigo": $indigo,
+    "violet": $purple,
+    "pink": $pink,
+    "red": $red,
+    "orange": $orange,
+    "yellow": #facc15 #a16207, // yellow-400, yellow-700
+    "green": $green,
+    "teal": $teal,
+    "slate": $gray-700,
+  ),
+  $theme-presets
+);
+
+// Text on top of the color: white, or dark when white does not reach 4.5:1
+@function on-color($value) { @return color-contrast($value); }
+
+// The color as text on a light page
+@function text-color($value) {
+  $text: $value;
+  @if contrast-ratio($value, $white) < 4.5 {
+    @while contrast-ratio($text, $white) < 5 { $text: shade-color($text, 5%); }
+  }
+  @return $text;
+}
+
+// Readable text on the color's own soft tint
+@function soft-text($value) {
+  @if lightness($value) > 45% { @return shade-color($value, 45%); }
+  @return shade-color($value, 15%);
+}
+
+// Use these instead of $primary / tint-color() / shade-color() / rgba().
+// $color is the $theme-colors key: "primary" resolves at runtime, the rest to a fixed value.
+// New percentages must be added to the lists in primary-tokens.
+@function accent($color: "primary", $value: $primary) {
+  @if $color == "primary" { @return var(--#{$prefix}primary); }
+  @return $value;
+}
+// The primary as text, border or focus ring; text placed on top of it
+@function accent-text($color: "primary", $value: $primary) {
+  @if $color == "primary" { @return var(--#{$prefix}primary-text); }
+  @return $value;
+}
+@function accent-text-shade($percent) { @return var(--#{$prefix}primary-text-shade-#{$percent}); }
+@function on-accent() { @return var(--#{$prefix}on-primary); }
+@function on-accent-alpha($alpha) { @return unquote("rgba(var(--#{$prefix}on-primary-rgb), #{$alpha})"); }
+@function accent-tint($percent, $color: "primary", $value: $primary) {
+  @if $color == "primary" { @return var(--#{$prefix}primary-tint-#{$percent}); }
+  @return tint-color($value, $percent * 1%);
+}
+@function accent-shade($percent, $color: "primary", $value: $primary) {
+  @if $color == "primary" { @return var(--#{$prefix}primary-shade-#{$percent}); }
+  @return shade-color($value, $percent * 1%);
+}
+@function accent-soft-text($color: "primary", $value: $primary) {
+  @if $color == "primary" { @return var(--#{$prefix}primary-soft-text); }
+  @return soft-text($value);
+}
+@function accent-rgb($color: "primary", $value: $primary) {
+  @if $color == "primary" { @return var(--#{$prefix}primary-rgb); }
+  @return to-rgb($value);
+}
+@function accent-alpha($alpha, $color: "primary", $value: $primary) {
+  @if $color == "primary" { @return unquote("rgba(var(--#{$prefix}primary-rgb), #{$alpha})"); }
+  @return rgba($value, $alpha);
+}
+
+// Ring of soft badges in dark mode
+@function accent-tint-alpha($color, $value) {
+  @if $color == "primary" { @return unquote("rgba(var(--#{$prefix}primary-tint-30-rgb), .25)"); }
+  @return rgba(tint-color($value, 30%), .25);
+}
+
+// Shades that do not change between light and dark mode
+@mixin primary-tokens($value, $text: text-color($value)) {
+  $on: on-color($value);
+  $light: $on != $white;
+  @each $percent in (30, 45, 50, 55, 60, 70, 80, 90) {
+    --#{$prefix}primary-tint-#{$percent}: #{tint-color($value, $percent * 1%)};
+  }
+  @each $percent in (15, 20, 25) {
+    --#{$prefix}primary-shade-#{$percent}: #{shade-color($value, $percent * 1%)};
+  }
+  --#{$prefix}primary-tint-30-rgb: #{to-rgb(tint-color($value, 30%))};
+  --#{$prefix}primary-focus-rgb: #{to-rgb(if($light, $text, mix($white, $value, 15%)))};
+  --#{$prefix}primary-soft-text: #{soft-text($text)};
+  --#{$prefix}primary-sidebar-bg: #{if($light, $value, shade-color($value, 20%))};
+  --#{$prefix}primary-chart: #{if($light, shade-color($value, 20%), $value)};
+  --#{$prefix}on-primary: #{$on};
+  --#{$prefix}on-primary-rgb: #{to-rgb($on)};
+  @include primary-text-tokens($text);
+}
+
+@mixin primary-text-tokens($text) {
+  --#{$prefix}primary-text: #{$text};
+  --#{$prefix}primary-text-rgb: #{to-rgb($text)};
+  --#{$prefix}primary-text-shade-15: #{shade-color($text, 15%)};
+  --#{$prefix}primary-text-shade-20: #{shade-color($text, 20%)};
+  --#{$prefix}primary-text-shade-20-rgb: #{to-rgb(shade-color($text, 20%))};
+}
+
+// Bootstrap's own tokens, which [data-bs-theme] sets to the default primary
+@mixin preset-light($value, $text: text-color($value)) {
+  $hover: shade-color($text, 20%);
+  --#{$prefix}primary: #{$value};
+  --#{$prefix}primary-rgb: #{to-rgb($value)};
+  --#{$prefix}primary-text-emphasis: #{shade-color($text, 60%)};
+  --#{$prefix}primary-bg-subtle: #{tint-color($value, 80%)};
+  --#{$prefix}primary-border-subtle: #{tint-color($value, 60%)};
+  --#{$prefix}link-color: #{$text};
+  --#{$prefix}link-color-rgb: #{to-rgb($text)};
+  --#{$prefix}link-hover-color: #{$hover};
+  --#{$prefix}link-hover-color-rgb: #{to-rgb($hover)};
+  --#{$prefix}focus-ring-color: #{$text};
+}
+@mixin preset-dark($value) {
+  $link: tint-color($value, 40%);
+  $hover: shift-color($link, -20%);
+  --#{$prefix}primary-text-emphasis: #{$link};
+  --#{$prefix}primary-bg-subtle: #{shade-color($value, 80%)};
+  --#{$prefix}primary-border-subtle: #{shade-color($value, 40%)};
+  --#{$prefix}link-color: #{$link};
+  --#{$prefix}link-color-rgb: #{to-rgb($link)};
+  --#{$prefix}link-hover-color: #{$hover};
+  --#{$prefix}link-hover-color-rgb: #{to-rgb($hover)};
+  // Light colors are readable as they are on a dark page
+  @if on-color($value) != $white {
+    --#{$prefix}focus-ring-color: #{$value};
+    --#{$prefix}primary-focus-rgb: #{to-rgb($value)};
+    @include primary-text-tokens($value);
+  }
+}

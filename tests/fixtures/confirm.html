@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirm fixture</title>
+  <link rel="stylesheet" href="../../dist/css/mi-ui.min.css">
+</head>
+<body>
+<main class="p-4">
+  <h1>Confirm</h1>
+  <button class="btn btn-white" id="opener">Abrir</button>
+
+  <form id="delete-form" data-mi-confirm='{"title":"¿Eliminar factura?","variant":"danger","confirmText":"Eliminar"}'>
+    <label for="reason">Motivo</label>
+    <input id="reason" name="reason" required>
+    <button class="btn btn-danger" id="submit" name="action" value="delete">Eliminar</button>
+  </form>
+
+  <a id="link" href="#confirmed" data-mi-confirm="¿Salir de la página?">Salir</a>
+
+  <div class="dropdown">
+    <button class="btn btn-white" id="menu-toggle" data-bs-toggle="dropdown">Acciones</button>
+    <ul class="dropdown-menu">
+      <li><button class="dropdown-item" id="menu-item" data-mi-confirm="¿Archivar?">Archivar</button></li>
+    </ul>
+  </div>
+
+  <button class="btn btn-white" id="open-modal" data-bs-toggle="modal" data-bs-target="#modal">Editar</button>
+</main>
+
+<div class="modal" id="modal" tabindex="-1" aria-label="Editar">
+  <div class="modal-dialog"><div class="modal-content"><div class="modal-body">
+    <button class="btn btn-danger" id="in-modal" data-bs-dismiss="modal" data-mi-confirm="¿Descartar cambios?">Descartar</button>
+  </div></div></div>
+</div>
+
+<script src="../../dist/js/mi-ui.min.js"></script>
+<script>
+  window.log = [];
+  document.getElementById("delete-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    log.push("submit:" + (e.submitter && e.submitter.value));
+  });
+  document.getElementById("menu-item").addEventListener("click", function () { log.push("archive"); });
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+// Theme picker: the panel is rendered by js/plugins/theme-picker.js inside [data-mi-theme-picker]
+
+// Settings panel: <div class="offcanvas offcanvas-end theme-panel">. The backdrop stays (a click
+// outside closes the panel) but does not dim the page, so the change is seen live.
+.offcanvas.theme-panel {
+  --#{$prefix}offcanvas-width: min(21rem, 100vw);
+  ~ .offcanvas-backdrop { opacity: 0; }
+}
+
+.theme-picker {
+  display: grid;
+  gap: 1rem;
+
+  fieldset { min-width: 0; }
+  legend {
+    margin-bottom: .5rem;
+    font-size: .75rem;
+    font-weight: 600;
+    line-height: 1rem;
+    color: var(--#{$prefix}secondary-color);
+  }
+
+  .theme-colors { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(8.75rem, 100%), 1fr)); gap: .375rem; }
+  .theme-modes,
+  .theme-sidebars { display: grid; grid-template-columns: repeat(3, 1fr); gap: .375rem; }
+
+  // The radio stays focusable, covering its option
+  .theme-option { position: relative; display: block; }
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .theme-option-label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4375rem .5rem;
+    border: 1px solid var(--#{$prefix}border-color);
+    border-radius: $border-radius;
+    color: var(--#{$prefix}body-color);
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1rem;
+  }
+  :is(.theme-modes, .theme-sidebars) .theme-option-label { flex-direction: column; gap: .25rem; text-align: center; }
+  .ti { font-size: 1.125rem; }
+
+  input:hover + .theme-option-label { background: var(--#{$prefix}tertiary-bg); }
+  input:checked + .theme-option-label {
+    border-color: var(--#{$prefix}primary-text);
+    box-shadow: inset 0 0 0 1px var(--#{$prefix}primary-text);
+    color: var(--#{$prefix}emphasis-color);
+  }
+  input:focus-visible + .theme-option-label {
+    outline: 2px solid var(--#{$prefix}primary-text);
+    outline-offset: 2px;
+  }
+}
+
+// Miniature page: sidebar strip + content
+.theme-sidebar-preview {
+  --strip: var(--#{$prefix}surface);
+  width: 100%;
+  height: 2rem;
+  border: 1px solid var(--#{$prefix}border-color);
+  border-radius: $border-radius-sm;
+  background: linear-gradient(to right, var(--strip) 32%, var(--#{$prefix}border-color) 32% calc(32% + 1px), var(--#{$prefix}tertiary-bg) 0);
+
+  &:dir(rtl) { transform: scaleX(-1); }
+  &[data-mi-sidebar="dark"] { --strip: #{$sidebar-bg}; }
+  &[data-mi-sidebar="primary"] { --strip: #{var(--#{$prefix}primary-sidebar-bg)}; }
+}
+
+.theme-swatch {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: $primary;
+  box-shadow: inset 0 0 0 1px rgba($black, .1);
+
+  @each $name, $value in $theme-presets {
+    &[data-mi-swatch="#{$name}"] { background: nth($value, 1); }
+  }
+}
+
+// Colored dots disappear in forced colors, the radio's own outline marks the choice
+@media (forced-colors: active) {
+  .theme-swatch, .theme-sidebar-preview { forced-color-adjust: none; }
+  .theme-picker input:checked + .theme-option-label { outline: 2px solid Highlight; }
+}

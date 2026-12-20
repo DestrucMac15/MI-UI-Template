@@ -1,5 +1,5 @@
 /*!
- * mi-ui v0.1.0 — UI kit basado en Bootstrap 5
+ * mi-ui — UI kit basado en Bootstrap 5
  */
 
 // 1. Funciones de Bootstrap (necesarias para los overrides)
@@ -14,6 +14,7 @@
 @import "maps";
 @import "bootstrap/scss/maps";
 @import "bootstrap/scss/mixins";
+@import "accent";
 @import "bootstrap/scss/utilities";
 @import "utilities"; // agrega utilidades propias a la Utility API
 
@@ -64,7 +65,10 @@
 @import "components/empty";
 @import "components/loading";
 @import "components/toast";
+@import "components/confirm";
+@import "components/theme-picker";
 @import "themes/dark";
+@import "themes/colors";
 
 // 6. Utilidades siempre al final para que ganen especificidad
 @import "bootstrap/scss/utilities/api";

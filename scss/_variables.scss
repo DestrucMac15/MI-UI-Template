@@ -45,6 +45,17 @@ $dark:      $gray-900 !default;
 $min-contrast-ratio: 4.5 !default; // WCAG AA
 $color-contrast-dark: $gray-900 !default;
 
+// Read at runtime so color themes can change it (see _accent.scss)
+$component-active-bg: var(--#{$prefix}primary) !default;
+$component-active-color: var(--#{$prefix}on-primary) !default;
+$form-check-input-checked-color: $white !default; // inside SVG images, where variables do not work
+$form-check-input-indeterminate-color: $white !default;
+$form-switch-checked-color: $white !default;
+$form-check-input-checked-border-color: var(--#{$prefix}primary-text) !default;
+$form-check-input-indeterminate-border-color: var(--#{$prefix}primary-text) !default;
+$progress-bar-bg: var(--#{$prefix}primary) !default;
+$form-range-thumb-active-bg: var(--#{$prefix}primary-tint-70) !default;
+
 // --- Globals
 $enable-shadows: true !default;
 $enable-negative-margins: true !default;
@@ -124,7 +135,7 @@ $border-radius-xxl: 1rem !default;    // rounded-2xl
 // --- Focus (solid 2px ring, Tailwind focus-visible:outline-2)
 $focus-ring-width: 2px !default;
 $focus-ring-opacity: 1 !default;
-$focus-ring-color: $primary !default;
+$focus-ring-color: var(--#{$prefix}primary-text) !default;
 $input-btn-focus-width: 2px !default;
 $input-btn-focus-color-opacity: 1 !default;
 
@@ -147,8 +158,8 @@ $btn-link-decoration: none !default;
 $input-bg: var(--#{$prefix}surface) !default;
 $input-border-color: var(--#{$prefix}input-border-color) !default;
 $input-box-shadow: $tw-shadow-sm !default;
-$input-focus-border-color: $primary !default;
-$input-focus-box-shadow: 0 0 0 1px $primary !default;
+$input-focus-border-color: var(--#{$prefix}primary-text) !default;
+$input-focus-box-shadow: 0 0 0 1px var(--#{$prefix}primary-text) !default;
 $input-placeholder-color: $gray-500 !default;
 $input-border-radius-sm: $border-radius !default;
 $input-border-radius-lg: $border-radius !default;
@@ -159,7 +170,7 @@ $form-text-color: var(--#{$prefix}secondary-color) !default;
 $form-floating-label-opacity: .85 !default; // Bootstrap .65 → 3.2:1 on white; .85 → 5:1
 $form-check-input-border: 1px solid var(--#{$prefix}input-border-color) !default;
 $form-check-input-border-radius: .25rem !default;
-$form-check-input-focus-box-shadow: 0 0 0 2px var(--#{$prefix}body-bg), 0 0 0 4px $primary !default;
+$form-check-input-focus-box-shadow: 0 0 0 2px var(--#{$prefix}body-bg), 0 0 0 4px var(--#{$prefix}primary-text) !default;
 $form-switch-focus-color: $white !default;
 $input-group-addon-bg: var(--#{$prefix}tertiary-bg) !default;
 $input-group-addon-color: var(--#{$prefix}secondary-color) !default;
@@ -229,7 +240,7 @@ $pagination-padding-y: .375rem !default;
 $pagination-padding-x: .6875rem !default;
 $pagination-padding-y-sm: .25rem !default;
 $pagination-padding-x-sm: .625rem !default;
-$pagination-focus-box-shadow: 0 0 0 2px $primary !default;
+$pagination-focus-box-shadow: 0 0 0 2px var(--#{$prefix}primary-text) !default;
 
 // --- Progress (h-2 rounded-full bg-slate-200)
 $progress-height: .5rem !default;
@@ -283,12 +294,14 @@ $list-group-item-padding-y: .5625rem !default;
 $list-group-item-padding-x: .875rem !default;
 
 // --- Own layout (compact proportional admin shell)
-$sidebar-width: 14.5rem !default;            // 232px
+$sidebar-width: 16rem !default;              // 256px
 $sidebar-width-collapsed: 4.25rem !default;  // 68px
-$sidebar-bg: $gray-900 !default;
+// Colors of the dark variant (.sidebar-dark); the default light sidebar follows the page surface
+$sidebar-bg: #0b1120 !default;
 $sidebar-color: $gray-500 !default;          // slate-400
 $sidebar-active-color: $white !default;
-$sidebar-active-bg: $gray-800 !default;      // slate-800
-$sidebar-border-color: rgba($white, .05) !default;
+$sidebar-active-bg: rgba(var(--#{$prefix}primary-rgb), .16) !default;
+$sidebar-hover-bg: rgba($white, .05) !default;
+$sidebar-border-color: rgba($white, .08) !default;
 $topbar-height: 3.25rem !default;            // 52px
 $sidebar-breakpoint: lg !default;            // below this the sidebar becomes off-canvas

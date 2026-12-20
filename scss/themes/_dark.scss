@@ -13,7 +13,7 @@
   .toast { --#{$prefix}toast-box-shadow: #{$tw-shadow-lg}, 0 0 0 1px #{rgba($white, .1)}; }
   .topbar { box-shadow: none; }
 
-  .sidebar:not(.sidebar-light):not(.sidebar-primary) {
+  .sidebar.sidebar-dark {
     --#{$prefix}sidebar-bg: #{$sidebar-bg-dark-mode};
   }
 
@@ -25,20 +25,20 @@
 
   @each $color, $value in $theme-colors {
     @if $color != "light" and $color != "dark" {
-      @if $color != "secondary" { .text-#{$color} { color: tint-color($value, 45%) !important; } }
-      .bg-#{$color}-soft.text-#{$color} { color: tint-color($value, 45%) !important; }
+      @if $color != "secondary" { .text-#{$color} { color: accent-tint(45, $color, $value) !important; } }
+      .bg-#{$color}-soft.text-#{$color} { color: accent-tint(45, $color, $value) !important; }
 
       .btn-outline-#{$color} {
-        --#{$prefix}btn-color: #{tint-color($value, 45%)};
-        --#{$prefix}btn-border-color: #{tint-color($value, 45%)};
+        --#{$prefix}btn-color: #{accent-tint(45, $color, $value)};
+        --#{$prefix}btn-border-color: #{accent-tint(45, $color, $value)};
       }
     }
   }
 
   // Primary used as text: active tabs/underline nav, light sidebar active link and brand
-  .nav-tabs { --#{$prefix}nav-tabs-link-active-color: #{tint-color($primary, 45%)}; }
-  .nav-underline { --#{$prefix}nav-underline-link-active-color: #{tint-color($primary, 45%)}; }
-  .sidebar.sidebar-light { --#{$prefix}sidebar-active-color: #{tint-color($primary, 45%)}; }
-  .sidebar-flyout-link.active { color: tint-color($primary, 45%); }
+  .nav-tabs { --#{$prefix}nav-tabs-link-active-color: #{accent-tint(45)}; }
+  .nav-underline { --#{$prefix}nav-underline-link-active-color: #{accent-tint(45)}; }
+  .sidebar:not(.sidebar-dark):not(.sidebar-primary) { --#{$prefix}sidebar-active-color: #{accent-tint(45)}; }
+  .sidebar-flyout-link.active { color: accent-tint(45); }
   .empty .empty-icon { color: $gray-600; }
 }

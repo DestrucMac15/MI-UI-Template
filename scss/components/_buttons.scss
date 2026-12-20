@@ -24,6 +24,41 @@
   &.btn-sm { padding-inline: $input-btn-padding-y-sm; }
 }
 
+// Bootstrap compiles the primary variants to fixed colors: read the accent at runtime instead
+.btn-primary {
+  --#{$prefix}btn-color: #{on-accent()};
+  --#{$prefix}btn-hover-color: #{on-accent()};
+  --#{$prefix}btn-active-color: #{on-accent()};
+  --#{$prefix}btn-disabled-color: #{on-accent()};
+  --#{$prefix}btn-bg: #{accent()};
+  --#{$prefix}btn-border-color: #{accent()};
+  --#{$prefix}btn-hover-bg: #{accent-shade(15)};
+  --#{$prefix}btn-hover-border-color: #{accent-shade(20)};
+  --#{$prefix}btn-active-bg: #{accent-shade(20)};
+  --#{$prefix}btn-active-border-color: #{accent-shade(25)};
+  --#{$prefix}btn-disabled-bg: #{accent()};
+  --#{$prefix}btn-disabled-border-color: #{accent()};
+  --#{$prefix}btn-focus-shadow-rgb: var(--#{$prefix}primary-focus-rgb);
+}
+.btn-outline-primary {
+  --#{$prefix}btn-color: #{accent-text()};
+  --#{$prefix}btn-hover-color: #{on-accent()};
+  --#{$prefix}btn-active-color: #{on-accent()};
+  --#{$prefix}btn-border-color: #{accent-text()};
+  --#{$prefix}btn-hover-bg: #{accent()};
+  --#{$prefix}btn-hover-border-color: #{accent()};
+  --#{$prefix}btn-active-bg: #{accent()};
+  --#{$prefix}btn-active-border-color: #{accent()};
+  --#{$prefix}btn-disabled-color: #{accent-text()};
+  --#{$prefix}btn-disabled-border-color: #{accent-text()};
+  --#{$prefix}btn-focus-shadow-rgb: var(--#{$prefix}primary-text-rgb);
+}
+.btn-link { --#{$prefix}btn-focus-shadow-rgb: var(--#{$prefix}primary-focus-rgb); }
+.link-primary:is(:hover, :focus) {
+  color: rgba(var(--#{$prefix}primary-text-shade-20-rgb), var(--#{$prefix}link-opacity, 1)) !important;
+  text-decoration-color: rgba(var(--#{$prefix}primary-text-shade-20-rgb), var(--#{$prefix}link-underline-opacity, 1)) !important;
+}
+
 // White button (Tailwind UI secondary): bg-white ring-1 ring-inset ring-slate-300 hover:bg-slate-50
 .btn-white {
   --#{$prefix}btn-color: var(--#{$prefix}emphasis-color);
@@ -38,7 +73,7 @@
   --#{$prefix}btn-disabled-color: var(--#{$prefix}secondary-color);
   --#{$prefix}btn-disabled-bg: var(--#{$prefix}surface);
   --#{$prefix}btn-disabled-border-color: var(--#{$prefix}input-border-color);
-  --#{$prefix}btn-focus-shadow-rgb: #{to-rgb($primary)};
+  --#{$prefix}btn-focus-shadow-rgb: var(--#{$prefix}primary-text-rgb);
 }
 
 // Ghost button for toolbar icons
@@ -52,39 +87,39 @@
   --#{$prefix}btn-hover-border-color: transparent;
   --#{$prefix}btn-active-border-color: transparent;
   --#{$prefix}btn-box-shadow: none;
-  --#{$prefix}btn-focus-shadow-rgb: #{to-rgb($primary)};
+  --#{$prefix}btn-focus-shadow-rgb: var(--#{$prefix}primary-text-rgb);
 }
 
 // Soft buttons: bg-indigo-50 text-indigo-700 hover:bg-indigo-100
 @each $color, $value in $theme-colors {
   @if $color != "light" and $color != "dark" {
     .btn-soft-#{$color} {
-      --#{$prefix}btn-color: #{soft-text($value)};
-      --#{$prefix}btn-bg: #{tint-color($value, 90%)};
+      --#{$prefix}btn-color: #{accent-soft-text($color, $value)};
+      --#{$prefix}btn-bg: #{accent-tint(90, $color, $value)};
       --#{$prefix}btn-border-color: transparent;
-      --#{$prefix}btn-hover-color: #{soft-text($value)};
-      --#{$prefix}btn-hover-bg: #{tint-color($value, 80%)};
+      --#{$prefix}btn-hover-color: #{accent-soft-text($color, $value)};
+      --#{$prefix}btn-hover-bg: #{accent-tint(80, $color, $value)};
       --#{$prefix}btn-hover-border-color: transparent;
-      --#{$prefix}btn-active-color: #{soft-text($value)};
-      --#{$prefix}btn-active-bg: #{tint-color($value, 70%)};
+      --#{$prefix}btn-active-color: #{accent-soft-text($color, $value)};
+      --#{$prefix}btn-active-bg: #{accent-tint(70, $color, $value)};
       --#{$prefix}btn-active-border-color: transparent;
-      --#{$prefix}btn-disabled-color: #{soft-text($value)};
-      --#{$prefix}btn-disabled-bg: #{tint-color($value, 90%)};
+      --#{$prefix}btn-disabled-color: #{accent-soft-text($color, $value)};
+      --#{$prefix}btn-disabled-bg: #{accent-tint(90, $color, $value)};
       --#{$prefix}btn-disabled-border-color: transparent;
       --#{$prefix}btn-box-shadow: none;
-      --#{$prefix}btn-focus-shadow-rgb: #{to-rgb($value)};
+      --#{$prefix}btn-focus-shadow-rgb: #{if($color == "primary", var(--#{$prefix}primary-text-rgb), to-rgb($value))};
     }
 
     @include color-mode(dark) {
       .btn-soft-#{$color} {
-        --#{$prefix}btn-color: #{tint-color($value, 45%)};
-        --#{$prefix}btn-bg: #{rgba($value, .15)};
-        --#{$prefix}btn-hover-color: #{tint-color($value, 55%)};
-        --#{$prefix}btn-hover-bg: #{rgba($value, .25)};
-        --#{$prefix}btn-active-color: #{tint-color($value, 55%)};
-        --#{$prefix}btn-active-bg: #{rgba($value, .3)};
-        --#{$prefix}btn-disabled-color: #{tint-color($value, 45%)};
-        --#{$prefix}btn-disabled-bg: #{rgba($value, .15)};
+        --#{$prefix}btn-color: #{accent-tint(45, $color, $value)};
+        --#{$prefix}btn-bg: #{accent-alpha(.15, $color, $value)};
+        --#{$prefix}btn-hover-color: #{accent-tint(55, $color, $value)};
+        --#{$prefix}btn-hover-bg: #{accent-alpha(.25, $color, $value)};
+        --#{$prefix}btn-active-color: #{accent-tint(55, $color, $value)};
+        --#{$prefix}btn-active-bg: #{accent-alpha(.3, $color, $value)};
+        --#{$prefix}btn-disabled-color: #{accent-tint(45, $color, $value)};
+        --#{$prefix}btn-disabled-bg: #{accent-alpha(.15, $color, $value)};
       }
     }
   }

@@ -1,0 +1,36 @@
+// Preset color themes: <html data-mi-color="teal">. Works together with data-bs-theme (light/dark).
+// The second selector covers a nested data-bs-theme, where Bootstrap resets its tokens.
+@each $name, $preset in $theme-presets {
+  $value: nth($preset, 1);
+  $text: if(length($preset) > 1, nth($preset, length($preset)), text-color($value));
+
+  [data-mi-color="#{$name}"] {
+    @include primary-tokens($value, $text);
+    --#{$prefix}brand-gradient-end: #{shade-color($value, 25%)};
+  }
+  [data-mi-color="#{$name}"],
+  [data-mi-color="#{$name}"] [data-bs-theme="light"] { @include preset-light($value, $text); }
+  [data-mi-color="#{$name}"][data-bs-theme="dark"],
+  [data-mi-color="#{$name}"] [data-bs-theme="dark"] { @include preset-dark($value); }
+
+  // Bootstrap compiles this table variant to fixed colors
+  [data-mi-color="#{$name}"] .table-primary {
+    $bg: tint-color($value, 80%);
+    --#{$prefix}table-bg: #{$bg};
+    --#{$prefix}table-border-color: #{mix($gray-900, $bg, 20%)};
+    --#{$prefix}table-striped-bg: #{mix($gray-900, $bg, 5%)};
+    --#{$prefix}table-active-bg: #{mix($gray-900, $bg, 10%)};
+    --#{$prefix}table-hover-bg: #{mix($gray-900, $bg, 7.5%)};
+  }
+
+  // Bootstrap draws these marks as white SVG images: a light color needs them dark
+  @if on-color($value) != $white {
+    $on: "#{on-color($value)}";
+    [data-mi-color="#{$name}"] .form-check-input {
+      &:checked[type="checkbox"] { --#{$prefix}form-check-bg-image: #{escape-svg(str-replace($form-check-input-checked-bg-image, "#{$white}", $on))}; }
+      &:checked[type="radio"] { --#{$prefix}form-check-bg-image: #{escape-svg(str-replace($form-check-radio-checked-bg-image, "#{$white}", $on))}; }
+      &[type="checkbox"]:indeterminate { --#{$prefix}form-check-bg-image: #{escape-svg(str-replace($form-check-input-indeterminate-bg-image, "#{$white}", $on))}; }
+    }
+    [data-mi-color="#{$name}"] .form-switch .form-check-input:checked { --#{$prefix}form-switch-bg: #{escape-svg(str-replace($form-switch-checked-bg-image, "#{$white}", $on))}; }
+  }
+}

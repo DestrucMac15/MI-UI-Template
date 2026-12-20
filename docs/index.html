@@ -17,6 +17,7 @@
       var m = "auto"; try { m = localStorage.getItem("mi-ui:theme") || "auto"; } catch (e) {}
       if (m === "auto") m = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       document.documentElement.setAttribute("data-bs-theme", m);
+      try { var c = localStorage.getItem("mi-ui:color"); if (c) document.documentElement.setAttribute("data-mi-color", c); } catch (e) {}
     })();
   </script>
   <!-- Estilos exclusivos de esta página de documentación (no forman parte de la librería) -->
@@ -44,16 +45,25 @@
 <div class="page">
   <!-- ===== Sidebar: índice de la documentación ===== -->
   <aside class="sidebar">
+    <!-- Applies the saved sidebar style before the first paint -->
+    <script>
+      (function (el) {
+        try {
+          var s = localStorage.getItem("mi-ui:sidebar-style");
+          if (s) { el.classList.remove("sidebar-light", "sidebar-dark", "sidebar-primary"); el.classList.add("sidebar-" + s); }
+        } catch (e) {}
+      })(document.currentScript.parentNode);
+    </script>
     <a href="#" class="sidebar-brand">
       <span class="brand-logo" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>
+        <span class="brand-status"></span>
       </span>
       <span class="brand-meta">
         <span class="brand-text">mi-ui</span>
-        <span class="brand-sub">Design System · v0.5</span>
+        <span class="brand-sub">Design System · v0.6</span>
       </span>
     </a>
-    <div class="sidebar-brand-divider" aria-hidden="true"></div>
     <ul class="sidebar-nav">
       <li class="sidebar-heading">Fundamentos</li>
       <li><a class="sidebar-link" href="#colores"><i class="ti ti-palette" aria-hidden="true"></i><span>Colores</span></a></li>
@@ -80,9 +90,11 @@
       <li><a class="sidebar-link" href="#navegacion"><i class="ti ti-compass" aria-hidden="true"></i><span>Navegación</span></a></li>
       <li><a class="sidebar-link" href="#overlays"><i class="ti ti-message" aria-hidden="true"></i><span>Modales y overlays</span></a></li>
       <li><a class="sidebar-link" href="#javascript"><i class="ti ti-settings" aria-hidden="true"></i><span>API JavaScript</span></a></li>
+      <li class="sidebar-heading">Configuración</li>
+      <li><a class="sidebar-link" href="#theme-panel" data-bs-toggle="offcanvas" role="button" aria-controls="theme-panel"><i class="ti ti-palette" aria-hidden="true"></i><span>Apariencia</span></a></li>
     </ul>
     <div class="sidebar-footer small">
-      <span>mi-ui v0.5.0 · Bootstrap 5.3</span>
+      <span>mi-ui v0.6.0 · Bootstrap 5.3</span>
     </div>
   </aside>
 
@@ -99,8 +111,13 @@
     <main class="page-body">
       <div class="page-header">
         <div>
-          <div class="page-pretitle">Documentación</div>
           <h1 class="page-title">Todo lo que trae mi-ui</h1>
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="../templates/dashboard.html">Dashboard</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Catálogo</li>
+            </ol>
+          </nav>
         </div>
         <div class="page-actions">
           <button class="btn btn-white" id="docs-toggle-all">Mostrar todo el código</button>
@@ -134,6 +151,35 @@
               <div class="col"><div class="docs-swatch bg-teal"></div><div class="small fw-medium mt-1">teal</div><div class="small text-secondary">#0f766e · teal-700</div></div>
             </div>
           </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Selector de tema <code>data-mi-theme-picker</code></div>
+          <div class="docs-preview">
+            <div data-mi-theme-picker></div>
+          </div>
+          <pre class="docs-code docs-code-static" tabindex="0"><code>&lt;!-- En una página de ajustes --&gt;
+&lt;div data-mi-theme-picker&gt;&lt;/div&gt;
+
+&lt;!-- Desde la barra lateral: un enlace abre el panel --&gt;
+&lt;a class="sidebar-link" href="#theme-panel" data-bs-toggle="offcanvas" role="button" aria-controls="theme-panel"&gt;Apariencia&lt;/a&gt;
+
+&lt;div class="offcanvas offcanvas-end theme-panel" id="theme-panel" tabindex="-1" data-bs-scroll="true" aria-labelledby="theme-panel-title"&gt;
+  &lt;div class="offcanvas-header border-bottom"&gt;
+    &lt;h2 class="offcanvas-title" id="theme-panel-title"&gt;Apariencia&lt;/h2&gt;
+    &lt;button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="offcanvas-body" data-mi-theme-picker&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Color inicial de la app, hasta que el usuario elija otro --&gt;
+&lt;html data-mi-color="teal"&gt;
+
+// Por código
+MiUI.setColor("teal");   // default, indigo, violet, pink, red, orange, yellow, green, teal, slate
+MiUI.setSidebarStyle("dark");   // light, dark, primary
+MiUI.getTheme();         // { mode: "auto", color: "teal", sidebar: "dark" }
+document.addEventListener("mi-ui:theme", (e) =&gt; guardar(e.detail));</code></pre>
         </div>
 
         <div class="docs-example">
@@ -229,11 +275,11 @@
         <div class="row g-3">
           <div class="col-lg-6">
             <div class="docs-example">
-              <div class="docs-example-title">Sidebar oscura (default) con submenú abierto</div>
+              <div class="docs-example-title">Sidebar clara (default) con submenú abierto</div>
               <div class="docs-preview p-0">
                 <div class="docs-frame">
                   <aside class="sidebar">
-                    <a href="#" class="sidebar-brand"><span class="brand-logo">A</span><span class="brand-text">Mi app</span></a>
+                    <a href="#" class="sidebar-brand"><span class="brand-logo" aria-hidden="true">A<span class="brand-status"></span></span><span class="brand-meta"><span class="brand-text">Mi app</span><span class="brand-sub">Panel</span></span></a>
                     <ul class="sidebar-nav">
                       <li><a class="sidebar-link" href="#"><i class="ti ti-home" aria-hidden="true"></i><span>Inicio</span></a></li>
                       <li class="sidebar-heading">Sección</li>
@@ -255,11 +301,11 @@
           </div>
           <div class="col-lg-6">
             <div class="docs-example">
-              <div class="docs-example-title">Sidebar clara <code>.sidebar-light</code></div>
+              <div class="docs-example-title">Sidebar oscura <code>.sidebar-dark</code></div>
               <div class="docs-preview p-0">
                 <div class="docs-frame">
-                  <aside class="sidebar sidebar-light">
-                    <a href="#" class="sidebar-brand"><span class="brand-logo">A</span><span class="brand-text">Mi app</span></a>
+                  <aside class="sidebar sidebar-dark">
+                    <a href="#" class="sidebar-brand"><span class="brand-logo" aria-hidden="true">A<span class="brand-status"></span></span><span class="brand-meta"><span class="brand-text">Mi app</span><span class="brand-sub">Panel</span></span></a>
                     <ul class="sidebar-nav">
                       <li><a class="sidebar-link" href="#"><i class="ti ti-home" aria-hidden="true"></i><span>Inicio</span></a></li>
                       <li class="sidebar-heading">Sección</li>
@@ -286,7 +332,7 @@
           <div class="docs-preview p-0">
             <div class="docs-frame">
               <aside class="sidebar sidebar-primary">
-                <a href="#" class="sidebar-brand"><span class="brand-logo">A</span><span class="brand-text">Mi app</span></a>
+                <a href="#" class="sidebar-brand"><span class="brand-logo" aria-hidden="true">A<span class="brand-status"></span></span><span class="brand-meta"><span class="brand-text">Mi app</span><span class="brand-sub">Panel</span></span></a>
                 <ul class="sidebar-nav">
                   <li><a class="sidebar-link active" href="#"><i class="ti ti-home" aria-hidden="true"></i><span>Inicio</span></a></li>
                   <li class="sidebar-heading">Sección</li>
@@ -335,8 +381,13 @@
           <div class="docs-preview">
             <div class="page-header mb-0">
               <div>
-                <div class="page-pretitle">Pretítulo</div>
                 <h1 class="page-title">Título de la página</h1>
+                <nav aria-label="Breadcrumb">
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Inicio</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Sección</li>
+                  </ol>
+                </nav>
               </div>
               <div class="page-actions">
                 <button class="btn btn-white"><i class="ti ti-download" aria-hidden="true"></i>Exportar</button>
@@ -347,7 +398,7 @@
         </div>
 
         <div class="docs-classes">
-          <code>body.sidebar-collapsed</code><code>body.sidebar-open</code><code>.sidebar-submenu</code><code>[data-bs-toggle="collapse"]</code><code>.sidebar-footer</code><code>.page-footer</code><code>[data-mi-toggle="sidebar"]</code><code>.sidebar-tooltip</code><code>.sidebar-flyout</code><code>data-mi-flyout="false"</code>
+          <code>body.sidebar-collapsed</code><code>body.sidebar-open</code><code>.sidebar-submenu</code><code>[data-bs-toggle="collapse"]</code><code>.sidebar-brand</code><code>.brand-logo</code><code>.brand-text</code><code>.brand-sub</code><code>.brand-caret</code><code>.brand-status</code><code>.sidebar-footer</code><code>.page-footer</code><code>[data-mi-toggle="sidebar"]</code><code>.sidebar-tooltip</code><code>.sidebar-flyout</code><code>data-mi-flyout="false"</code>
         </div>
       </section>
 
@@ -553,7 +604,7 @@
       <!-- ============ FORMULARIOS ============ -->
       <section class="docs-section" id="formularios">
         <h2>Formularios</h2>
-        <p class="docs-lead">Todos los controles de Bootstrap con el estilo de mi-ui: compactos, borde fino y anillo de foco azul.</p>
+        <p class="docs-lead">Todos los controles de Bootstrap con el estilo de mi-ui: compactos, borde fino y anillo de foco del color del tema.</p>
 
         <div class="docs-example">
           <div class="docs-example-title">Controles básicos</div>
@@ -1438,16 +1489,37 @@ MiUI.chart("#mi-grafica", {
       <!-- ============ OVERLAYS ============ -->
       <section class="docs-section" id="overlays">
         <h2>Modales y overlays</h2>
-        <p class="docs-lead">Modal, panel lateral (offcanvas), notificaciones toast, tooltips y popovers. Los tooltips y popovers se inicializan solos.</p>
+        <p class="docs-lead">Modal, confirmación, panel lateral (offcanvas), notificaciones toast, tooltips y popovers. Los tooltips y popovers se inicializan solos.</p>
         <div class="docs-example">
           <div class="docs-example-title">Disparadores</div>
           <div class="docs-preview docs-flex">
             <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#demoModal">Abrir modal</button>
-            <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmModal">Confirmar eliminación</button>
             <button class="btn btn-white" data-bs-toggle="offcanvas" data-bs-target="#demoOffcanvas">Abrir panel lateral</button>
             <button class="btn btn-white" data-bs-toggle="tooltip" title="Soy un tooltip">Tooltip</button>
             <button class="btn btn-white" data-bs-toggle="popover" data-bs-title="Popover" data-bs-content="Contenido más largo que un tooltip.">Popover</button>
           </div>
+        </div>
+        <div class="docs-example">
+          <div class="docs-example-title">Confirmación <code>data-mi-confirm</code></div>
+          <div class="docs-preview docs-flex">
+            <button class="btn btn-danger" data-mi-confirm='{"title":"¿Eliminar registro?","message":"Esta acción no se puede deshacer.","variant":"danger","confirmText":"Eliminar"}' data-mi-toast='{"title":"Registro eliminado","variant":"success"}'>Eliminar</button>
+            <button class="btn btn-white" data-mi-confirm="¿Publicar los cambios?" data-mi-toast='{"title":"Cambios publicados","variant":"success"}'>Publicar</button>
+          </div>
+          <pre class="docs-code docs-code-static" tabindex="0"><code>&lt;!-- Formulario, botón o enlace: la acción solo se ejecuta si se confirma --&gt;
+&lt;form method="post" action="/facturas/12/eliminar" data-mi-confirm="¿Eliminar la factura?"&gt;…&lt;/form&gt;
+
+// Por código: devuelve una promesa (true / false)
+const ok = await MiUI.confirm({
+  title: "¿Eliminar registro?",
+  message: "Esta acción no se puede deshacer.",
+  variant: "danger",        // con danger, el foco inicial queda en Cancelar
+  confirmText: "Eliminar",
+  cancelText: "Cancelar",
+});
+if (ok) eliminar();
+
+// Cambiar valores por defecto para toda la app
+MiUI.confirm.defaults.confirmText = "Aceptar";</code></pre>
         </div>
         <div class="docs-example">
           <div class="docs-example-title">Notificaciones toast <code>data-mi-toast</code></div>
@@ -1519,8 +1591,12 @@ t.hide();</code></pre>
                 <tr><td><code>data-mi-toggle="sidebar"</code></td><td>Colapsa la sidebar en desktop (se recuerda) o la abre como panel en móvil. <kbd>Esc</kbd> la cierra. Colapsada, cada ícono muestra su nombre en un tooltip y los submenús se abren en un panel flotante (hover, clic o <kbd>Enter</kbd>; <kbd>↑</kbd>/<kbd>↓</kbd> para recorrer). Desactivá el panel con <code>data-mi-flyout="false"</code> en <code>.sidebar</code>.</td></tr>
                 <tr><td><code>data-mi-toggle="theme"</code></td><td>Alterna claro/oscuro. Con <code>data-mi-theme="auto|light|dark"</code> fija un modo.</td></tr>
                 <tr><td><code>MiUI.setTheme("dark")</code></td><td>Cambia el tema por código y lo guarda.</td></tr>
+                <tr><td><code>data-mi-theme-picker</code></td><td>Muestra el selector de tema: diez colores, modo claro, oscuro o automático, y barra lateral clara, oscura o de color. La elección se guarda en el navegador.</td></tr>
+                <tr><td><code>MiUI.setColor("teal")</code></td><td>Cambia el color del tema y lo guarda. <code>MiUI.getTheme()</code> devuelve el modo y el color actuales.</td></tr>
+                <tr><td><code>MiUI.setSidebarStyle("dark")</code></td><td>Cambia el estilo de la barra lateral (<code>light</code>, <code>dark</code> o <code>primary</code>) y lo guarda.</td></tr>
                 <tr><td><code>MiUI.toggleTheme()</code></td><td>Alterna el tema por código.</td></tr>
                 <tr><td><code>MiUI.toast({...})</code> / <code>data-mi-toast</code></td><td>Notificación arriba a la derecha con animación, barra de carga y cierre automático opcional.</td></tr>
+                <tr><td><code>MiUI.confirm({...})</code> / <code>data-mi-confirm</code></td><td>Diálogo de confirmación. Por código devuelve una promesa; en formularios, botones y enlaces frena la acción hasta que se confirme.</td></tr>
                 <tr><td><code>data-bs-toggle="tooltip|popover"</code></td><td>Se inicializan automáticamente al cargar.</td></tr>
                 <tr><td><code>new bootstrap.Modal(el)</code></td><td>Cualquier API de Bootstrap 5.3 está disponible.</td></tr>
               </tbody>
@@ -1530,7 +1606,7 @@ t.hide();</code></pre>
       </section>
     </main>
 
-    <footer class="page-footer">mi-ui v0.1.0 · Catálogo de componentes</footer>
+    <footer class="page-footer">mi-ui v0.6.0 · Catálogo de componentes</footer>
   </div>
 </div>
 
@@ -1548,20 +1624,13 @@ t.hide();</code></pre>
   </div>
 </div>
 
-<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-sm modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-body text-center pt-4">
-        <div class="empty-icon mx-auto mb-3 d-grid rounded-circle bg-danger-soft text-danger" style="width:3rem;height:3rem;place-items:center"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div>
-        <h5 id="confirmModalLabel">¿Eliminar registro?</h5>
-        <p class="text-secondary mb-0">Esta acción no se puede deshacer.</p>
-      </div>
-      <div class="modal-footer border-0 pt-0">
-        <button class="btn btn-white flex-fill" data-bs-dismiss="modal">Cancelar</button>
-        <button class="btn btn-danger flex-fill" data-bs-dismiss="modal">Eliminar</button>
-      </div>
-    </div>
+<!-- Theme settings, opened from the sidebar -->
+<div class="offcanvas offcanvas-end theme-panel" id="theme-panel" tabindex="-1" data-bs-scroll="true" aria-labelledby="theme-panel-title">
+  <div class="offcanvas-header border-bottom">
+    <h2 class="offcanvas-title" id="theme-panel-title">Apariencia</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
   </div>
+  <div class="offcanvas-body" data-mi-theme-picker></div>
 </div>
 
 <div class="offcanvas offcanvas-end" tabindex="-1" id="demoOffcanvas" aria-labelledby="demoOffcanvasLabel">
@@ -1606,6 +1675,27 @@ t.hide();</code></pre>
       title.appendChild(btn);
     });
 
+    // Sidebar index: mark the section being read
+    var nav = document.querySelector(".page > .sidebar .sidebar-nav");
+    var links = Array.from(nav.querySelectorAll('a[href^="#"]:not([data-bs-toggle])'));
+    var current = null;
+    function markSection() {
+      var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      var link = atEnd ? links[links.length - 1] : links.filter(function (a) {
+        return document.getElementById(a.hash.slice(1)).getBoundingClientRect().top <= 120;
+      }).pop() || links[0];
+      if (link === current) return;
+      if (current) { current.classList.remove("active"); current.removeAttribute("aria-current"); }
+      current = link;
+      link.classList.add("active");
+      link.setAttribute("aria-current", "true");
+      var box = nav.getBoundingClientRect(), row = link.getBoundingClientRect();
+      if (row.top < box.top) nav.scrollTop -= box.top - row.top + 12;
+      else if (row.bottom > box.bottom) nav.scrollTop += row.bottom - box.bottom + 12;
+    }
+    window.addEventListener("scroll", markSection, { passive: true });
+    markSection();
+
     var showAll = false;
     document.getElementById("docs-toggle-all").addEventListener("click", function () {
       showAll = !showAll;
@@ -1632,7 +1722,7 @@ t.hide();</code></pre>
     });
 
     // Charts add-on examples (initialized after "Ver código" captures clean markup)
-    MiUI.chart("#kpi-spark-1", { preset: "sparkline", colors: ["#2563eb"], series: [{ data: [42, 48, 45, 56, 61, 68, 74, 84] }] });
+    MiUI.chart("#kpi-spark-1", { preset: "sparkline", series: [{ data: [42, 48, 45, 56, 61, 68, 74, 84] }] });
     MiUI.chart("#kpi-spark-2", { preset: "sparkline", colors: ["#4f46e5"], series: [{ data: [3100, 3400, 3550, 3900, 4120, 4480, 4690, 4892] }] });
     MiUI.chart("#kpi-spark-3", { preset: "sparklineBar", colors: ["#0f766e"], series: [{ data: [145, 162, 158, 170, 165, 159, 164, 161] }] });
     MiUI.chart("#kpi-spark-4", { preset: "sparkline", colors: ["#dc2626"], series: [{ data: [3.4, 3.1, 3.2, 2.9, 2.8, 2.6, 2.5, 2.4] }] });

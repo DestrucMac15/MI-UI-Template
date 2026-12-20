@@ -52,12 +52,12 @@
   &.active {
     color: var(--#{$prefix}body-color);
     font-weight: 600;
-    &::before { border-color: var(--#{$prefix}primary); color: var(--#{$prefix}primary); }
+    &::before { border-color: var(--#{$prefix}primary-text); color: var(--#{$prefix}primary-text); }
   }
 
   &.done {
     color: var(--#{$prefix}body-color);
-    &::before { content: "✓"; background: var(--#{$prefix}primary); border-color: var(--#{$prefix}primary); color: $white; }
+    &::before { content: "✓"; background: var(--#{$prefix}primary); border-color: var(--#{$prefix}primary); color: on-accent(); }
   }
 
   &.done::after,

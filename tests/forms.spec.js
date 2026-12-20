@@ -3,8 +3,17 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 test.beforeEach(async ({ page }) => {
+  // Fixed month: December 2026 shows days of both adjacent months
+  await page.clock.setFixedTime(new Date(2026, 11, 15, 12));
   await page.goto("/docs/index.html#selectores", { waitUntil: "networkidle" });
 });
+
+// The calendar fades in: contrast measured halfway is that of a translucent panel
+async function calendarSettled(page) {
+  const calendar = page.locator(".flatpickr-calendar.open");
+  await expect(calendar).toBeVisible();
+  await calendar.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+}
 
 const control = (page, id) => page.locator(`#${id}`).locator("xpath=following-sibling::div[contains(@class,'ts-wrapper')][1]");
 
@@ -61,8 +70,23 @@ for (const theme of ["light", "dark"]) {
 
     await page.keyboard.press("Escape");
     await page.locator("#d-range").locator("xpath=following-sibling::input[1]").click();
-    await expect(page.locator(".flatpickr-calendar.open")).toBeVisible();
+    await calendarSettled(page);
     ({ violations } = await new AxeBuilder({ page }).include(".flatpickr-calendar.open").withTags(["wcag2a", "wcag2aa"]).analyze());
     expect(violations.map((v) => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
+  });
+}
+
+for (const theme of ["light", "dark"]) {
+  test(`focused days of adjacent months meet WCAG A/AA contrast (${theme})`, async ({ page }) => {
+    await page.evaluate((t) => document.documentElement.setAttribute("data-bs-theme", t), theme);
+    await page.locator("#d-range").locator("xpath=following-sibling::input[1]").click();
+    await calendarSettled(page);
+    for (const day of [".prevMonthDay", ".nextMonthDay"]) {
+      const cell = page.locator(`.flatpickr-calendar.open ${day}`).first();
+      await cell.focus();
+      await expect(cell).toBeFocused();
+      const { violations } = await new AxeBuilder({ page }).include(".flatpickr-calendar.open").withRules(["color-contrast"]).analyze();
+      expect(violations.flatMap((v) => v.nodes.map((n) => `${day}: ${n.any[0]?.message}`))).toEqual([]);
+    }
   });
 }

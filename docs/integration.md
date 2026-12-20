@@ -19,7 +19,7 @@ Plantillas listas para copiar en [`templates/`](../templates):
 
 ## Piezas comunes a cualquier proyecto
 
-1. **CSS** en el `<head>`: `mi-ui.min.css`, `icons/tabler-icons.min.css` y, si los usás, los complementos después: `mi-ui.datatables.min.css` (tablas de datos) y `mi-ui.forms.min.css` (selects con búsqueda y fechas).
+1. **CSS** en el `<head>`: `mi-ui.min.css`, `icons/tabler-icons.min.css` y, si los usás, los complementos después: `mi-ui.datatables.min.css` (tablas de datos), `mi-ui.forms.min.css` (selects con búsqueda y fechas) y `mi-ui.charts.min.css` (gráficas).
 2. **Script anti-parpadeo del tema** en el `<head>`, antes de cualquier otro script, para que el modo oscuro no "parpadee" al cargar:
    ```html
    <script>
@@ -27,13 +27,45 @@ Plantillas listas para copiar en [`templates/`](../templates):
        var m = "auto"; try { m = localStorage.getItem("mi-ui:theme") || "auto"; } catch (e) {}
        if (m === "auto") m = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
        document.documentElement.setAttribute("data-bs-theme", m);
+       try { var c = localStorage.getItem("mi-ui:color"); if (c) document.documentElement.setAttribute("data-mi-color", c); } catch (e) {}
      })();
    </script>
    ```
-3. **JS** al final del `<body>`: `mi-ui.min.js` y después los complementos que uses (`mi-ui.datatables.min.js`, `mi-ui.forms.min.js`). Incluye Bootstrap 5.3: **no cargues Bootstrap por separado**, o los dropdowns y modales responderán dos veces a cada clic.
+3. **JS** al final del `<body>`: `mi-ui.min.js` y después los complementos que uses (`mi-ui.datatables.min.js`, `mi-ui.forms.min.js`, `mi-ui.charts.min.js`). Incluye Bootstrap 5.3: **no cargues Bootstrap por separado**, o los dropdowns y modales responderán dos veces a cada clic.
 4. **Link activo del menú**: se marca solo, comparando el `href` de cada `.sidebar-link` con la URL actual. No hace falta lógica en la vista.
 
-Después de cargar, quedan disponibles `window.MiUI` (`MiUI.toast()`, `MiUI.setTheme()`, `MiUI.dataTable()`, `MiUI.select()`, `MiUI.datepicker()`…) y `window.bootstrap`.
+Después de cargar, quedan disponibles `window.MiUI` (`MiUI.toast()`, `MiUI.confirm()`, `MiUI.setTheme()`, `MiUI.setColor()`, `MiUI.setSidebarStyle()`, `MiUI.dataTable()`, `MiUI.select()`, `MiUI.datepicker()`…) y `window.bootstrap`.
+
+---
+
+## Temas: que el usuario elija los colores
+
+Las plantillas ya traen el selector en la barra lateral: **Configuración → Apariencia** abre un panel. Para sumarlo a un layout que ya tenías, copiá de la plantilla el enlace `#theme-panel` y el bloque `<div class="offcanvas … theme-panel">`. Para agregarlo en otro lugar, por ejemplo en una página de ajustes, alcanza con un elemento vacío:
+
+```html
+<div data-mi-theme-picker></div>
+```
+
+Ofrece diez colores, modo claro, oscuro o automático, y barra lateral clara, oscura o de color. Si tu app ya tenía un layout copiado, actualizá también los dos scripts anti-parpadeo: el de arriba, que ahora aplica el color, y el que está dentro de `<aside class="sidebar">` en la plantilla, que aplica el estilo de la barra.
+
+- **Color inicial de la app:** `<html data-mi-color="teal">`. Se usa hasta que la persona elija otro. Valores: `indigo`, `violet`, `pink`, `red`, `orange`, `yellow`, `green`, `teal`, `slate`.
+- **Si usás `red`:** es el mismo rojo de `danger`, así que un botón principal y uno de eliminar se ven iguales.
+- **Barra lateral inicial:** la clase del `<aside>`: `sidebar`, `sidebar sidebar-dark` o `sidebar sidebar-primary`. También se usa hasta que la persona elija otra.
+- **Dónde se guarda:** en el navegador (`localStorage`), así que no se comparte entre dispositivos. Para guardarlo en la cuenta, escuchá el evento y enviá el valor a tu backend:
+  ```js
+  document.addEventListener("mi-ui:theme", (e) => {
+    // e.detail → { mode: "light" | "dark" | "auto", color: "teal", sidebar: "light" | "dark" | "primary" }
+  });
+  ```
+- **Agregar el color de tu marca** (requiere Sass). El texto de encima se ajusta solo: blanco, u oscuro si el color es claro:
+  ```scss
+  $theme-presets: ("brand": #0b7285);
+  @import "@marco/mi-ui/scss/mi-ui";
+  ```
+  ```js
+  import { themeColors } from "@marco/mi-ui";
+  themeColors.brand = "Mi marca"; // antes de que cargue la página
+  ```
 
 ---
 
@@ -85,10 +117,9 @@ Después de cargar, quedan disponibles `window.MiUI` (`MiUI.toast()`, `MiUI.setT
 
 ### Opción B: con Vite
 
-1. Instalá el paquete. Mientras no esté publicado en npm, desde la carpeta local o desde git:
+1. Instalá el paquete desde GitHub, indicando la versión (no está publicado en npm):
    ```bash
-   npm install ../mi-ui
-   # o: npm install git+https://tu-servidor/mi-ui.git
+   npm install github:sistemasMitra/MI-UI-Template#v0.6.0
    ```
 2. `resources/js/app.js`:
    ```js
@@ -103,6 +134,10 @@ Después de cargar, quedan disponibles `window.MiUI` (`MiUI.toast()`, `MiUI.setT
    // Opcional: selects con búsqueda (Tom Select) y fechas (Flatpickr)
    // import "@marco/mi-ui/css/forms";
    // import "@marco/mi-ui/forms";
+
+   // Opcional: gráficas (ApexCharts)
+   // import "@marco/mi-ui/css/charts";
+   // import "@marco/mi-ui/charts";
    ```
 3. Copiá `templates/laravel/admin.blade.php` a `resources/views/layouts/admin.blade.php` (ya trae `@vite(['resources/js/app.js'])`).
 4. En tus vistas:
@@ -169,6 +204,29 @@ Para tablas grandes, activá `serverSide: true` y paginá en el servidor.
 
 ---
 
+## Actualizar a una versión nueva
+
+Las actualizaciones no llegan solas: cada proyecto decide cuándo pasar a otra versión. Las versiones disponibles y sus cambios están en [Releases](https://github.com/sistemasMitra/MI-UI-Template/releases) y en el [CHANGELOG](https://github.com/sistemasMitra/MI-UI-Template/blob/main/CHANGELOG.md).
+
+| Cómo la instalaste | Cómo actualizar |
+|---|---|
+| npm | Repetí `npm install github:sistemasMitra/MI-UI-Template#vX.Y.Z` con la versión nueva y después `npm run build` |
+| Copiando `dist/` | Reemplazá la carpeta completa por el `dist/` de la versión nueva |
+
+El layout que copiaste de `templates/` es parte de tu proyecto y no se actualiza. Si querés las novedades de la plantilla, comparalo con la versión nueva y pasá los cambios a mano.
+
+### De 0.5 a 0.6
+
+El sidebar ahora es **claro por defecto**. Para conservar el oscuro, agregá `sidebar-dark` en tu layout:
+
+```html
+<aside class="sidebar sidebar-dark">
+```
+
+El resto del marcado anterior sigue funcionando sin cambios.
+
+---
+
 ## Personalizar colores sin tocar la librería (Sass)
 
 Requiere un empaquetador con Sass (Vite + `npm i -D sass`).
@@ -176,7 +234,7 @@ Requiere un empaquetador con Sass (Vite + `npm i -D sass`).
 ```scss
 // resources/sass/app.scss
 $primary: #4f46e5;      // tus overrides primero
-$sidebar-bg: #111827;
+$sidebar-bg: #111827;       // solo para .sidebar-dark
 
 @import "@marco/mi-ui/scss/mi-ui";
 ```

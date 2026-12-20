@@ -41,17 +41,17 @@
   margin: 0 .25rem .25rem 0;
   padding: .125rem .5rem;
   border-radius: $border-radius-sm;
-  background: tint-color($primary, 90%);
-  color: shade-color($primary, 15%);
+  background: accent-tint(90);
+  color: accent-text-shade(15);
   font-size: $font-size-sm;
   font-weight: 500;
   line-height: 1rem;
 
-  &.active { background: $primary; color: $white; }
+  &.active { background: accent(); color: on-accent(); }
 }
-.ts-wrapper.plugin-remove_button:not(.rtl) .item .remove { border-left-color: rgba($primary, .2); margin-left: .375rem; padding: 0 .375rem; }
-.ts-wrapper.plugin-remove_button.rtl .item .remove { border-right-color: rgba($primary, .2); }
-.ts-wrapper.plugin-remove_button .item .remove:hover { background: rgba($primary, .12); }
+.ts-wrapper.plugin-remove_button:not(.rtl) .item .remove { border-left-color: accent-alpha(.2); margin-left: .375rem; padding: 0 .375rem; }
+.ts-wrapper.plugin-remove_button.rtl .item .remove { border-right-color: accent-alpha(.2); }
+.ts-wrapper.plugin-remove_button .item .remove:hover { background: accent-alpha(.12); }
 
 // Dropdown: same panel as .dropdown-menu
 .ts-dropdown,
@@ -75,10 +75,10 @@
 }
 .ts-dropdown .active,
 .ts-dropdown .active.create { background-color: var(--#{$prefix}tertiary-bg); color: var(--#{$prefix}emphasis-color); }
-.ts-dropdown .option.selected { color: var(--#{$prefix}primary); font-weight: 600; }
+.ts-dropdown .option.selected { color: var(--#{$prefix}primary-text); font-weight: 600; }
 .ts-dropdown .no-results,
 .ts-dropdown .create { color: var(--#{$prefix}secondary-color); }
-.ts-dropdown [data-selectable] .highlight { background: rgba($primary, .15); color: inherit; border-radius: 2px; }
+.ts-dropdown [data-selectable] .highlight { background: accent-alpha(.15); color: inherit; border-radius: 2px; }
 .ts-dropdown .optgroup-header {
   font-size: .75rem;
   font-weight: 600;
@@ -92,7 +92,7 @@
 
 @include color-mode(dark) {
   .ts-dropdown { box-shadow: $tw-shadow-lg, 0 0 0 1px rgba($white, .1); }
-  .ts-dropdown .option.selected { color: tint-color($primary, 45%); }
-  .ts-wrapper.multi .ts-control > div { background: rgba($primary, .2); color: tint-color($primary, 45%); }
-  .ts-wrapper.multi .ts-control > div.active { background: $primary; color: $white; }
+  .ts-dropdown .option.selected { color: accent-tint(45); }
+  .ts-wrapper.multi .ts-control > div { background: accent-alpha(.2); color: accent-tint(45); }
+  .ts-wrapper.multi .ts-control > div.active { background: accent(); color: on-accent(); }
 }

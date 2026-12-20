@@ -61,3 +61,18 @@ for (const theme of ["light", "dark"]) {
     expect(summary(violations)).toEqual([]);
   });
 }
+
+test("KPI content stays inside its card at every width, also after shrinking the window", async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 900 });
+  await page.goto("/templates/dashboard.html");
+  await expect(page.locator(".stat .stat-sparkline svg.apexcharts-svg")).toHaveCount(4);
+  const overflowing = () => page.evaluate(() => [...document.querySelectorAll(".stat")].flatMap((card) => {
+    const body = card.querySelector(".card-body");
+    const limit = body.getBoundingClientRect().right - parseFloat(getComputedStyle(body).paddingRight) + 1;
+    return [".stat-delta", ".stat-sparkline", "svg.apexcharts-svg"].filter((s) => card.querySelector(s).getBoundingClientRect().right > limit);
+  }));
+  for (const width of [1920, 1440, 1280, 1200, 992, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect.poll(overflowing, { message: `${width}px` }).toEqual([]);
+  }
+});

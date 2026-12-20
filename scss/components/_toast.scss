@@ -36,7 +36,7 @@
 
 // --- Toast anatomy
 .toast {
-  --#{$prefix}toast-accent: var(--#{$prefix}primary);
+  --#{$prefix}toast-accent: var(--#{$prefix}primary-text);
   --#{$prefix}toast-duration: 5000ms;
   position: relative;
   overflow: hidden;
@@ -87,7 +87,7 @@
 .toast:focus-within .toast-progress { animation-play-state: paused; }
 
 @each $color, $value in $theme-colors {
-  .toast-#{$color} { --#{$prefix}toast-accent: #{$value}; }
+  .toast-#{$color} { --#{$prefix}toast-accent: #{accent-text($color, $value)}; }
 }
 
 // --- Animations

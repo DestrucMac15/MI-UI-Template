@@ -1,13 +1,24 @@
-// Fixed sidebar on desktop, off-canvas on mobile, collapsible to an icon rail
+// Fixed sidebar on desktop, off-canvas on mobile, collapsible to an icon rail.
+// Light by default (follows the page theme); .sidebar-light is accepted and equivalent.
 .sidebar {
   --#{$prefix}sidebar-width: #{$sidebar-width};
-  --#{$prefix}sidebar-bg: #{$sidebar-bg};
-  --#{$prefix}sidebar-color: #{$sidebar-color};
-  --#{$prefix}sidebar-icon-color: currentColor;
-  --#{$prefix}sidebar-active-color: #{$sidebar-active-color};
-  --#{$prefix}sidebar-active-bg: #{$sidebar-active-bg};
-  --#{$prefix}sidebar-heading-color: #{$gray-500};
-  --#{$prefix}sidebar-border-color: #{$sidebar-border-color};
+  --#{$prefix}sidebar-bg: var(--#{$prefix}surface);
+  --#{$prefix}sidebar-color: var(--#{$prefix}body-color);
+  --#{$prefix}sidebar-icon-color: var(--#{$prefix}secondary-color);
+  --#{$prefix}sidebar-icon-bg: var(--#{$prefix}secondary-bg);
+  --#{$prefix}sidebar-brand-bg: var(--#{$prefix}tertiary-bg);
+  --#{$prefix}sidebar-active-border-color: #{accent-alpha(.3)};
+  --#{$prefix}sidebar-dot-color: #{accent()};
+  --#{$prefix}sidebar-active-color: #{accent-text-shade(15)};
+  --#{$prefix}sidebar-active-bg: #{accent-alpha(.1)};
+  --#{$prefix}sidebar-hover-color: var(--#{$prefix}emphasis-color);
+  --#{$prefix}sidebar-hover-bg: var(--#{$prefix}secondary-bg);
+  --#{$prefix}sidebar-brand-color: var(--#{$prefix}emphasis-color);
+  --#{$prefix}sidebar-heading-color: var(--#{$prefix}secondary-color);
+  --#{$prefix}sidebar-border-color: var(--#{$prefix}border-color);
+  --#{$prefix}sidebar-accent: #{accent()};
+  --#{$prefix}sidebar-active-icon-bg: #{accent()};
+  --#{$prefix}sidebar-active-icon-color: #{on-accent()};
 
   position: sticky;
   top: 0;
@@ -22,179 +33,235 @@
   transition: width .2s ease, flex-basis .2s ease, transform .25s ease;
   z-index: $zindex-fixed;
 
-  // Light variant: <aside class="sidebar sidebar-light">
-  &.sidebar-light {
-    --#{$prefix}sidebar-bg: var(--#{$prefix}surface);
-    --#{$prefix}sidebar-color: var(--#{$prefix}body-color);
+  // Dark variant: <aside class="sidebar sidebar-dark">. Uses the $sidebar-* color tokens
+  &.sidebar-dark {
+    --#{$prefix}sidebar-bg: #{$sidebar-bg};
+    --#{$prefix}sidebar-color: #{$sidebar-color};
     --#{$prefix}sidebar-icon-color: #{$gray-500};
-    --#{$prefix}sidebar-active-color: var(--#{$prefix}primary);
-    --#{$prefix}sidebar-active-bg: var(--#{$prefix}tertiary-bg);
-    --#{$prefix}sidebar-heading-color: var(--#{$prefix}secondary-color);
-    --#{$prefix}sidebar-border-color: var(--#{$prefix}border-color);
-    --#{$prefix}sidebar-brand-bg: var(--#{$prefix}tertiary-bg);
+    --#{$prefix}sidebar-active-color: #{$sidebar-active-color};
+    --#{$prefix}sidebar-active-bg: #{$sidebar-active-bg};
+    --#{$prefix}sidebar-active-border-color: #{accent-alpha(.5)};
+    --#{$prefix}sidebar-icon-bg: #{rgba($white, .05)};
+    --#{$prefix}sidebar-dot-color: #{accent-tint(60)};
+    --#{$prefix}sidebar-brand-bg: #{rgba($white, .05)};
+    --#{$prefix}sidebar-hover-color: #{$sidebar-active-color};
+    --#{$prefix}sidebar-hover-bg: #{$sidebar-hover-bg};
+    --#{$prefix}sidebar-brand-color: #{$sidebar-active-color};
+    --#{$prefix}sidebar-heading-color: #{$gray-500};
+    --#{$prefix}sidebar-border-color: #{$sidebar-border-color};
   }
 
   // Brand variant: <aside class="sidebar sidebar-primary">  (Tailwind UI "brand sidebar")
   // Primary shaded 20% so translucent white text keeps WCAG AA (links 5.7:1, headings 5.2:1)
   &.sidebar-primary {
-    --#{$prefix}sidebar-bg: #{shade-color($primary, 20%)};
-    --#{$prefix}sidebar-color: #{rgba($white, .85)};
-    --#{$prefix}sidebar-active-color: #{$white};
-    --#{$prefix}sidebar-active-bg: #{rgba($black, .15)};
-    --#{$prefix}sidebar-heading-color: #{rgba($white, .8)};
-    --#{$prefix}sidebar-border-color: rgba(#{$white}, .12);
-    --#{$prefix}sidebar-brand-bg: rgba(#{$white}, .08);
-    .brand-logo { background: $white; color: var(--#{$prefix}primary); box-shadow: 0 4px 12px rgba($black, .18); }
+    --#{$prefix}sidebar-bg: #{var(--#{$prefix}primary-sidebar-bg)};
+    --#{$prefix}sidebar-color: #{on-accent-alpha(.85)};
+    --#{$prefix}sidebar-active-color: #{on-accent()};
+    --#{$prefix}sidebar-icon-color: #{on-accent-alpha(.85)};
+    --#{$prefix}sidebar-icon-bg: #{on-accent-alpha(.1)};
+    --#{$prefix}sidebar-brand-bg: #{rgba($black, .12)};
+    --#{$prefix}sidebar-accent: #{on-accent()};
+    --#{$prefix}sidebar-active-border-color: #{on-accent-alpha(.25)};
+    --#{$prefix}sidebar-active-icon-bg: #{on-accent()};
+    --#{$prefix}sidebar-dot-color: #{on-accent()};
+    --#{$prefix}sidebar-active-bg: #{rgba($black, .2)};
+    --#{$prefix}sidebar-active-icon-color: #{accent()};
+    --#{$prefix}sidebar-hover-color: #{on-accent()};
+    --#{$prefix}sidebar-hover-bg: #{rgba($black, .1)};
+    --#{$prefix}sidebar-brand-color: #{on-accent()};
+    --#{$prefix}sidebar-heading-color: #{on-accent-alpha(.8)};
+    --#{$prefix}sidebar-border-color: #{on-accent-alpha(.15)};
+    .brand-logo { background: on-accent(); color: accent(); }
+    :is(a, button):focus-visible { outline-color: #{on-accent()}; }
   }
 }
 
+// Brand card: round logo with a status dot, name and secondary line.
+// <a class="sidebar-brand" href="/">
+//   <span class="brand-logo">A<span class="brand-status"></span></span>   or an image: <img class="brand-logo" src="logo.svg" alt="">
+//   <span class="brand-meta"><span class="brand-text">App</span><span class="brand-sub">Workspace</span></span>
+//   <i class="ti ti-dots-vertical brand-caret"></i>   (optional, when it opens a dropdown)
+// </a>
 .sidebar-brand {
-  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: .75rem;
-  padding: 1.25rem 1rem 1.125rem;
-  margin: .75rem .75rem .5rem;
-  border-radius: $border-radius-xl;
-  background: var(--#{$prefix}sidebar-brand-bg, rgba($white, .03));
+  gap: .625rem;
+  margin: .75rem .75rem .25rem;
+  padding: .5rem .625rem;
   border: 1px solid var(--#{$prefix}sidebar-border-color);
-  font-weight: 700;
-  font-size: .9375rem;
-  letter-spacing: $tracking-tight;
-  color: var(--#{$prefix}sidebar-active-color);
+  border-radius: $border-radius-xl;
+  background: var(--#{$prefix}sidebar-brand-bg);
+  color: var(--#{$prefix}sidebar-brand-color);
   text-decoration: none;
   flex-shrink: 0;
-  transition: background-color .18s ease, border-color .18s ease;
+  transition: background-color .15s, border-color .15s;
 
-  &:hover {
+  &:hover, &.show {
+    color: var(--#{$prefix}sidebar-brand-color);
+    border-color: var(--#{$prefix}sidebar-active-border-color);
     text-decoration: none;
-    color: var(--#{$prefix}sidebar-active-color);
-    background: var(--#{$prefix}sidebar-active-bg);
-    border-color: color-mix(in srgb, var(--#{$prefix}sidebar-color) 28%, transparent);
   }
-
-  &:focus-visible {
-    outline: 2px solid var(--#{$prefix}sidebar-active-color);
-    outline-offset: -2px;
-  }
+  &:focus-visible { outline: 2px solid var(--#{$prefix}sidebar-active-color); outline-offset: 2px; }
 
   .brand-logo {
-    width: 2.75rem; height: 2.75rem;
-    display: grid; place-items: center;
-    border-radius: $border-radius-xl;
-    background: linear-gradient(135deg, tint-color($primary, 14%), shade-color($primary, 12%));
-    color: $white;
-    font-size: 1.125rem;
+    position: relative;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, accent(), var(--#{$prefix}brand-gradient-end));
+    box-shadow: 0 0 0 2px var(--#{$prefix}sidebar-border-color);
+    color: on-accent();
+    font-size: 1rem;
     font-weight: 700;
-    box-shadow: 0 0 0 4px rgba($primary, .18), inset 0 1px 0 rgba($white, .32), 0 6px 14px rgba($black, .28);
+    line-height: 1;
     flex-shrink: 0;
-    transition: transform .18s ease, box-shadow .18s ease;
 
-    svg, .ti { @include icon-size(1.375rem); }
+    svg, .ti { @include icon-size(1.25rem); }
   }
+  img.brand-logo { background: none; box-shadow: none; border-radius: $border-radius; object-fit: contain; }
 
-  &:hover .brand-logo {
-    transform: translateY(-1px);
-    box-shadow: 0 0 0 5px rgba($primary, .24), inset 0 1px 0 rgba($white, .36), 0 8px 18px rgba($black, .32);
+  // Decorative dot; change its color with a .bg-* utility
+  .brand-status {
+    position: absolute;
+    inset-block-end: -.0625rem;
+    inset-inline-end: -.0625rem;
+    width: .75rem;
+    height: .75rem;
+    border: 2px solid var(--#{$prefix}sidebar-bg);
+    border-radius: 50%;
+    background: $teal;
   }
 
   .brand-meta {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    max-width: 100%;
+    flex: 1;
     min-width: 0;
-    line-height: 1.25;
   }
 
-  .brand-text {
-    font-size: .9375rem;
-    font-weight: 700;
-    letter-spacing: $tracking-tight;
-    color: var(--#{$prefix}sidebar-active-color);
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
+  .brand-text,
   .brand-sub {
-    font-size: .6875rem;
-    font-weight: 500;
-    letter-spacing: .01em;
-    color: var(--#{$prefix}sidebar-color);
-    max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    margin-top: .2rem;
+  }
+  .brand-text {
+    font-size: .875rem;
+    font-weight: 700;
+    line-height: 1.125rem;
+    letter-spacing: $tracking-tight;
+  }
+  .brand-sub {
+    font-size: .75rem;
+    font-weight: 400;
+    line-height: 1rem;
+    color: var(--#{$prefix}sidebar-heading-color);
   }
 
   .brand-caret {
-    position: absolute;
-    top: .625rem;
-    inset-inline-end: .625rem;
-    color: var(--#{$prefix}sidebar-color);
-    @include icon-size(.9375rem);
+    margin-inline-start: auto;
+    color: var(--#{$prefix}sidebar-heading-color);
+    @include icon-size(1.125rem);
   }
 }
 
-.sidebar-brand-divider {
-  height: 1px;
-  margin: .25rem .75rem .375rem;
-  background: var(--#{$prefix}sidebar-border-color);
-  flex-shrink: 0;
-}
+// Markup from 0.5 templates: the sections draw their own lines now
+.sidebar-brand-divider { display: none; }
 
 .sidebar-nav {
   flex: 1;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--#{$prefix}sidebar-color) 35%, transparent) transparent;
-  padding: .375rem .75rem .75rem;
+  padding: .75rem;
   list-style: none;
   margin: 0;
 }
 
-// Section title
+// Section title followed by a hairline
 .sidebar-heading {
-  padding: .875rem .5rem .25rem;
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  padding: 1.25rem .25rem .5rem;
   font-size: .6875rem;
-  line-height: 1.25rem;
+  line-height: 1rem;
   font-weight: 600;
   letter-spacing: .04em;
   text-transform: uppercase;
   color: var(--#{$prefix}sidebar-heading-color);
   white-space: nowrap;
+
+  &::after { content: ""; flex: 1; height: 1px; background: var(--#{$prefix}sidebar-border-color); }
+  &:first-child { padding-top: .25rem; }
 }
 
 // Nav item
 .sidebar-link {
+  position: relative;
   display: flex;
   align-items: center;
   gap: .625rem;
-  padding: .4375rem .5rem;
+  padding: .3125rem .625rem;
   margin-bottom: .125rem;
-  border-radius: $border-radius;
+  border: 1px solid transparent;
+  border-radius: $border-radius-lg;
   color: inherit;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.25rem;
   white-space: nowrap;
-  transition: background-color .15s, color .15s;
+  transition: background-color .15s, border-color .15s, color .15s;
 
-  .icon, .ti { @include icon-size(1.125rem); color: var(--#{$prefix}sidebar-icon-color); transition: color .15s; }
-  .badge { margin-inline-start: auto; }
+  // Icon tile: 18px glyph inside a 28px rounded square
+  .icon, .ti {
+    @include icon-size(1.125rem);
+    box-sizing: border-box;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: .3125rem;
+    border-radius: $border-radius;
+    background: var(--#{$prefix}sidebar-icon-bg);
+    color: var(--#{$prefix}sidebar-icon-color);
+    transition: background-color .15s, color .15s;
+  }
+  .badge { margin-inline-start: auto; border-radius: 50rem; }
 
-  &:hover,
+  &:hover {
+    color: var(--#{$prefix}sidebar-hover-color);
+    background: var(--#{$prefix}sidebar-hover-bg);
+    text-decoration: none;
+    .icon, .ti { color: currentColor; }
+  }
   &.active {
     color: var(--#{$prefix}sidebar-active-color);
     background: var(--#{$prefix}sidebar-active-bg);
-    text-decoration: none;
-    .icon, .ti { color: currentColor; }
+    border-color: var(--#{$prefix}sidebar-active-border-color);
+    .icon, .ti { color: var(--#{$prefix}sidebar-active-icon-color); background: var(--#{$prefix}sidebar-active-icon-bg); }
+
+    // Accent bar on the leading edge
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -1px;
+      top: 25%;
+      bottom: 25%;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--#{$prefix}sidebar-accent);
+    }
+    // Trailing dot, unless a badge or the submenu arrow is already there
+    &:not([data-bs-toggle="collapse"]):not(:has(.badge))::after {
+      content: "";
+      width: .375rem;
+      height: .375rem;
+      margin-inline-start: auto;
+      border-radius: 50%;
+      background: var(--#{$prefix}sidebar-dot-color);
+      flex-shrink: 0;
+    }
   }
 
   &:focus-visible { outline: 2px solid var(--#{$prefix}sidebar-active-color); outline-offset: -2px; }
@@ -213,7 +280,28 @@
 }
 
 // Parent item while its submenu is open
-.sidebar-link[data-bs-toggle="collapse"][aria-expanded="true"] { color: var(--#{$prefix}sidebar-active-color); .icon, .ti { color: currentColor; } }
+.sidebar-link[data-bs-toggle="collapse"][aria-expanded="true"] { color: var(--#{$prefix}sidebar-hover-color); }
+
+// Badges on the dark sidebar: solid primary, bright pills for the rest (same in both themes)
+@each $color, $value in $theme-colors {
+  @if $color != "light" and $color != "dark" {
+    .sidebar-dark .sidebar-link .badge-soft-#{$color} {
+      @if $color == "primary" {
+        color: on-accent();
+        background-color: accent();
+      } @else {
+        color: shade-color($value, 50%);
+        background-color: tint-color($value, 82%);
+      }
+      box-shadow: none;
+    }
+    // Colored sidebar: keep the light tints in dark mode too (translucent ones fail AA on cobalt)
+    .sidebar-primary .sidebar-link .badge-soft-#{$color} {
+      color: accent-soft-text($color, $value);
+      background-color: accent-tint(90, $color, $value);
+    }
+  }
+}
 
 // Submenu (Tailwind UI): vertical guide line under the parent icon, active child marked on the line
 // <a class="sidebar-link" href="#menu-x" data-bs-toggle="collapse" aria-expanded="false">..</a>
@@ -222,27 +310,22 @@
   --#{$prefix}sidebar-guide-color: color-mix(in srgb, var(--#{$prefix}sidebar-color) 25%, transparent);
   list-style: none;
   margin: 0 0 .25rem;
-  margin-inline-start: 1.0625rem; // center of the parent icon (.5rem padding + 1.125rem icon / 2)
+  margin-inline-start: 1.5625rem; // center of the parent icon tile (1px border + .625rem padding + 1.75rem / 2)
   padding: 0;
   padding-inline-start: .625rem;
   border-inline-start: 1px solid var(--#{$prefix}sidebar-guide-color);
 
   .sidebar-link {
-    position: relative;
-    padding: .3125rem .625rem;
-    margin-bottom: .125rem;
+    padding: .25rem .625rem;
     font-weight: 500;
-    line-height: 1.25rem;
 
+    &.active { border-color: transparent; }
     &.active::before {
-      content: "";
-      position: absolute;
-      inset-inline-start: calc(-.625rem - 1px);
+      inset-inline-start: calc(-.625rem - 2px); // on the guide line, past the link border
       top: .3125rem;
       bottom: .3125rem;
       width: 2px;
       border-radius: 1px;
-      background: var(--#{$prefix}sidebar-active-color);
     }
   }
 }
@@ -263,11 +346,12 @@
     --#{$prefix}sidebar-width: #{$sidebar-width-collapsed};
 
     .sidebar-brand {
-      margin: .5rem .5rem .25rem;
-      padding: .5rem 0;
-      background: transparent;
+      justify-content: center;
+      margin-inline: .5rem;
+      padding: .25rem 0;
       border-color: transparent;
-      .brand-logo { width: 2.125rem; height: 2.125rem; border-radius: $border-radius-lg; box-shadow: inset 0 1px 0 rgba($white, .28), 0 2px 6px rgba($black, .22); svg, .ti { @include icon-size(1.125rem); } }
+      background: transparent;
+      .brand-logo { width: 2.25rem; height: 2.25rem; }
     }
     .brand-meta,
     .brand-text,
@@ -278,7 +362,8 @@
     .sidebar-link[data-bs-toggle="collapse"]::after,
     .sidebar-submenu,
     .sidebar-footer { display: none !important; }
-    .sidebar-link { position: relative; justify-content: center; }
+    .sidebar-link { justify-content: center; padding-inline: 0; }
+    .sidebar-link.active::after { display: none !important; }
 
     // Label stays in the accessibility tree (visually hidden), shown on hover/focus by the rail tooltip
     .sidebar-link > span {
@@ -294,7 +379,8 @@
     li:has(> .sidebar-submenu .active) > .sidebar-link {
       color: var(--#{$prefix}sidebar-active-color);
       background: var(--#{$prefix}sidebar-active-bg);
-      .icon, .ti { color: currentColor; }
+      border-color: var(--#{$prefix}sidebar-active-border-color);
+      .icon, .ti { color: var(--#{$prefix}sidebar-active-icon-color); background: var(--#{$prefix}sidebar-active-icon-bg); }
     }
   }
 }
@@ -364,10 +450,10 @@
     background: var(--#{$prefix}tertiary-bg);
     text-decoration: none;
   }
-  &:focus-visible { outline: 2px solid var(--#{$prefix}primary); outline-offset: -2px; }
+  &:focus-visible { outline: 2px solid var(--#{$prefix}primary-text); outline-offset: -2px; }
 
   &.active {
-    color: var(--#{$prefix}primary);
+    color: var(--#{$prefix}primary-text);
     font-weight: 600;
   }
 }

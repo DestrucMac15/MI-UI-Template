@@ -20,8 +20,8 @@
 // --- Tabs: underline style (border-b-2 border-primary text-primary)
 .nav-tabs {
   --#{$prefix}nav-tabs-link-active-bg: transparent;
-  --#{$prefix}nav-tabs-link-active-color: var(--#{$prefix}primary);
-  --#{$prefix}nav-tabs-link-active-border-color: transparent transparent var(--#{$prefix}primary);
+  --#{$prefix}nav-tabs-link-active-color: var(--#{$prefix}primary-text);
+  --#{$prefix}nav-tabs-link-active-border-color: transparent transparent var(--#{$prefix}primary-text);
   --#{$prefix}nav-tabs-link-hover-border-color: transparent transparent var(--#{$prefix}input-border-color);
   gap: 1.5rem;
 
@@ -35,20 +35,20 @@
 
 // --- Pills: bg-primary/10 text-primary
 .nav-pills {
-  --#{$prefix}nav-pills-link-active-bg: #{tint-color($primary, 90%)};
-  --#{$prefix}nav-pills-link-active-color: #{shade-color($primary, 20%)};
+  --#{$prefix}nav-pills-link-active-bg: #{accent-tint(90)};
+  --#{$prefix}nav-pills-link-active-color: #{accent-text-shade(20)};
   gap: .25rem;
 }
 @include color-mode(dark) {
   .nav-pills {
-    --#{$prefix}nav-pills-link-active-bg: #{rgba($primary, .2)};
-    --#{$prefix}nav-pills-link-active-color: #{tint-color($primary, 50%)};
+    --#{$prefix}nav-pills-link-active-bg: #{accent-alpha(.2)};
+    --#{$prefix}nav-pills-link-active-color: #{accent-tint(50)};
   }
 }
 
 .nav-underline {
   --#{$prefix}nav-underline-gap: 1.5rem;
-  --#{$prefix}nav-underline-link-active-color: var(--#{$prefix}primary);
+  --#{$prefix}nav-underline-link-active-color: var(--#{$prefix}primary-text);
   .nav-link.active { font-weight: 600; }
 }
 
@@ -85,3 +85,13 @@
 
 // --- Progress
 .progress, .progress-stacked { overflow: hidden; }
+
+// --- Primary fills: the text on top depends on the theme color
+.progress-bar:not([class*="bg-"]),
+.badge.bg-primary { color: on-accent(); }
+.text-bg-primary { color: on-accent() !important; }
+.text-primary { color: rgba(var(--#{$prefix}primary-text-rgb), var(--#{$prefix}text-opacity, 1)) !important; }
+.link-primary {
+  color: rgba(var(--#{$prefix}primary-text-rgb), var(--#{$prefix}link-opacity, 1)) !important;
+  text-decoration-color: rgba(var(--#{$prefix}primary-text-rgb), var(--#{$prefix}link-underline-opacity, 1)) !important;
+}
