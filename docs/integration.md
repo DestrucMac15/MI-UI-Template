@@ -19,7 +19,7 @@ Plantillas listas para copiar en [`templates/`](../templates):
 
 ## Piezas comunes a cualquier proyecto
 
-1. **CSS** en el `<head>`: `mi-ui.min.css`, `icons/tabler-icons.min.css` y, si los usás, los complementos después: `mi-ui.datatables.min.css` (tablas de datos) y `mi-ui.forms.min.css` (selects con búsqueda y fechas).
+1. **CSS** en el `<head>`: `mi-ui.min.css`, `icons/tabler-icons.min.css` y, si los usás, los complementos después: `mi-ui.datatables.min.css` (tablas de datos), `mi-ui.forms.min.css` (selects con búsqueda y fechas) y `mi-ui.charts.min.css` (gráficas).
 2. **Script anti-parpadeo del tema** en el `<head>`, antes de cualquier otro script, para que el modo oscuro no "parpadee" al cargar:
    ```html
    <script>
@@ -31,7 +31,7 @@ Plantillas listas para copiar en [`templates/`](../templates):
      })();
    </script>
    ```
-3. **JS** al final del `<body>`: `mi-ui.min.js` y después los complementos que uses (`mi-ui.datatables.min.js`, `mi-ui.forms.min.js`). Incluye Bootstrap 5.3: **no cargues Bootstrap por separado**, o los dropdowns y modales responderán dos veces a cada clic.
+3. **JS** al final del `<body>`: `mi-ui.min.js` y después los complementos que uses (`mi-ui.datatables.min.js`, `mi-ui.forms.min.js`, `mi-ui.charts.min.js`). Incluye Bootstrap 5.3: **no cargues Bootstrap por separado**, o los dropdowns y modales responderán dos veces a cada clic.
 4. **Link activo del menú**: se marca solo, comparando el `href` de cada `.sidebar-link` con la URL actual. No hace falta lógica en la vista.
 
 Después de cargar, quedan disponibles `window.MiUI` (`MiUI.toast()`, `MiUI.confirm()`, `MiUI.setTheme()`, `MiUI.setColor()`, `MiUI.setSidebarStyle()`, `MiUI.dataTable()`, `MiUI.select()`, `MiUI.datepicker()`…) y `window.bootstrap`.
@@ -134,6 +134,10 @@ Ofrece diez colores, modo claro, oscuro o automático, y barra lateral clara, os
    // Opcional: selects con búsqueda (Tom Select) y fechas (Flatpickr)
    // import "@marco/mi-ui/css/forms";
    // import "@marco/mi-ui/forms";
+
+   // Opcional: gráficas (ApexCharts)
+   // import "@marco/mi-ui/css/charts";
+   // import "@marco/mi-ui/charts";
    ```
 3. Copiá `templates/laravel/admin.blade.php` a `resources/views/layouts/admin.blade.php` (ya trae `@vite(['resources/js/app.js'])`).
 4. En tus vistas:
