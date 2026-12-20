@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.0
 
 ### Added
 - `MiUI.confirm()`: promise-based confirmation dialog on a native `<dialog>` (works over an open Bootstrap modal). `danger` gives the initial focus to the cancel button.

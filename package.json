@@ -1,6 +1,6 @@
 {
   "name": "@marco/mi-ui",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "UI kit para paneles de administración: Bootstrap 5 con el lenguaje visual de Tailwind",
   "main": "dist/js/mi-ui.min.js",
   "module": "dist/js/mi-ui.esm.js",

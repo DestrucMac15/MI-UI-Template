@@ -85,10 +85,9 @@ Después de cargar, quedan disponibles `window.MiUI` (`MiUI.toast()`, `MiUI.conf
 
 ### Opción B: con Vite
 
-1. Instalá el paquete. Mientras no esté publicado en npm, desde la carpeta local o desde git:
+1. Instalá el paquete desde GitHub, indicando la versión (no está publicado en npm):
    ```bash
-   npm install ../mi-ui
-   # o: npm install git+https://tu-servidor/mi-ui.git
+   npm install github:sistemasMitra/MI-UI-Template#v0.6.0
    ```
 2. `resources/js/app.js`:
    ```js
@@ -166,6 +165,29 @@ Route::get('/usuarios/data', fn () => ['data' => \App\Models\User::select('name'
 ```
 
 Para tablas grandes, activá `serverSide: true` y paginá en el servidor.
+
+---
+
+## Actualizar a una versión nueva
+
+Las actualizaciones no llegan solas: cada proyecto decide cuándo pasar a otra versión. Las versiones disponibles y sus cambios están en [Releases](https://github.com/sistemasMitra/MI-UI-Template/releases) y en el [CHANGELOG](https://github.com/sistemasMitra/MI-UI-Template/blob/main/CHANGELOG.md).
+
+| Cómo la instalaste | Cómo actualizar |
+|---|---|
+| npm | Repetí `npm install github:sistemasMitra/MI-UI-Template#vX.Y.Z` con la versión nueva y después `npm run build` |
+| Copiando `dist/` | Reemplazá la carpeta completa por el `dist/` de la versión nueva |
+
+El layout que copiaste de `templates/` es parte de tu proyecto y no se actualiza. Si querés las novedades de la plantilla, comparalo con la versión nueva y pasá los cambios a mano.
+
+### De 0.5 a 0.6
+
+El sidebar ahora es **claro por defecto**. Para conservar el oscuro, agregá `sidebar-dark` en tu layout:
+
+```html
+<aside class="sidebar sidebar-dark">
+```
+
+El resto del marcado anterior sigue funcionando sin cambios.
 
 ---
 

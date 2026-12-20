@@ -21,11 +21,17 @@ Plantillas listas para copiar en [`templates/`](templates): HTML plano, layout B
 
 Con npm + Vite:
 
+```bash
+npm install github:sistemasMitra/MI-UI-Template#v0.6.0
+```
+
 ```js
 import "@marco/mi-ui/css";
 import "@marco/mi-ui/css/icons";   // Tabler Icons (webfont)
 import "@marco/mi-ui";            // expone window.MiUI y window.bootstrap
 ```
+
+Para pasar a otra versión, ver [Actualizar a una versión nueva](docs/integration.md#actualizar-a-una-versión-nueva).
 
 ## Íconos
 
