@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- KPI cards: sparklines no longer stretch the card content, which clipped the chart and hid the change pill on cards narrower than ~336px.
+
 ## 0.5.0
 
 ### Added

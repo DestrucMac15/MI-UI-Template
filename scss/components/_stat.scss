@@ -16,7 +16,8 @@
 .stat {
   overflow: hidden;
 
-  .card-body { display: grid; gap: .25rem; align-content: start; }
+  // minmax(0, …): a chart's intrinsic width must not stretch the column past the card
+  .card-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; align-content: start; }
 
   .stat-icon {
     width: 2.25rem; height: 2.25rem;
@@ -197,6 +198,7 @@
 
   .stat-group-item {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: .1875rem;
     align-content: start;
     padding: 1rem 1.125rem;

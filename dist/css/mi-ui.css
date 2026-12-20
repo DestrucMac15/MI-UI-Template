@@ -9024,6 +9024,7 @@ a:focus-visible,
 }
 .stat .card-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.25rem;
   align-content: start;
 }
@@ -9218,6 +9219,7 @@ a:focus-visible,
 }
 .stat-group .stat-group-item {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.1875rem;
   align-content: start;
   padding: 1rem 1.125rem;
