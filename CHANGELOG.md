@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0
+
+### Changed
+- **The package is now `mi-ui-kit`, published on npm.** It was `@marco/mi-ui`, installed from GitHub. Run `npm uninstall @marco/mi-ui && npm install mi-ui-kit` and rename your imports. Styles, classes and `window.MiUI` do not change, and projects that copy `dist/` need no changes.
+
+### Added
+- Use it from a CDN: `https://cdn.jsdelivr.net/npm/mi-ui-kit@0.7/dist/css/mi-ui.min.css`.
+
 ## 0.6.0
 
 ### Added

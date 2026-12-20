@@ -22,13 +22,21 @@ Plantillas listas para copiar en [`templates/`](templates): HTML plano, layout B
 Con npm + Vite:
 
 ```bash
-npm install github:DestrucMac15/MI-UI-Template#v0.6.0
+npm install mi-ui-kit
 ```
 
 ```js
-import "@marco/mi-ui/css";
-import "@marco/mi-ui/css/icons";   // Tabler Icons (webfont)
-import "@marco/mi-ui";            // expone window.MiUI y window.bootstrap
+import "mi-ui-kit/css";
+import "mi-ui-kit/css/icons";   // Tabler Icons (webfont)
+import "mi-ui-kit";            // expone window.MiUI y window.bootstrap
+```
+
+Sin instalar nada, por CDN:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mi-ui-kit@0.7/dist/css/mi-ui.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mi-ui-kit@0.7/dist/icons/tabler-icons.min.css">
+<script src="https://cdn.jsdelivr.net/npm/mi-ui-kit@0.7/dist/js/mi-ui.min.js"></script>
 ```
 
 Para pasar a otra versión, ver [Actualizar a una versión nueva](docs/integration.md#actualizar-a-una-versión-nueva).
@@ -148,24 +156,25 @@ docs/                 # catálogo + guía de integración
 ```scss
 $primary: #4f46e5;          // tus overrides primero
 $sidebar-bg: #111827;       // solo para .sidebar-dark
-@import "@marco/mi-ui/scss/mi-ui";
+@import "mi-ui-kit/scss/mi-ui";
 ```
 
 Detalles y configuración de Vite en la [guía de integración](docs/integration.md#personalizar-colores-sin-tocar-la-librería-sass).
 
 ## Publicar
 
-La librería se distribuye desde GitHub, con un tag por versión. No está publicada en npm.
+La librería se publica en npm como [`mi-ui-kit`](https://www.npmjs.com/package/mi-ui-kit), con un tag y una versión en GitHub.
 
 1. En una rama: anotá los cambios en `CHANGELOG.md` y subí el número de versión.
    ```bash
-   npm version 0.7.0 --no-git-tag-version
+   npm version 0.8.0 --no-git-tag-version
    npm run build && npm test
    ```
 2. Abrí el PR y hacé el merge a `main` con el CI en verde.
-3. Creá la versión desde `main`:
+3. Desde `main` actualizado, publicá en npm (pide la verificación en dos pasos) y creá la versión en GitHub:
    ```bash
-   gh release create v0.7.0 --target main --title v0.7.0 --notes "Ver CHANGELOG.md"
+   npm publish
+   gh release create v0.8.0 --target main --title v0.8.0 --notes "Ver CHANGELOG.md"
    ```
 
 ## Roadmap

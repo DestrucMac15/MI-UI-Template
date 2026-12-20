@@ -1,5 +1,5 @@
 # Design System: mi-ui
-**Project ID:** Local codebase — `@marco/mi-ui` v0.1.0 (no Stitch project; tokens extracted from `scss/`, CSS variable prefix `--mi-`)
+**Project ID:** Local codebase — `mi-ui-kit` (no Stitch project; tokens extracted from `scss/`, CSS variable prefix `--mi-`)
 
 ## 1. Visual Theme & Atmosphere
 
