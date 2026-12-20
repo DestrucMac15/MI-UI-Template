@@ -39,7 +39,7 @@
 
 // Top color stripe: <div class="card card-accent-primary">
 @each $color, $value in $theme-colors {
-  .card-accent-#{$color} { border-top: 3px solid $value; }
+  .card-accent-#{$color} { border-top: 3px solid accent($color, $value); }
 }
 
 // Subtle interactive lift for clickable or KPI cards

@@ -112,6 +112,7 @@ docs/                 # catálogo + guía de integración
 | `data-mi-toggle="sidebar"` | Colapsa la sidebar (escritorio) o la abre como panel (móvil). Colapsada: tooltips con el nombre y submenús en panel flotante (teclado incluido) |
 | `data-mi-flyout="false"` (en `.sidebar`) | Desactiva el panel flotante de submenús en modo colapsado |
 | `data-mi-toggle="theme"` | Alterna claro/oscuro. `MiUI.setTheme("dark" \| "light" \| "auto")` |
+| `data-mi-theme-picker` | Selector de tema: diez colores, modo claro, oscuro o automático, y barra lateral clara, oscura o de color. `MiUI.setColor("teal")`, `MiUI.setSidebarStyle("dark")`, `MiUI.getTheme()` |
 | `MiUI.toast({ title, message, variant })` / `data-mi-toast='{...}'` | Notificación con barra de carga y cierre automático |
 | `MiUI.confirm({ title, message, variant })` / `data-mi-confirm="¿Eliminar?"` | Diálogo de confirmación: devuelve una promesa `true`/`false`. En un formulario, botón o enlace, la acción solo se ejecuta si se confirma |
 | `data-mi-datatable` / `MiUI.dataTable(el, opts)` | Tabla de datos (requiere el complemento) |

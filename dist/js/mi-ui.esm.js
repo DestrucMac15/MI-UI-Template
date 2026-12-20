@@ -7,6 +7,12 @@ var CLOSE_DELAY = 150;
 var GAP = 8;
 var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 var uid = 0;
+function returnFocusTo(link, el) {
+  const type = link.dataset.bsToggle;
+  if (type !== "offcanvas" && type !== "modal") return;
+  const panel = document.querySelector(link.dataset.bsTarget || link.getAttribute("href"));
+  panel?.addEventListener(`hidden.bs.${type}`, () => el.focus({ preventScroll: true }), { once: true });
+}
 function initSidebarRail({ sidebar, isRail, mobileQuery: mobileQuery2 }) {
   const flyoutEnabled = sidebar.dataset.miFlyout !== "false";
   const canHover = window.matchMedia("(hover: hover)");
@@ -69,6 +75,15 @@ function initSidebarRail({ sidebar, isRail, mobileQuery: mobileQuery2 }) {
       a.textContent = labelOf(src);
       if (src.classList.contains("active")) a.classList.add("active");
       if (src.hasAttribute("aria-current")) a.setAttribute("aria-current", src.getAttribute("aria-current"));
+      if (src.dataset.bsToggle) {
+        a.setAttribute("role", "button");
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          closeFlyout({ restoreFocus: true });
+          returnFocusTo(src, parent);
+          src.click();
+        });
+      }
       li.appendChild(a);
       list.appendChild(li);
     });
@@ -302,6 +317,7 @@ function initSidebar() {
     }
     const link = e.target.closest(".sidebar a[href]");
     if (link && MOBILE.matches && isOpen() && !link.matches('[data-bs-toggle="collapse"]')) {
+      if (lastTrigger) returnFocusTo(link, lastTrigger);
       close({ restoreFocus: false });
     }
   });
@@ -352,14 +368,49 @@ function initSidebar() {
 }
 
 // js/plugins/theme.js
-var KEY2 = "mi-ui:theme";
+var MODE_KEY = "mi-ui:theme";
+var COLOR_KEY = "mi-ui:color";
+var SIDEBAR_KEY = "mi-ui:sidebar-style";
+var SIDEBAR_STYLES = ["light", "dark", "primary"];
 var media = window.matchMedia("(prefers-color-scheme: dark)");
-function stored() {
+var root = document.documentElement;
+var themeColors = {
+  default: "Predeterminado",
+  indigo: "\xCDndigo",
+  violet: "Violeta",
+  pink: "Rosa",
+  red: "Rojo",
+  orange: "Naranja",
+  yellow: "Amarillo",
+  green: "Verde",
+  teal: "Turquesa",
+  slate: "Pizarra"
+};
+function read(key) {
   try {
-    return localStorage.getItem(KEY2) || "auto";
+    return localStorage.getItem(key);
   } catch {
-    return "auto";
+    return null;
   }
+}
+function write(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+  }
+}
+var mode = read(MODE_KEY) || "auto";
+var getSidebar = () => document.querySelector(".sidebar");
+function getTheme() {
+  const sidebar = getSidebar();
+  return {
+    mode,
+    color: root.getAttribute("data-mi-color") || "default",
+    sidebar: sidebar && (SIDEBAR_STYLES.find((s) => sidebar.classList.contains(`sidebar-${s}`)) || "light")
+  };
+}
+function notify() {
+  document.dispatchEvent(new CustomEvent("mi-ui:theme", { detail: getTheme() }));
 }
 function syncToggleButtons(resolved) {
   document.querySelectorAll('[data-mi-toggle="theme"]').forEach((btn) => {
@@ -371,34 +422,147 @@ function syncToggleButtons(resolved) {
     }
   });
 }
-function apply(mode) {
+function applyMode() {
   const resolved = mode === "auto" ? media.matches ? "dark" : "light" : mode;
-  document.documentElement.setAttribute("data-bs-theme", resolved);
+  root.setAttribute("data-bs-theme", resolved);
   syncToggleButtons(resolved);
 }
-function setTheme(mode) {
-  try {
-    localStorage.setItem(KEY2, mode);
-  } catch {
-  }
-  apply(mode);
+function setTheme(value) {
+  mode = value;
+  write(MODE_KEY, value);
+  applyMode();
+  notify();
 }
 function toggleTheme() {
-  const current = document.documentElement.getAttribute("data-bs-theme");
-  setTheme(current === "dark" ? "light" : "dark");
+  setTheme(root.getAttribute("data-bs-theme") === "dark" ? "light" : "dark");
+}
+function setColor(name) {
+  if (!Object.hasOwn(themeColors, name)) {
+    console.warn(`[mi-ui] setColor: unknown color "${name}"`);
+    return;
+  }
+  write(COLOR_KEY, name);
+  root.setAttribute("data-mi-color", name);
+  notify();
+}
+function applySidebar(style) {
+  const sidebar = getSidebar();
+  if (!sidebar || !SIDEBAR_STYLES.includes(style)) return;
+  sidebar.classList.remove(...SIDEBAR_STYLES.map((s) => `sidebar-${s}`));
+  sidebar.classList.add(`sidebar-${style}`);
+}
+function setSidebarStyle(style) {
+  if (!SIDEBAR_STYLES.includes(style)) {
+    console.warn(`[mi-ui] setSidebarStyle: unknown style "${style}"`);
+    return;
+  }
+  write(SIDEBAR_KEY, style);
+  applySidebar(style);
+  notify();
 }
 var bound2 = false;
 function initTheme() {
-  apply(stored());
+  applyMode();
+  applySidebar(read(SIDEBAR_KEY));
   if (bound2) return;
   bound2 = true;
-  media.addEventListener("change", () => stored() === "auto" && apply("auto"));
+  const color = read(COLOR_KEY);
+  if (color) root.setAttribute("data-mi-color", color);
+  media.addEventListener("change", () => mode === "auto" && applyMode());
   document.addEventListener("click", (e) => {
     const btn = e.target.closest('[data-mi-toggle="theme"]');
     if (!btn) return;
     e.preventDefault();
     btn.dataset.miTheme ? setTheme(btn.dataset.miTheme) : toggleTheme();
   });
+}
+
+// js/plugins/theme-picker.js
+var MODES = [
+  ["light", "Claro", "ti-sun"],
+  ["dark", "Oscuro", "ti-moon"],
+  ["auto", "Autom\xE1tico", "ti-device-desktop"]
+];
+var SIDEBARS = [
+  ["light", "Claro"],
+  ["dark", "Oscuro"],
+  ["primary", "Color"]
+];
+var uid2 = 0;
+function option(name, value, text, visual, onSelect) {
+  const label = document.createElement("label");
+  label.className = "theme-option";
+  const input = document.createElement("input");
+  input.type = "radio";
+  input.name = name;
+  input.value = value;
+  input.addEventListener("change", () => onSelect(value));
+  input.setAttribute("form", "");
+  const content = document.createElement("span");
+  content.className = "theme-option-label";
+  visual.setAttribute("aria-hidden", "true");
+  content.append(visual, text);
+  label.append(input, content);
+  return label;
+}
+function group(title, className, options) {
+  const fieldset = document.createElement("fieldset");
+  const legend = document.createElement("legend");
+  legend.textContent = title;
+  const list = document.createElement("div");
+  list.className = className;
+  list.append(...options);
+  fieldset.append(legend, list);
+  return fieldset;
+}
+function render(host) {
+  const id = ++uid2;
+  const colors = Object.entries(themeColors).map(([value, text]) => {
+    const swatch = document.createElement("span");
+    swatch.className = "theme-swatch";
+    swatch.dataset.miSwatch = value;
+    return option(`mi-color-${id}`, value, text, swatch, setColor);
+  });
+  const modes = MODES.map(([value, text, icon]) => {
+    const i = document.createElement("i");
+    i.className = `ti ${icon}`;
+    return option(`mi-mode-${id}`, value, text, i, setTheme);
+  });
+  const sidebars = SIDEBARS.map(([value, text]) => {
+    const preview = document.createElement("span");
+    preview.className = "theme-sidebar-preview";
+    preview.dataset.miSidebar = value;
+    return option(`mi-sidebar-${id}`, value, text, preview, setSidebarStyle);
+  });
+  const picker = document.createElement("div");
+  picker.className = "theme-picker";
+  picker.append(group("Color", "theme-colors", colors), group("Modo", "theme-modes", modes));
+  if (getTheme().sidebar) picker.append(group("Barra lateral", "theme-sidebars", sidebars));
+  host.replaceChildren(picker);
+}
+function sync() {
+  const { mode: mode2, color, sidebar } = getTheme();
+  document.querySelectorAll(".theme-picker").forEach((picker) => {
+    picker.querySelectorAll(".theme-colors input").forEach((el) => {
+      el.checked = el.value === color;
+    });
+    picker.querySelectorAll(".theme-modes input").forEach((el) => {
+      el.checked = el.value === mode2;
+    });
+    picker.querySelectorAll(".theme-sidebars input").forEach((el) => {
+      el.checked = el.value === sidebar;
+    });
+  });
+}
+var bound3 = false;
+function initThemePicker(root2 = document) {
+  root2.querySelectorAll("[data-mi-theme-picker]").forEach((host) => {
+    if (!host.querySelector(".theme-picker")) render(host);
+  });
+  sync();
+  if (bound3) return;
+  bound3 = true;
+  document.addEventListener("mi-ui:theme", sync);
 }
 
 // js/plugins/toast.js
@@ -531,10 +695,10 @@ function toast(options = {}) {
 });
 toast.hide = hide;
 toast.defaults = DEFAULTS;
-var bound3 = false;
+var bound4 = false;
 function initToasts() {
-  if (bound3) return;
-  bound3 = true;
+  if (bound4) return;
+  bound4 = true;
   document.addEventListener("click", (e) => {
     const trigger = e.target.closest("[data-mi-toast]");
     if (!trigger) return;
@@ -559,7 +723,7 @@ var DEFAULTS2 = {
   cancelText: "Cancelar",
   icon: true
 };
-var uid2 = 0;
+var uid3 = 0;
 function iconFor({ icon, variant }) {
   if (typeof icon === "string") return icon;
   if (variant === "danger") return ICONS.warning;
@@ -574,7 +738,7 @@ function button(text, className, onClick) {
   return el;
 }
 function build2(opts) {
-  const id = `mi-confirm-${++uid2}`;
+  const id = `mi-confirm-${++uid3}`;
   const dialog = document.createElement("dialog");
   dialog.className = "confirm";
   dialog.setAttribute("role", "alertdialog");
@@ -660,10 +824,10 @@ async function guard(event, el, opener, replay) {
     confirmed.delete(el);
   }
 }
-var bound4 = false;
+var bound5 = false;
 function initConfirm() {
-  if (bound4) return;
-  bound4 = true;
+  if (bound5) return;
+  bound5 = true;
   window.addEventListener("click", (e) => {
     const el = e.target.closest?.("[data-mi-confirm]");
     if (el && el.tagName !== "FORM") guard(e, el, el, () => el.click());
@@ -677,18 +841,19 @@ function initConfirm() {
 }
 
 // js/index.js
-function initBootstrapData(root = document) {
-  root.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => bootstrap.Tooltip.getOrCreateInstance(el));
-  root.querySelectorAll('[data-bs-toggle="popover"]').forEach((el) => bootstrap.Popover.getOrCreateInstance(el));
+function initBootstrapData(root2 = document) {
+  root2.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => bootstrap.Tooltip.getOrCreateInstance(el));
+  root2.querySelectorAll('[data-bs-toggle="popover"]').forEach((el) => bootstrap.Popover.getOrCreateInstance(el));
 }
 function init() {
   initTheme();
+  initThemePicker();
   initSidebar();
   initBootstrapData();
   initToasts();
   initConfirm();
 }
-var MiUI = { bootstrap, setTheme, toggleTheme, toast, confirm, init, initBootstrapData };
+var MiUI = { bootstrap, getTheme, setTheme, toggleTheme, setColor, setSidebarStyle, themeColors, initThemePicker, toast, confirm, init, initBootstrapData };
 window.bootstrap = bootstrap;
 window.MiUI = Object.assign(window.MiUI || {}, MiUI);
 initTheme();
@@ -699,9 +864,14 @@ export {
   bootstrap,
   confirm,
   index_default as default,
+  getTheme,
   init,
   initBootstrapData,
+  initThemePicker,
+  setColor,
+  setSidebarStyle,
   setTheme,
+  themeColors,
   toast,
   toggleTheme
 };

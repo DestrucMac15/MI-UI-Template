@@ -14,6 +14,7 @@
 @import "maps";
 @import "bootstrap/scss/maps";
 @import "bootstrap/scss/mixins";
+@import "accent";
 @import "bootstrap/scss/utilities";
 @import "utilities"; // agrega utilidades propias a la Utility API
 
@@ -65,7 +66,9 @@
 @import "components/loading";
 @import "components/toast";
 @import "components/confirm";
+@import "components/theme-picker";
 @import "themes/dark";
+@import "themes/colors";
 
 // 6. Utilidades siempre al final para que ganen especificidad
 @import "bootstrap/scss/utilities/api";

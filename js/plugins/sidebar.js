@@ -1,7 +1,7 @@
 // Sidebar: collapse on desktop (remembered), off-canvas drawer on mobile.
 // Toggle button: <button data-mi-toggle="sidebar" aria-label="Menu">
 // Close button:  injected automatically on mobile (or add your own [data-mi-dismiss="sidebar"])
-import { initSidebarRail } from "./sidebar-rail.js";
+import { initSidebarRail, returnFocusTo } from "./sidebar-rail.js";
 
 const KEY = "mi-ui:sidebar-collapsed";
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -112,6 +112,7 @@ export function initSidebar() {
     // Navigating from the drawer closes it (submenu toggles excluded)
     const link = e.target.closest(".sidebar a[href]");
     if (link && MOBILE.matches && isOpen() && !link.matches('[data-bs-toggle="collapse"]')) {
+      if (lastTrigger) returnFocusTo(link, lastTrigger);
       close({ restoreFocus: false });
     }
   });

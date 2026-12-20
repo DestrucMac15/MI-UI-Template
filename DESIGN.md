@@ -23,6 +23,8 @@ The aesthetic is **modern SaaS minimalism in the Tailwind UI dialect**: the Tail
 ### Soft Tints (the signature color treatment)
 Color is added without noise through **soft variants** (`.badge-soft-*`, `.btn-soft-*`, `.bg-*-soft`): a very pale tint of the hue (~10% strength) as background, a deeper shade of the same hue as text, and a faint inset ring at 20% opacity. In dark mode the background becomes the hue at 12–15% opacity with a lightened text tint. When a raw `.text-*` color is paired with its own soft background, the text is automatically deepened (light) or tinted (dark) to keep AA contrast.
 
+**Preset themes** replace the cobalt accent at runtime (`data-mi-color`): indigo, violet, pink, red, orange, yellow, green, teal and slate. Only the accent and its tints change; neutrals and semantic colors stay. Text on top of the accent is white, or Midnight Ink on light accents (yellow), and always keeps 4.5:1. Where a light accent acts as text or focus ring on a light page, a deeper shade takes over.
+
 ### Neutrals (Tailwind slate)
 - **Midnight Ink (#0f172a)** — Headings, emphasis text, tooltips.
 - **Deep Slate (#1e293b)** — Borders and fills on dark surfaces. (Sidebar active fill: cobalt at 16%.)

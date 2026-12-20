@@ -9,6 +9,12 @@
   --#{$prefix}sidebar-breakpoint: #{map-get($grid-breakpoints, $sidebar-breakpoint)};
 }
 
+// Shades of the primary color; themes/_colors.scss replaces them per preset
+:root {
+  @include primary-tokens($primary);
+  --#{$prefix}brand-gradient-end: #{$indigo};
+}
+
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -20,7 +26,7 @@ h1, h2, h3, .h1, .h2, .h3 { letter-spacing: $tracking-tight; }
 // Visible focus for keyboard users (Tailwind focus-visible:outline-2 outline-offset-2)
 a:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--#{$prefix}primary);
+  outline: 2px solid var(--#{$prefix}primary-text);
   outline-offset: 2px;
   border-radius: $border-radius-sm;
 }
@@ -74,32 +80,27 @@ a:focus-visible,
 }
 
 // ===== Soft color system (Tailwind "50 bg / 700 text / ring 600/20") =====
-@function soft-text($value) {
-  @if lightness($value) > 45% { @return shade-color($value, 45%); }
-  @return shade-color($value, 15%);
-}
-
 @each $color, $value in $theme-colors {
   @if $color != "light" and $color != "dark" {
     // <span class="badge badge-soft-success">
     .badge-soft-#{$color} {
-      color: soft-text($value);
-      background-color: tint-color($value, 90%);
-      box-shadow: inset 0 0 0 1px rgba($value, .2);
+      color: accent-soft-text($color, $value);
+      background-color: accent-tint(90, $color, $value);
+      box-shadow: inset 0 0 0 1px accent-alpha(.2, $color, $value);
     }
 
     // <div class="bg-success-soft text-success">
-    .bg-#{$color}-soft { background-color: tint-color($value, 90%) !important; }
+    .bg-#{$color}-soft { background-color: accent-tint(90, $color, $value) !important; }
     // The raw hue is slightly under 4.5:1 on its own soft tint: deepen it when both are paired
-    .bg-#{$color}-soft.text-#{$color} { color: soft-text($value) !important; }
+    .bg-#{$color}-soft.text-#{$color} { color: accent-soft-text($color, $value) !important; }
 
     @include color-mode(dark) {
       .badge-soft-#{$color} {
-        color: tint-color($value, 45%);
-        background-color: rgba($value, .12);
-        box-shadow: inset 0 0 0 1px rgba(tint-color($value, 30%), .25);
+        color: accent-tint(45, $color, $value);
+        background-color: accent-alpha(.12, $color, $value);
+        box-shadow: inset 0 0 0 1px accent-tint-alpha($color, $value);
       }
-      .bg-#{$color}-soft { background-color: rgba($value, .15) !important; }
+      .bg-#{$color}-soft { background-color: accent-alpha(.15, $color, $value) !important; }
     }
   }
 }

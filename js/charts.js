@@ -1,5 +1,5 @@
 // Optional add-on: ApexCharts styled for mi-ui, with presets (area, line, bar, stackedBar, horizontalBar)
-// and automatic light/dark theme synchronization.
+// and automatic synchronization with the light/dark mode and the theme color.
 // Load AFTER mi-ui.min.js:
 //   <link rel="stylesheet" href="dist/css/mi-ui.charts.min.css">   (after mi-ui.min.css)
 //   <script src="dist/js/mi-ui.charts.min.js"></script>
@@ -36,6 +36,22 @@ export const chartPalettes = {
   light: ["#2563eb", "#4f46e5", "#0f766e", "#f59e0b", "#dc2626", "#7c3aed"],
   dark: ["#3b82f6", "#818cf8", "#2dd4bf", "#fbbf24", "#f87171", "#a78bfa"],
 };
+
+// Palette slot closest to each preset color: it takes the default blue, so series stay distinct
+const CLASHING_SLOT = { indigo: 1, teal: 2, green: 2, yellow: 3, red: 4, orange: 4, pink: 4, violet: 5 };
+
+// With a preset color active, the first series uses it
+function palette(dark) {
+  const base = dark ? chartPalettes.dark : chartPalettes.light;
+  const root = document.documentElement;
+  const color = root.getAttribute("data-mi-color");
+  if (!color || color === "default") return base;
+  const accent = getComputedStyle(root).getPropertyValue(dark ? "--mi-primary-tint-45" : "--mi-primary-chart").trim();
+  if (!accent) return base;
+  const colors = [accent, ...base.slice(1)];
+  if (CLASHING_SLOT[color]) colors[CLASHING_SLOT[color]] = base[0];
+  return colors;
+}
 
 function isDarkTheme() {
   return document.documentElement.getAttribute("data-bs-theme") === "dark";
@@ -74,7 +90,7 @@ function themeOptions(dark) {
 
 function baseDefaults(dark) {
   return {
-    colors: dark ? chartPalettes.dark : chartPalettes.light,
+    colors: palette(dark),
     chart: {
       height: 260,
       fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
@@ -249,7 +265,7 @@ function syncChartsTheme() {
     }
     const update = entry.customColors
       ? patch
-      : { ...patch, colors: dark ? chartPalettes.dark : chartPalettes.light };
+      : { ...patch, colors: palette(dark) };
     entry.instance.updateOptions(update, false, false);
   }
 }
@@ -259,13 +275,13 @@ function bindThemeObserver() {
   observerBound = true;
   const observer = new MutationObserver((mutations) => {
     for (const m of mutations) {
-      if (m.attributeName === "data-bs-theme") {
+      if (m.attributeName === "data-bs-theme" || m.attributeName === "data-mi-color") {
         syncChartsTheme();
         break;
       }
     }
   });
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-bs-theme"] });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-bs-theme", "data-mi-color"] });
 }
 
 // Create (or return the existing) ApexCharts instance for a selector or element

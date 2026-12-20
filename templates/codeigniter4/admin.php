@@ -35,6 +35,7 @@ $toJs = static fn ($v) => json_encode($v, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX
       var m = "auto"; try { m = localStorage.getItem("mi-ui:theme") || "auto"; } catch (e) {}
       if (m === "auto") m = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       document.documentElement.setAttribute("data-bs-theme", m);
+      try { var c = localStorage.getItem("mi-ui:color"); if (c) document.documentElement.setAttribute("data-mi-color", c); } catch (e) {}
     })();
   </script>
   <?= $this->renderSection('styles') ?>
@@ -43,6 +44,15 @@ $toJs = static fn ($v) => json_encode($v, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX
 <div class="page">
   <!-- ===== Sidebar ===== -->
   <aside class="sidebar">
+    <!-- Applies the saved sidebar style before the first paint -->
+    <script>
+      (function (el) {
+        try {
+          var s = localStorage.getItem("mi-ui:sidebar-style");
+          if (s) { el.classList.remove("sidebar-light", "sidebar-dark", "sidebar-primary"); el.classList.add("sidebar-" + s); }
+        } catch (e) {}
+      })(document.currentScript.parentNode);
+    </script>
     <a href="<?= site_url('/') ?>" class="sidebar-brand">
       <span class="brand-logo" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>
@@ -65,6 +75,7 @@ $toJs = static fn ($v) => json_encode($v, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX
         <ul class="sidebar-submenu collapse" id="menu-config">
           <li><a class="sidebar-link" href="<?= site_url('configuracion/general') ?>">General</a></li>
           <li><a class="sidebar-link" href="<?= site_url('configuracion/permisos') ?>">Permisos</a></li>
+          <li><a class="sidebar-link" href="#theme-panel" data-bs-toggle="offcanvas" role="button" aria-controls="theme-panel">Apariencia</a></li>
         </ul>
       </li>
     </ul>
@@ -128,6 +139,15 @@ $toJs = static fn ($v) => json_encode($v, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX
 
     <footer class="page-footer">© <?= date('Y') ?> Mi app</footer>
   </div>
+</div>
+
+<!-- Theme settings, opened from the sidebar -->
+<div class="offcanvas offcanvas-end theme-panel" id="theme-panel" tabindex="-1" data-bs-scroll="true" aria-labelledby="theme-panel-title">
+  <div class="offcanvas-header border-bottom">
+    <h2 class="offcanvas-title" id="theme-panel-title">Apariencia</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+  </div>
+  <div class="offcanvas-body" data-mi-theme-picker></div>
 </div>
 
 <script src="<?= base_url('assets/mi-ui/js/mi-ui.min.js') ?>"></script>

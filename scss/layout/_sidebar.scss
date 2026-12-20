@@ -7,18 +7,18 @@
   --#{$prefix}sidebar-icon-color: var(--#{$prefix}secondary-color);
   --#{$prefix}sidebar-icon-bg: var(--#{$prefix}secondary-bg);
   --#{$prefix}sidebar-brand-bg: var(--#{$prefix}tertiary-bg);
-  --#{$prefix}sidebar-active-border-color: #{rgba($primary, .3)};
-  --#{$prefix}sidebar-dot-color: #{$primary};
-  --#{$prefix}sidebar-active-color: #{shade-color($primary, 15%)};
-  --#{$prefix}sidebar-active-bg: #{rgba($primary, .1)};
+  --#{$prefix}sidebar-active-border-color: #{accent-alpha(.3)};
+  --#{$prefix}sidebar-dot-color: #{accent()};
+  --#{$prefix}sidebar-active-color: #{accent-text-shade(15)};
+  --#{$prefix}sidebar-active-bg: #{accent-alpha(.1)};
   --#{$prefix}sidebar-hover-color: var(--#{$prefix}emphasis-color);
   --#{$prefix}sidebar-hover-bg: var(--#{$prefix}secondary-bg);
   --#{$prefix}sidebar-brand-color: var(--#{$prefix}emphasis-color);
   --#{$prefix}sidebar-heading-color: var(--#{$prefix}secondary-color);
   --#{$prefix}sidebar-border-color: var(--#{$prefix}border-color);
-  --#{$prefix}sidebar-accent: #{$primary};
-  --#{$prefix}sidebar-active-icon-bg: #{$primary};
-  --#{$prefix}sidebar-active-icon-color: #{$white};
+  --#{$prefix}sidebar-accent: #{accent()};
+  --#{$prefix}sidebar-active-icon-bg: #{accent()};
+  --#{$prefix}sidebar-active-icon-color: #{on-accent()};
 
   position: sticky;
   top: 0;
@@ -40,9 +40,9 @@
     --#{$prefix}sidebar-icon-color: #{$gray-500};
     --#{$prefix}sidebar-active-color: #{$sidebar-active-color};
     --#{$prefix}sidebar-active-bg: #{$sidebar-active-bg};
-    --#{$prefix}sidebar-active-border-color: #{rgba($primary, .5)};
+    --#{$prefix}sidebar-active-border-color: #{accent-alpha(.5)};
     --#{$prefix}sidebar-icon-bg: #{rgba($white, .05)};
-    --#{$prefix}sidebar-dot-color: #{tint-color($primary, 60%)};
+    --#{$prefix}sidebar-dot-color: #{accent-tint(60)};
     --#{$prefix}sidebar-brand-bg: #{rgba($white, .05)};
     --#{$prefix}sidebar-hover-color: #{$sidebar-active-color};
     --#{$prefix}sidebar-hover-bg: #{$sidebar-hover-bg};
@@ -54,24 +54,25 @@
   // Brand variant: <aside class="sidebar sidebar-primary">  (Tailwind UI "brand sidebar")
   // Primary shaded 20% so translucent white text keeps WCAG AA (links 5.7:1, headings 5.2:1)
   &.sidebar-primary {
-    --#{$prefix}sidebar-bg: #{shade-color($primary, 20%)};
-    --#{$prefix}sidebar-color: #{rgba($white, .85)};
-    --#{$prefix}sidebar-active-color: #{$white};
-    --#{$prefix}sidebar-icon-color: #{rgba($white, .85)};
-    --#{$prefix}sidebar-icon-bg: #{rgba($white, .1)};
+    --#{$prefix}sidebar-bg: #{var(--#{$prefix}primary-sidebar-bg)};
+    --#{$prefix}sidebar-color: #{on-accent-alpha(.85)};
+    --#{$prefix}sidebar-active-color: #{on-accent()};
+    --#{$prefix}sidebar-icon-color: #{on-accent-alpha(.85)};
+    --#{$prefix}sidebar-icon-bg: #{on-accent-alpha(.1)};
     --#{$prefix}sidebar-brand-bg: #{rgba($black, .12)};
-    --#{$prefix}sidebar-accent: #{$white};
-    --#{$prefix}sidebar-active-border-color: #{rgba($white, .25)};
-    --#{$prefix}sidebar-active-icon-bg: #{$white};
-    --#{$prefix}sidebar-dot-color: #{$white};
+    --#{$prefix}sidebar-accent: #{on-accent()};
+    --#{$prefix}sidebar-active-border-color: #{on-accent-alpha(.25)};
+    --#{$prefix}sidebar-active-icon-bg: #{on-accent()};
+    --#{$prefix}sidebar-dot-color: #{on-accent()};
     --#{$prefix}sidebar-active-bg: #{rgba($black, .2)};
-    --#{$prefix}sidebar-active-icon-color: #{$primary};
-    --#{$prefix}sidebar-hover-color: #{$white};
+    --#{$prefix}sidebar-active-icon-color: #{accent()};
+    --#{$prefix}sidebar-hover-color: #{on-accent()};
     --#{$prefix}sidebar-hover-bg: #{rgba($black, .1)};
-    --#{$prefix}sidebar-brand-color: #{$white};
-    --#{$prefix}sidebar-heading-color: #{rgba($white, .8)};
-    --#{$prefix}sidebar-border-color: #{rgba($white, .15)};
-    .brand-logo { background: $white; color: $primary; }
+    --#{$prefix}sidebar-brand-color: #{on-accent()};
+    --#{$prefix}sidebar-heading-color: #{on-accent-alpha(.8)};
+    --#{$prefix}sidebar-border-color: #{on-accent-alpha(.15)};
+    .brand-logo { background: on-accent(); color: accent(); }
+    :is(a, button):focus-visible { outline-color: #{on-accent()}; }
   }
 }
 
@@ -109,9 +110,9 @@
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: linear-gradient(135deg, $primary, $indigo);
+    background: linear-gradient(135deg, accent(), var(--#{$prefix}brand-gradient-end));
     box-shadow: 0 0 0 2px var(--#{$prefix}sidebar-border-color);
-    color: $white;
+    color: on-accent();
     font-size: 1rem;
     font-weight: 700;
     line-height: 1;
@@ -286,8 +287,8 @@
   @if $color != "light" and $color != "dark" {
     .sidebar-dark .sidebar-link .badge-soft-#{$color} {
       @if $color == "primary" {
-        color: $white;
-        background-color: $value;
+        color: on-accent();
+        background-color: accent();
       } @else {
         color: shade-color($value, 50%);
         background-color: tint-color($value, 82%);
@@ -296,8 +297,8 @@
     }
     // Colored sidebar: keep the light tints in dark mode too (translucent ones fail AA on cobalt)
     .sidebar-primary .sidebar-link .badge-soft-#{$color} {
-      color: soft-text($value);
-      background-color: tint-color($value, 90%);
+      color: accent-soft-text($color, $value);
+      background-color: accent-tint(90, $color, $value);
     }
   }
 }
@@ -449,10 +450,10 @@
     background: var(--#{$prefix}tertiary-bg);
     text-decoration: none;
   }
-  &:focus-visible { outline: 2px solid var(--#{$prefix}primary); outline-offset: -2px; }
+  &:focus-visible { outline: 2px solid var(--#{$prefix}primary-text); outline-offset: -2px; }
 
   &.active {
-    color: var(--#{$prefix}primary);
+    color: var(--#{$prefix}primary-text);
     font-weight: 600;
   }
 }

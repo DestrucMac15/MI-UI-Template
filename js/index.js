@@ -3,7 +3,8 @@
 // In both cases it exposes window.MiUI and window.bootstrap.
 import * as bootstrap from "bootstrap";
 import { initSidebar } from "./plugins/sidebar.js";
-import { initTheme, setTheme, toggleTheme } from "./plugins/theme.js";
+import { getTheme, initTheme, setColor, setSidebarStyle, setTheme, themeColors, toggleTheme } from "./plugins/theme.js";
+import { initThemePicker } from "./plugins/theme-picker.js";
 import { toast, initToasts } from "./plugins/toast.js";
 import { confirm, initConfirm } from "./plugins/confirm.js";
 
@@ -15,13 +16,14 @@ function initBootstrapData(root = document) {
 
 function init() {
   initTheme();
+  initThemePicker();
   initSidebar();
   initBootstrapData();
   initToasts();
   initConfirm();
 }
 
-const MiUI = { bootstrap, setTheme, toggleTheme, toast, confirm, init, initBootstrapData };
+const MiUI = { bootstrap, getTheme, setTheme, toggleTheme, setColor, setSidebarStyle, themeColors, initThemePicker, toast, confirm, init, initBootstrapData };
 
 // Explicit globals: an ES module import does not create window variables on its own.
 // Merge (not replace) so add-ons loaded earlier keep their API (e.g. MiUI.dataTable).
@@ -33,5 +35,5 @@ initTheme();
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
 else init();
 
-export { bootstrap, setTheme, toggleTheme, toast, confirm, init, initBootstrapData };
+export { bootstrap, getTheme, setTheme, toggleTheme, setColor, setSidebarStyle, themeColors, initThemePicker, toast, confirm, init, initBootstrapData };
 export default MiUI;

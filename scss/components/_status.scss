@@ -24,7 +24,7 @@
 }
 
 @each $color, $value in $theme-colors {
-  .status-#{$color} { --#{$prefix}status-color: #{$value}; }
+  .status-#{$color} { --#{$prefix}status-color: #{accent($color, $value)}; }
 }
 
 // "Live" animation: <span class="status status-success status-pulse">

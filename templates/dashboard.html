@@ -17,6 +17,7 @@
       var m = "auto"; try { m = localStorage.getItem("mi-ui:theme") || "auto"; } catch (e) {}
       if (m === "auto") m = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       document.documentElement.setAttribute("data-bs-theme", m);
+      try { var c = localStorage.getItem("mi-ui:color"); if (c) document.documentElement.setAttribute("data-mi-color", c); } catch (e) {}
     })();
   </script>
 </head>
@@ -24,6 +25,15 @@
 <div class="page">
   <!-- ===== Sidebar ===== -->
   <aside class="sidebar">
+    <!-- Applies the saved sidebar style before the first paint -->
+    <script>
+      (function (el) {
+        try {
+          var s = localStorage.getItem("mi-ui:sidebar-style");
+          if (s) { el.classList.remove("sidebar-light", "sidebar-dark", "sidebar-primary"); el.classList.add("sidebar-" + s); }
+        } catch (e) {}
+      })(document.currentScript.parentNode);
+    </script>
     <div class="dropdown">
       <a href="#" class="sidebar-brand" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Cambiar espacio de trabajo">
         <span class="brand-logo" aria-hidden="true">
@@ -58,6 +68,7 @@
         <ul class="sidebar-submenu collapse" id="menu-config">
           <li><a class="sidebar-link" href="#general">General</a></li>
           <li><a class="sidebar-link" href="#permisos">Permisos</a></li>
+          <li><a class="sidebar-link" href="#theme-panel" data-bs-toggle="offcanvas" role="button" aria-controls="theme-panel">Apariencia</a></li>
         </ul>
       </li>
     </ul>
@@ -366,6 +377,15 @@
   </div>
 </div>
 
+<!-- Theme settings, opened from the sidebar -->
+<div class="offcanvas offcanvas-end theme-panel" id="theme-panel" tabindex="-1" data-bs-scroll="true" aria-labelledby="theme-panel-title">
+  <div class="offcanvas-header border-bottom">
+    <h2 class="offcanvas-title" id="theme-panel-title">Apariencia</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+  </div>
+  <div class="offcanvas-body" data-mi-theme-picker></div>
+</div>
+
 <script src="../dist/js/mi-ui.min.js"></script>
 <script src="../dist/js/mi-ui.charts.min.js"></script>
 <script>
@@ -382,7 +402,7 @@
     });
 
     // 0. KPI Sparklines
-    MiUI.chart("#dash-spark-1", { preset: "sparkline", colors: ["#2563eb"], series: [{ data: [42, 48, 45, 56, 61, 68, 74, 84] }] });
+    MiUI.chart("#dash-spark-1", { preset: "sparkline", series: [{ data: [42, 48, 45, 56, 61, 68, 74, 84] }] });
     MiUI.chart("#dash-spark-2", { preset: "sparkline", colors: ["#4f46e5"], series: [{ data: [3100, 3400, 3550, 3900, 4120, 4480, 4690, 4892] }] });
     MiUI.chart("#dash-spark-3", { preset: "sparklineBar", colors: ["#0f766e"], series: [{ data: [120, 142, 138, 160, 155, 168, 174, 182] }] });
     MiUI.chart("#dash-spark-4", { preset: "sparkline", colors: ["#dc2626"], series: [{ data: [3.4, 3.1, 3.2, 2.9, 2.8, 2.6, 2.5, 2.4] }] });

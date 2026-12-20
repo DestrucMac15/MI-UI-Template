@@ -1,9 +1,53 @@
-// Dark mode: light | dark | auto (sigue al sistema). Botón: <button data-mi-toggle="theme">
-const KEY = "mi-ui:theme";
+// Theme: mode (light | dark | auto, which follows the system), preset color and sidebar style.
+// Toggle button: <button data-mi-toggle="theme">. Full picker: see theme-picker.js.
+const MODE_KEY = "mi-ui:theme";
+const COLOR_KEY = "mi-ui:color";
+const SIDEBAR_KEY = "mi-ui:sidebar-style";
+const SIDEBAR_STYLES = ["light", "dark", "primary"]; // .sidebar-light (default), .sidebar-dark, .sidebar-primary
 const media = window.matchMedia("(prefers-color-scheme: dark)");
+const root = document.documentElement;
 
-function stored() {
-  try { return localStorage.getItem(KEY) || "auto"; } catch { return "auto"; }
+// Preset colors and their labels, in the order the picker shows them.
+// Their values live in $theme-presets (scss/_accent.scss).
+export const themeColors = {
+  default: "Predeterminado",
+  indigo: "Índigo",
+  violet: "Violeta",
+  pink: "Rosa",
+  red: "Rojo",
+  orange: "Naranja",
+  yellow: "Amarillo",
+  green: "Verde",
+  teal: "Turquesa",
+  slate: "Pizarra",
+};
+
+function read(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+
+function write(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+}
+
+let mode = read(MODE_KEY) || "auto";
+
+// The app's sidebar is the first one in the page
+const getSidebar = () => document.querySelector(".sidebar");
+
+// Current choice: { mode: "light" | "dark" | "auto", color: "default" | "teal" | ...,
+//                   sidebar: "light" | "dark" | "primary", or null in a page without sidebar }
+export function getTheme() {
+  const sidebar = getSidebar();
+  return {
+    mode,
+    color: root.getAttribute("data-mi-color") || "default",
+    sidebar: sidebar && (SIDEBAR_STYLES.find((s) => sidebar.classList.contains(`sidebar-${s}`)) || "light"),
+  };
+}
+
+function notify() {
+  document.dispatchEvent(new CustomEvent("mi-ui:theme", { detail: getTheme() }));
 }
 
 function syncToggleButtons(resolved) {
@@ -17,29 +61,62 @@ function syncToggleButtons(resolved) {
   });
 }
 
-function apply(mode) {
+function applyMode() {
   const resolved = mode === "auto" ? (media.matches ? "dark" : "light") : mode;
-  document.documentElement.setAttribute("data-bs-theme", resolved);
+  root.setAttribute("data-bs-theme", resolved);
   syncToggleButtons(resolved);
 }
 
-export function setTheme(mode) {
-  try { localStorage.setItem(KEY, mode); } catch {}
-  apply(mode);
+export function setTheme(value) {
+  mode = value;
+  write(MODE_KEY, value);
+  applyMode();
+  notify();
 }
 
 export function toggleTheme() {
-  const current = document.documentElement.getAttribute("data-bs-theme");
-  setTheme(current === "dark" ? "light" : "dark");
+  setTheme(root.getAttribute("data-bs-theme") === "dark" ? "light" : "dark");
+}
+
+export function setColor(name) {
+  if (!Object.hasOwn(themeColors, name)) {
+    console.warn(`[mi-ui] setColor: unknown color "${name}"`);
+    return;
+  }
+  write(COLOR_KEY, name);
+  root.setAttribute("data-mi-color", name);
+  notify();
+}
+
+function applySidebar(style) {
+  const sidebar = getSidebar();
+  if (!sidebar || !SIDEBAR_STYLES.includes(style)) return;
+  sidebar.classList.remove(...SIDEBAR_STYLES.map((s) => `sidebar-${s}`));
+  sidebar.classList.add(`sidebar-${style}`);
+}
+
+export function setSidebarStyle(style) {
+  if (!SIDEBAR_STYLES.includes(style)) {
+    console.warn(`[mi-ui] setSidebarStyle: unknown style "${style}"`);
+    return;
+  }
+  write(SIDEBAR_KEY, style);
+  applySidebar(style);
+  notify();
 }
 
 let bound = false;
 export function initTheme() {
-  apply(stored());
+  applyMode();
+  applySidebar(read(SIDEBAR_KEY)); // without a stored choice, the class in the HTML is the default
   if (bound) return;
   bound = true;
 
-  media.addEventListener("change", () => stored() === "auto" && apply("auto"));
+  // Without a stored choice, data-mi-color on <html> is the app's default color
+  const color = read(COLOR_KEY);
+  if (color) root.setAttribute("data-mi-color", color);
+
+  media.addEventListener("change", () => mode === "auto" && applyMode());
 
   document.addEventListener("click", (e) => {
     const btn = e.target.closest('[data-mi-toggle="theme"]');
