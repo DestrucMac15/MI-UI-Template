@@ -1,8 +1,8 @@
 # mi-ui
 
-[![CI](https://github.com/sistemasMitra/MI-UI-Template/actions/workflows/ci.yml/badge.svg)](https://github.com/sistemasMitra/MI-UI-Template/actions/workflows/ci.yml)
+[![CI](https://github.com/DestrucMac15/MI-UI-Template/actions/workflows/ci.yml/badge.svg)](https://github.com/DestrucMac15/MI-UI-Template/actions/workflows/ci.yml)
 
-**Demo:** [catálogo de componentes](https://sistemasmitra.github.io/MI-UI-Template/)
+**Demo:** [catálogo de componentes](https://destrucmac15.github.io/MI-UI-Template/)
 
 UI kit para paneles de administración: **Bootstrap 5.3 con el lenguaje visual de Tailwind** (paleta, sombras, radios, anillos de foco). SCSS con CSS vars `--mi-*`, más de 5900 íconos de [Tabler Icons](https://tabler.io/icons), temas que elige el usuario, modo oscuro, sidebar colapsable, toasts, confirmaciones, skeleton y spinners, y complementos para tablas de datos (DataTables), formularios (Tom Select + Flatpickr) y gráficas (ApexCharts).
 
@@ -22,7 +22,7 @@ Plantillas listas para copiar en [`templates/`](templates): HTML plano, layout B
 Con npm + Vite:
 
 ```bash
-npm install github:sistemasMitra/MI-UI-Template#v0.6.0
+npm install github:DestrucMac15/MI-UI-Template#v0.6.0
 ```
 
 ```js

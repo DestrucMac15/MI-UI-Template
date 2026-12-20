@@ -119,7 +119,7 @@ Ofrece diez colores, modo claro, oscuro o automático, y barra lateral clara, os
 
 1. Instalá el paquete desde GitHub, indicando la versión (no está publicado en npm):
    ```bash
-   npm install github:sistemasMitra/MI-UI-Template#v0.6.0
+   npm install github:DestrucMac15/MI-UI-Template#v0.6.0
    ```
 2. `resources/js/app.js`:
    ```js
@@ -206,11 +206,11 @@ Para tablas grandes, activá `serverSide: true` y paginá en el servidor.
 
 ## Actualizar a una versión nueva
 
-Las actualizaciones no llegan solas: cada proyecto decide cuándo pasar a otra versión. Las versiones disponibles y sus cambios están en [Releases](https://github.com/sistemasMitra/MI-UI-Template/releases) y en el [CHANGELOG](https://github.com/sistemasMitra/MI-UI-Template/blob/main/CHANGELOG.md).
+Las actualizaciones no llegan solas: cada proyecto decide cuándo pasar a otra versión. Las versiones disponibles y sus cambios están en [Releases](https://github.com/DestrucMac15/MI-UI-Template/releases) y en el [CHANGELOG](https://github.com/DestrucMac15/MI-UI-Template/blob/main/CHANGELOG.md).
 
 | Cómo la instalaste | Cómo actualizar |
 |---|---|
-| npm | Repetí `npm install github:sistemasMitra/MI-UI-Template#vX.Y.Z` con la versión nueva y después `npm run build` |
+| npm | Repetí `npm install github:DestrucMac15/MI-UI-Template#vX.Y.Z` con la versión nueva y después `npm run build` |
 | Copiando `dist/` | Reemplazá la carpeta completa por el `dist/` de la versión nueva |
 
 El layout que copiaste de `templates/` es parte de tu proyecto y no se actualiza. Si querés las novedades de la plantilla, comparalo con la versión nueva y pasá los cambios a mano.
